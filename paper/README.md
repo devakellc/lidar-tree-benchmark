@@ -85,13 +85,14 @@ edit to the markdown made before the last step:
   2026, and a public repository of code and results that overlaps the paper's
   design, whose only commit is dated 11 November 2026, came to notice then
   (Section S24).
-- Deposit the archive. It was staged from this branch on 18 November 2026 and
-  rebuilt in the clean container: 1,503 files compared, none differing (see
-  the [rebuild record](../docs/reproduction-rebuilds.md)).
-  `scripts/package_deposit.sh` has packed it with a source snapshot of its
-  commit and the rebuild's report. After the deposit, replace "DOI to be
-  assigned at deposit" in the availability statement. If any archived output
-  is re-run before the deposit, stage and rebuild again.
+- Deposit the archive. It was staged for deposit on 1 December 2026, with
+  the e-mail addresses of NEON field staff replaced by pseudonyms, and
+  rebuilt in the clean container (see the [rebuild
+  record](../docs/reproduction-rebuilds.md)). `scripts/package_deposit.sh`
+  packs it with a source snapshot of its commit and the rebuild's report.
+  After the deposit, replace "DOI to be assigned at deposit" in the
+  availability statement. If any archived output is re-run before the
+  deposit, stage and rebuild again.
 - Last, regenerate the ISPRS Journal version and complete the author block in
   its main.tex or Overleaf project: affiliations with full postal addresses
   and the corresponding author's e-mail (the ORCID iD is in). Give the
