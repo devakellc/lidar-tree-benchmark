@@ -263,13 +263,13 @@ frozen_canonical <- function(las) {               # modifies las@data by referen
 # point-thinned level, and the schemes differ in the lines of sight. A pulse
 # whose first return is missing from the clip (1 to 2% in the NEON clips,
 # mostly pulses at the clip edge) counts as a pulse, so the clip's
-# first-return density falls that much short of the point-thinned clip's. A fractional q is rounded per cell at random,
-# so its expectation holds. The grid is aligned to multiples of `res`, as
-# homogenize's is. Pulses are runs of equal GPS time in the time-sorted
-# canonical clip (lidR::retrieve_pulses); a clip whose times do not separate
-# pulses, where more than `max_merged` of the pulses hold several first
-# returns (the 2021 SOAP and TEAK tiles), is refused. Draws from the caller's
-# RNG state (frozen_clip seeds it).
+# first-return density falls that much short of the point-thinned clip's. A
+# fractional q is rounded per cell at random, so its expectation holds. The
+# grid is aligned to multiples of `res`, as homogenize's is. Pulses are runs of
+# equal GPS time in the time-sorted canonical clip (lidR::retrieve_pulses); a
+# clip whose times do not separate pulses, where more than `max_merged` of the
+# pulses hold several first returns (the 2021 SOAP and TEAK tiles), is refused.
+# Draws from the caller's RNG state (frozen_clip seeds it).
 FROZEN_THINNING <- c("returns", "pulses")
 frozen_thin_pulses <- function(las, rung, res = 5, max_merged = 0.01) {
   if (!"gpstime" %in% names(las@data)) stop("Pulse thinning needs GPS time")

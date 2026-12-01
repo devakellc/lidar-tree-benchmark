@@ -409,6 +409,19 @@ pt_main <- function() {
   for (p in c(nos_pulse, nos_ret)) if (!pt_same_population(popn, pt_population(p$root, SITES, POP)))
     stop(pulses[[1]]$root, " and ", p$root, " declare different plots or stems")
   BASES <- c(PT_BASE, if (length(nos_pulse) && length(nos_ret)) PT_NOSMOOTH)
+  # The arms' native rows, for the rank stability, are resolved and checked
+  # before anything is written. By default they come from the RETURNS part whose
+  # root holds the most thinned rungs (the canonical root), whatever the order
+  # of the parts.
+  nat <- if (is.null(A[["NATIVE"]]))
+    returns[[which.max(vapply(returns, function(p) length(p$rungs), integer(1)))]] else
+      pt_part(A[["NATIVE"]])
+  if (!pt_same_population(popn, pt_population(nat$root, SITES, POP)))
+    stop(pulses[[1]]$root, " and ", nat$root, " declare different plots or stems")
+  nrows <- lapply(ARMS, function(a) pt_rows(nat, a, a, SITES, POP, ok_keys(nat$root, "native"), nref))
+  if (!all(vapply(nrows, function(x) x$status$status == "included", logical(1))))
+    stop("native rows of ", nat$dir, " are incomplete; set NATIVE= to the job directory ",
+         "of the arms' native runs")
 
   status <- list(); rows <- list(); parts <- list(returns = list(), pulses = list())
   for (r in RUNGS) {
@@ -462,26 +475,14 @@ pt_main <- function() {
   write.csv(sc$changes, file.path(OUT, "lead_changes.csv"), row.names = FALSE)
   # Rank stability under each scheme: Spearman correlation of the arms' F1 at
   # native density with their F1 at each thinned rung, on the same plots.
-  rk <- NULL
-  # By default the native rows come from the RETURNS part whose root holds the
-  # most thinned rungs (the canonical root), whatever the order of the parts.
-  nat <- if (is.null(A[["NATIVE"]]))
-    returns[[which.max(vapply(returns, function(p) length(p$rungs), integer(1)))]] else
-      pt_part(A[["NATIVE"]])
-  if (!pt_same_population(popn, pt_population(nat$root, SITES, POP)))
-    stop(pulses[[1]]$root, " and ", nat$root, " declare different plots or stems")
-  nrows <- lapply(ARMS, function(a) pt_rows(nat, a, a, SITES, POP, ok_keys(nat$root, "native"), nref))
-  if (all(vapply(nrows, function(x) x$status$status == "included", logical(1)))) {
-    nat_rows <- do.call(rbind, lapply(nrows, `[[`, "rows"))
-    rk <- do.call(rbind, lapply(RUNGS, function(r) do.call(rbind, lapply(PT_SCHEMES, function(sch_) {
-      x <- eq[eq$rung == r & eq$scheme == sch_ & eq$arm %in% ARMS, names(nat_rows), drop = FALSE]
-      x$detector <- sub("@.*", "", x$detector)
-      rs <- mt_rank_stability(rbind(nat_rows, x), "native", r, N_BOOT, SEED)
-      if (is.null(rs)) NULL else cbind(rung = r, scheme = sch_, rs)
-    }))))
-    if (!is.null(rk)) write.csv(rk, file.path(OUT, "rank_stability.csv"), row.names = FALSE)
-  } else stop("native rows of ", nat$dir, " are incomplete; set NATIVE= to the job directory ",
-              "of the arms' native runs")
+  nat_rows <- do.call(rbind, lapply(nrows, `[[`, "rows"))
+  rk <- do.call(rbind, lapply(RUNGS, function(r) do.call(rbind, lapply(PT_SCHEMES, function(sch_) {
+    x <- eq[eq$rung == r & eq$scheme == sch_ & eq$arm %in% ARMS, names(nat_rows), drop = FALSE]
+    x$detector <- sub("@.*", "", x$detector)
+    rs <- mt_rank_stability(rbind(nat_rows, x), "native", r, N_BOOT, SEED)
+    if (is.null(rs)) NULL else cbind(rung = r, scheme = sch_, rs)
+  }))))
+  if (!is.null(rk)) write.csv(rk, file.path(OUT, "rank_stability.csv"), row.names = FALSE)
   den_sum <- NULL; den_pair <- NULL
   if (DENSITY) {
     cells <- unique(eq[, c("site", "plot", "rung", "scheme")])

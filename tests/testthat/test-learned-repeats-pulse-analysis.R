@@ -177,6 +177,23 @@ test_that("band-A margin intervals are drawn on the routing's resamples", {
                   n_boot = 200, seed = 7, candidates = c("segmentanytree", "forestformer3d"))
   b <- ba[ba$scope == "California", ][1, ]
   expect_equal(c(b$margin_lower, b$margin_upper), want)
+  # One region per site: each scope takes its rows of the same draw, not a
+  # draw of its own plots.
+  f1s <- function(det, site) {
+    x <- rows[rows$detector == det & rows$site == site & !rows$plot %in% c("P4", "P8"), ]
+    M <- W[paste(x$site, x$plot, sep = "::"), , drop = FALSE]
+    r <- colSums(M * x$TP) / colSums(M * x$n_ref)
+    p <- colSums(M * x$tp_core) / colSums(M * x$n_det)
+    2 * r * p / (r + p)
+  }
+  ba2 <- lr_band_a(rows, list(), routing, ids, regions = list(California = "SJER", Washington = "SOAP"),
+                   n_boot = 200, seed = 7, candidates = c("segmentanytree", "forestformer3d"))
+  for (rg in c(California = "SJER", Washington = "SOAP")) {
+    b2 <- ba2[ba2$scope == names(which(c(California = "SJER", Washington = "SOAP") == rg)), ][1, ]
+    d <- if (b2$detector == "segmentanytree") f1s("segmentanytree", rg) - f1s("forestformer3d", rg) else
+      f1s("forestformer3d", rg) - f1s("segmentanytree", rg)
+    expect_equal(c(b2$margin_lower, b2$margin_upper), unname(quantile(d[is.finite(d)], c(0.025, 0.975))))
+  }
   expect_error(lr_band_a(rows, list(), routing, ids[-1], regions = list(California = c("SJER", "SOAP"))),
                "outside the resampled plots")
 })
@@ -196,6 +213,13 @@ test_that("the first run must reproduce the routing's band-A pick and intervals"
                    lower = c(-0.028, -0.018), upper = c(0.043, 0.024))
   write.csv(rc, file.path(d, "routing_contrasts.csv"), row.names = FALSE)
   expect_true(lr_check_routing(ba, d))
+  pk <- read.csv(file.path(d, "routing_picks.csv"), stringsAsFactors = FALSE)
+  for (k in list(list("pick", "forestformer3d"), list("ca_F1", 0.455), list("ca_margin", 0.008))) {
+    bad <- pk; bad[[k[[1]]]] <- k[[2]]
+    write.csv(bad, file.path(d, "routing_picks.csv"), row.names = FALSE)
+    expect_error(lr_check_routing(ba, d), "does not reproduce the routing's band-A pick")
+  }
+  write.csv(pk, file.path(d, "routing_picks.csv"), row.names = FALSE)
   rc$lower[1] <- -0.025
   write.csv(rc, file.path(d, "routing_contrasts.csv"), row.names = FALSE)
   expect_error(lr_check_routing(ba, d), "differs from routing_contrasts.csv")

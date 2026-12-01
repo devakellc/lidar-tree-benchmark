@@ -2111,7 +2111,7 @@ to 0.6 pulses/m² is 0.070 [0.053, 0.089] against 0.078 [0.060, 0.097]. Over the
 eight scopes (five sites, two regions and each site) six of the 112 contrasts
 change reading, each between neighbouring readings and none across zero, so site
 and region contrasts of ForestFormer3D that end within about 0.02 of zero, and
-at SJER's six plots within 0.03, are within its run-to-run variation.
+at SJER and SOAP within 0.03, are within its run-to-run variation.
 
 **Table S30b.** The GPU pick of the decision table's band of at least 8
 pulses/m² (Table S25a), whose 81 cells are all at native density, with

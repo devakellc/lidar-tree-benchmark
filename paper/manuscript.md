@@ -769,9 +769,9 @@ a quarter of its recall on the way (0.604 to 0.467). Below that level it
 collapses, to F1 0.376 at 1.1 pulses/m² and 0.128 at 0.6, while its recall falls
 to 0.308 and 0.074 and its precision rises slightly. It returned no core
 detection in 19 of the 106 plots at 0.6 pulses/m², and such empty cells count as
-zero recall. At the three sites where pulses can be recovered, thinning whole
-pulses instead of returns softens the collapse without removing it (Section
-5.6). The collapse is not a loss of chance agreement: its corrected F1
+zero recall. Pooled over the three sites where pulses can be recovered, thinning
+whole pulses instead of returns softens the collapse without removing it
+(Section 5.6). The collapse is not a loss of chance agreement: its corrected F1
 falls from 0.229 at native density to 0.150 and 0.047 (Fig. 3d). ForestFormer3D
 declines slowly, by 0.08 F1 over the whole series, and TreeisoNet stays between
 0.440 and 0.453. The classical detectors differ as much among themselves.
@@ -1051,7 +1051,8 @@ eight detectors, and the baseline without its smoothing, score within −0.015 t
 +0.025 F1 of their scores on thinned returns. SegmentAnyTree scores higher with
 whole pulses, by 0.021 [0.002, 0.040] F1 at the QL2 level, 0.044 [0.025, 0.064]
 at 1.1 pulses/m² and 0.113 [0.080, 0.143] at 0.6, because its grouping stage
-assigns more points when the returns of a pulse stay together. It still
+assigns more of the points it labels as tree to instances when pulses are kept
+whole, for a reason that was not tested (Section 6.2). It still
 collapses, from 0.484 at the QL2 level to 0.248 at 0.6 pulses/m²: to 0.156 in
 WREF's old growth, and not at all in SJER's open woodland, on 57 stems and in
 cores that hold about a fifth more returns with whole pulses. With whole pulses
@@ -1360,8 +1361,8 @@ Density response is a property of the individual model, not of its family (RQ2):
 SegmentAnyTree collapses just below the QL2 floor, between 1.8 and 1.1
 pulses/m², at its instance-grouping stage, while ForestFormer3D and TreeisoNet
 degrade gracefully. On clouds thinned by whole pulses instead of returns it
-keeps 0.04 to 0.11 more F1 below the floor at three sites and still collapses
-by 0.6 pulses/m². Below native density the five-site leads of ForestFormer3D,
+keeps 0.04 to 0.11 more F1 below the QL2 level, pooled over three sites, and
+still collapses by 0.6 pulses/m². Below native density the five-site leads of ForestFormer3D,
 TreeisoNet and `multichm` over the baseline rest on its smoothing rule: without
 it the baseline is within 0.03 F1 of them, and above chance none of them leads
 it, on the nominal cores or inside censused subplots. The rule costs the

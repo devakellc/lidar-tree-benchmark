@@ -59,8 +59,10 @@ lr_pick <- function(rows, swap, candidates) {
 }
 
 # The routing's QL1-or-denser band (band A): its cells, all at native density,
-# per region; the pick and margin of each run (first, then each repeat), and
-# the bootstrap interval of the pick-minus-runner-up F1 on the routing's
+# per region; the pick of each run (first, then each repeat), which is the
+# California pick in every scope as the routing applies it, the best other
+# candidate of each scope as runner-up, and the bootstrap interval of the
+# pick-minus-runner-up F1 on the routing's
 # resamples: one draw over every plot of the population (`plots`), each scope
 # taking its rows, and plots without a band-A cell counting zero.
 lr_band_a <- function(rows, reps, routing, plots, regions = MT_REGIONS, n_boot = MT_N_BOOT,
@@ -84,6 +86,12 @@ lr_band_a <- function(rows, reps, routing, plots, regions = MT_REGIONS, n_boot =
   runs <- c(list(first = list()), lapply(reps, function(r)
     lapply(r, function(x) x[x$rung == "native" & key(x) %in% key(cells), , drop = FALSE])))
   scopes <- c(list("five sites" = unlist(regions, use.names = FALSE)), regions)
+  ca <- regions[["California"]]
+  route <- lapply(runs, function(r) {
+    xc <- nat[nat$site %in% ca, , drop = FALSE]
+    if (!nrow(xc)) return(NULL)
+    lr_pick(xc, lapply(r, function(x) x[x$site %in% ca, , drop = FALSE]), candidates)$detector[1]
+  })
   out <- list()
   for (sc in names(scopes)) {
     xs <- nat[nat$site %in% scopes[[sc]], , drop = FALSE]
@@ -92,6 +100,10 @@ lr_band_a <- function(rows, reps, routing, plots, regions = MT_REGIONS, n_boot =
     for (n in names(runs)) {
       swap <- lapply(runs[[n]], function(x) x[x$site %in% scopes[[sc]], , drop = FALSE])
       p <- lr_pick(xs, swap, candidates)
+      if (!is.null(route[[n]])) {
+        p <- p[order(p$detector != route[[n]], p$rank), , drop = FALSE]
+        p$rank <- seq_len(nrow(p))
+      }
       xr <- xs[!xs$detector %in% names(swap), , drop = FALSE]
       for (a in names(swap)) xr <- rbind(xr, swap[[a]][, names(xr)])
       two <- xr[xr$detector %in% p$detector[1:2], , drop = FALSE]
@@ -262,6 +274,30 @@ lr_main <- function() {
   reps <- setNames(lapply(reps, function(r) setNames(lapply(r, `[[`, "rows"), ARMS)),
                    paste0("repeat", seq_along(reps)))
 
+  # Band A first, so a failed check leaves the other outputs untouched. It is
+  # recomputed only with the routing's GPU candidates, and checked only when
+  # the run covers the routing's sites, population, draws and seed
+  # (routing_contract.json next to ROUTING).
+  ba <- NULL
+  cand <- intersect(LR_GPU_ARMS, c(ARMS, OTHERS))
+  if (file.exists(ROUTING) && "native" %in% RUNGS) {
+    routing <- read.csv(ROUTING, stringsAsFactors = FALSE, colClasses = c(level = "character"))
+    cf <- file.path(dirname(ROUTING), "routing_contract.json")
+    ct <- if (file.exists(cf)) jsonlite::read_json(cf, simplifyVector = TRUE)
+    if (!setequal(cand, if (is.null(ct)) LR_GPU_ARMS else ct$candidates$gpu)) {
+      cat("band A skipped: ARMS and OTHERS do not hold the routing's GPU candidates\n")
+    } else {
+      whole <- !is.null(ct) && setequal(SITES, unique(routing$site)) && N_BOOT == ct$n_boot &&
+        SEED == ct$seed && identical(POP, ct$population)
+      routing <- routing[routing$site %in% SITES, , drop = FALSE]
+      allpop <- pop[pop[[paste0("in_", POP)]], , drop = FALSE]
+      ba <- lr_band_a(eq, reps, routing, sort(unique(paste(allpop$site, allpop$plotID, sep = "::"))),
+                      n_boot = N_BOOT, seed = SEED, candidates = cand)
+      if (whole) lr_check_routing(ba, dirname(ROUTING)) else
+        cat("band A not checked against the routing (other sites, population, draws or seed)\n")
+    }
+  } else cat("no routing cells at ", ROUTING, "; band A skipped\n", sep = "")
+
   # Each arm's table carries its F1 minus every other arm's; the columns are
   # aligned over the repeated arms (an arm has no difference with itself).
   d_cols <- paste0("d_F1_", c(ARMS, OTHERS))
@@ -280,20 +316,7 @@ lr_main <- function() {
   }))
   write.csv(rc, file.path(OUT, "repeat_contrasts.csv"), row.names = FALSE)
   write.csv(lr_scope_changes(rc), file.path(OUT, "scope_changes.csv"), row.names = FALSE)
-  ba <- NULL
-  if (file.exists(ROUTING) && "native" %in% RUNGS) {
-    routing <- read.csv(ROUTING, stringsAsFactors = FALSE, colClasses = c(level = "character"))
-    whole <- setequal(SITES, unique(routing$site)) && N_BOOT == MT_N_BOOT && SEED == MT_SEED
-    routing <- routing[routing$site %in% SITES, , drop = FALSE]
-    allpop <- pop[pop[[paste0("in_", POP)]], , drop = FALSE]
-    ba <- lr_band_a(eq, reps, routing, sort(unique(paste(allpop$site, allpop$plotID, sep = "::"))),
-                    n_boot = N_BOOT, seed = SEED,
-                    candidates = intersect(LR_GPU_ARMS, c(ARMS, OTHERS)))
-    # Checked only when this run covers the routing's sites with its draws.
-    if (whole) lr_check_routing(ba, dirname(ROUTING)) else
-      cat("band A not checked against the routing (other sites, draws or seed)\n")
-    write.csv(ba, file.path(OUT, "band_a.csv"), row.names = FALSE)
-  } else cat("no routing cells at ", ROUTING, "; band A skipped\n", sep = "")
+  if (!is.null(ba)) write.csv(ba, file.path(OUT, "band_a.csv"), row.names = FALSE)
   writeLines(c(sprintf("Population %s, %d plots, rungs %s; root %s; %d draws, seed %d.",
                        POP, length(unique(paste(eq$site, eq$plot))), paste(RUNGS, collapse = ", "),
                        substr(root_id, 1, 12), N_BOOT, SEED),

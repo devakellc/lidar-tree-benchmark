@@ -122,8 +122,8 @@ generated tables that report documents. The archive rebuilds those tables with
 | 4.1, 5.2, 6.1, 6.4 Baseline smoothing sensitivity | [baseline smoothing sensitivity](../results/baseline-smoothing-sensitivity-results.md) |
 | 3.1, 4.1, 6.2 Stands, apex floor, instance assignment | [instance audit](../results/instance-audit-results.md) |
 | 6.2 Grouping radius check (Section S18) | [radius check](../results/segmentanytree-radius-results.md) |
-| 3.3, 5.2, 5.6, 6.2, 7 Thinning by whole pulses (Section S29), added after the tables were fixed | [pulse-thinning study](../results/pulse-thinning-results.md) |
-| 4.4, 6.1 Repeat runs of ForestFormer3D and TreeisoNet (Section S30), added after the tables were fixed | [repeat runs](../results/learned-repeat-results.md) |
+| 3.3, 5.2, 5.6, 6.2, 6.4, 7 Thinning by whole pulses (Section S29), added after the tables were fixed | [pulse-thinning study](../results/pulse-thinning-results.md) |
+| 4.4, 6.1, 6.4 Repeat runs of ForestFormer3D and TreeisoNet (Section S30), added after the tables were fixed | [repeat runs](../results/learned-repeat-results.md) |
 | 4.3, 5.5 Reference completeness | [censused subplots](../results/census-support-results.md), [coverage gap](../results/coverage-gap-results.md) |
 | 4.5, 5.3 Regions | [configuration provenance](../docs/configuration-provenance.md), [master tables](../results/master-tables-results.md), [density ladder](../results/density-ladder-sweep-results.md) |
 | 4.4, 5.1, 5.2, 5.4 Accuracy, density, rank stability, crown classes | [master tables](../results/master-tables-results.md), [model comparison](../results/model-benchmark-results.md) |

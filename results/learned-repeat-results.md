@@ -131,9 +131,10 @@ moves by ForestFormer3D's own change of F1:
 
 Six of the 112 contrasts (seven detectors, eight scopes, two levels) change
 reading, all between neighbouring readings and none across zero. Site and
-region contrasts that end within about 0.02 of zero, and at SJER within 0.03
-(an interval end there moved by 0.030), are therefore within ForestFormer3D's
-run-to-run variation; the five-site contrasts are not affected.
+region contrasts that end within about 0.02 of zero, and at SJER and SOAP
+within 0.03 (interval ends there moved by 0.030 and 0.026), are therefore
+within ForestFormer3D's run-to-run variation; the five-site contrasts are not
+affected.
 
 ## The routing's pick above 8 pulses/m²
 
@@ -196,4 +197,7 @@ Rscript scripts/analyze_learned_repeats.R BASE=$W/paper_runs REPEATS=$J
 
 The analysis writes `status.csv`, `repeats.csv`, `repeat_contrasts.csv`,
 `scope_changes.csv`, `band_a.csv` and `tables.md` under
-`$J/neon/learned_repeats`.
+`$J/neon/learned_repeats`. It does not write the figures of the band from the
+QL2 floor to 8 pulses/m²: they pool that band's California cells of the
+routing's `routing_cells.csv` from the per-arm results of `paper_runs` and
+`paper_runs_ql2`, with ForestFormer3D's 8 native cells taken from the repeat.

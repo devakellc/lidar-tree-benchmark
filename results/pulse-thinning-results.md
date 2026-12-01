@@ -43,14 +43,15 @@ pre-submission review, and none of the paper's tables changes.
 - **For the paper.** Thinning by returns is not clearly optimistic against
   thinning by pulses for any detector here (for AMS3D at the QL2 level it is,
   narrowly: −0.012 [−0.025, −0.001]); for SegmentAnyTree it is pessimistic. The
-  paper's density series therefore understates SegmentAnyTree below the QL2
-  level by about 0.04 F1 at 1.1 pulses/m² and 0.11 at 0.6 pulses/m² at these
-  sites. The collapse itself, the readings of the leads at the QL2 level
-  (except the narrow lead of `ptrees` over CHM-VWF, which becomes level) and
-  the loss of rank agreement at 0.6 pulses/m² are the same under both schemes;
-  at 1.1 pulses/m² the rank agreement with native density is 0.31
-  [0.05, 0.62] with whole pulses against 0.02 [−0.19, 0.33] with thinned
-  returns.
+  paper's density series therefore understates SegmentAnyTree's scores on
+  whole-pulse clouds below the QL2 level by about 0.04 F1 at 1.1 pulses/m² and
+  0.11 at 0.6 pulses/m², pooled over these sites; against natively sparse
+  flights thinning was optimistic for its recall. The collapse itself, the
+  readings of the leads at the QL2 level (except the narrow lead of `ptrees`
+  over CHM-VWF, which becomes level) and the loss of rank agreement at 0.6
+  pulses/m² are the same under both schemes; at 1.1 pulses/m² the rank agreement
+  with native density is 0.31 [0.05, 0.62] with whole pulses against 0.02
+  [−0.19, 0.33] with thinned returns.
 
 ## Design
 
@@ -295,15 +296,17 @@ With eight detectors the correlation takes few values.
 
 ## Readings for the paper
 
-- **Thinning by returns did not flatter the density series.** No detector
-  scores lower with whole pulses beyond −0.015 F1, and the detector the
-  paper's findings below the QL2 level turn on scores higher. The optimism of
-  thinned clouds against natively sparse flights
-  ([native sparse epochs](native-sparse-epoch-results.md)) is therefore
-  unlikely to come from thinning returns instead of pulses, though that
-  comparison sits at about 4.6 pulses/m², denser than the levels tested here;
-  it more likely lies in what the flights differ in otherwise (sensor, year,
-  canopy change, swath geometry).
+- **Thinning by returns did not flatter the density series at these levels.**
+  No detector scores lower with whole pulses beyond −0.015 F1, and the
+  detector the paper's findings below the QL2 level turn on scores higher. The
+  check gives no sign that the optimism of thinned clouds against natively
+  sparse flights ([native sparse epochs](native-sparse-epoch-results.md))
+  comes from thinning returns instead of pulses, but it could not test that
+  directly: the optimism was measured on 39 California plots against levels at
+  about 4.9 and 2.5 pulses/m², while this check covers the levels at and below
+  1.8 pulses/m² on plots that are mostly in Washington. The native comparison
+  cannot separate thinning from the other differences between the flights
+  (sensor, year, canopy change, swath geometry), which were not tested.
 - **SegmentAnyTree's collapse below the QL2 level stands, and pooled over these
   sites the paper's numbers for it are lower than its scores on whole-pulse
   clouds.** With whole pulses it keeps 0.04 more F1 at 1.1 pulses/m² and 0.11
