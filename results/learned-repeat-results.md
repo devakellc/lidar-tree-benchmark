@@ -34,7 +34,7 @@ the pre-submission review, and none of the paper's tables changes.
 - **The routing's pick above 8 pulses/m² holds; its margin is of the size of
   the variation.** On the 35 California cells of the QL1-or-denser band, all
   at native density, SegmentAnyTree leads ForestFormer3D by 0.009
-  [−0.025, +0.040] F1 in the first run and by 0.017 [−0.016, +0.047] with the
+  [−0.028, +0.043] F1 in the first run and by 0.017 [−0.021, +0.051] with the
   repeat: ForestFormer3D's own F1 on those cells moved by 0.008. The pick
   does not change, and neither margin excludes zero.
 
@@ -46,11 +46,14 @@ the pre-submission review, and none of the paper's tables changes.
   (0.6 pulses/m²): 212 cells per detector. ForestFormer3D ran in the paper's
   image (`ff3d-sm120`, the same image ID) with the same checkpoint (SHA-256
   `01037a64…`), upstream revision and local patch, and the same driver, export
-  and sweep code; the runner library differs from the paper run's only by a
-  later TreeisoNet batching path that ForestFormer3D does not use. TreeisoNet
-  ran with the paper's checkpoints, 0.8 × 0.8 × 2.0 m voxel, confidence 0.22
-  and code. Other GPU jobs shared the card during the repeat, which changes
-  timing, not results.
+  and sweep code; the runner library differs from the paper run's by a later
+  TreeisoNet batching path that ForestFormer3D does not use and, for the 102
+  native cells of the paper's first pass (all but ABBY_074 to ABBY_077), by
+  running containers without a network. TreeisoNet ran with the paper's
+  checkpoints, 0.8 × 0.8 × 2.0 m voxel, confidence 0.22 and code, except that
+  its sweep driver now checks the requested rungs against the root's own; its
+  212 detection files are byte-identical to the paper run's. Other GPU jobs
+  shared the card during the repeat, which changes timing, not results.
 - **Comparison.** The analysis reads the paper's first run and the repeat
   from their job directories, on the same cells, and replaces the first run's
   rows of one detector at a time by the repeat's, the other detectors and the
@@ -61,7 +64,9 @@ the pre-submission review, and none of the paper's tables changes.
   (five sites, two regions, five sites singly), and each detector's change
   from native density. It also recomputes the density routing's GPU pick in
   the QL1-or-denser band, whose cells are all at native density, with the
-  repeat in place of the first run. As in the paper, a contrast is level when
+  repeat in place of the first run, on the routing's own plot resamples; the
+  script stops unless the first run reproduces the routing's pick, scores,
+  margin and margin interval. As in the paper, a contrast is level when
   its 95% interval includes zero, narrow when it excludes zero but ends within
   0.01 of it, and clear otherwise.
 
@@ -80,10 +85,12 @@ Five sites, 106 plots, 2,525 stems, nominal plot cores, 4 m match radius:
 | TreeisoNet | first | 0.6 pulses/m² | 100% | 0.454 | 0.426 | 0.440 |
 | TreeisoNet | repeat | 0.6 pulses/m² | 100% | 0.454 | 0.426 | 0.440 |
 
-ForestFormer3D's cells differ by single detections, and over 106 plots the
-differences largely cancel. ForestMamba, run twice the same way, repeated 21%
-and 14% of its cells and moved by −0.005 and +0.007 pooled F1
-([ForestMamba benchmark](forestmamba-results.md#run-to-run-variation)).
+ForestFormer3D's cells differ by a few detections (by none or one in 69 of the
+106 cells at native density and in 67 at 0.6 pulses/m², by up to eight in a
+cell), and over 106 plots the differences largely cancel. ForestMamba, run twice
+the same way, repeated 21% and 14% of its cells and moved by −0.005 and +0.007
+pooled F1 ([ForestMamba
+benchmark](forestmamba-results.md#run-to-run-variation)).
 
 ## Contrasts with the other detectors
 
@@ -124,9 +131,9 @@ moves by ForestFormer3D's own change of F1:
 
 Six of the 112 contrasts (seven detectors, eight scopes, two levels) change
 reading, all between neighbouring readings and none across zero. Site and
-region contrasts that end within about 0.02 of zero are therefore within
-ForestFormer3D's run-to-run variation; the five-site contrasts are not
-affected.
+region contrasts that end within about 0.02 of zero, and at SJER within 0.03
+(an interval end there moved by 0.030), are therefore within ForestFormer3D's
+run-to-run variation; the five-site contrasts are not affected.
 
 ## The routing's pick above 8 pulses/m²
 
@@ -135,24 +142,27 @@ first-return density, the detector with the highest pooled F1 on the
 California cells. Its QL1-or-denser band (at least 8 pulses/m²) holds 81 cells,
 all at native density, 35 of them in California (567 stems), so the repeat
 covers it whole. With the first run the analysis reproduces the routing's own
-scores (0.456 and 0.447, margin 0.009):
+scores and interval (0.456 and 0.447, margin 0.009 [−0.028, +0.043]):
 
 | Cells | Run | Pick | F1 | Runner-up | F1 | Margin [95% interval] |
 | --- | --- | --- | ---: | --- | ---: | --- |
-| California, 35 | first | SegmentAnyTree | 0.456 | ForestFormer3D | 0.447 | +0.009 [−0.025, +0.040] |
-| California, 35 | repeat | SegmentAnyTree | 0.456 | ForestFormer3D | 0.439 | +0.017 [−0.016, +0.047] |
-| Washington, 46 | first | SegmentAnyTree | 0.518 | ForestFormer3D | 0.512 | +0.006 [−0.020, +0.028] |
-| Washington, 46 | repeat | SegmentAnyTree | 0.518 | ForestFormer3D | 0.508 | +0.010 [−0.017, +0.032] |
-| Five sites, 81 | first | SegmentAnyTree | 0.497 | ForestFormer3D | 0.493 | +0.004 [−0.017, +0.023] |
-| Five sites, 81 | repeat | SegmentAnyTree | 0.497 | ForestFormer3D | 0.488 | +0.009 [−0.013, +0.030] |
+| California, 35 | first | SegmentAnyTree | 0.456 | ForestFormer3D | 0.447 | +0.009 [−0.028, +0.043] |
+| California, 35 | repeat | SegmentAnyTree | 0.456 | ForestFormer3D | 0.439 | +0.017 [−0.021, +0.051] |
+| Washington, 46 | first | SegmentAnyTree | 0.518 | ForestFormer3D | 0.512 | +0.006 [−0.020, +0.027] |
+| Washington, 46 | repeat | SegmentAnyTree | 0.518 | ForestFormer3D | 0.508 | +0.010 [−0.017, +0.033] |
+| Five sites, 81 | first | SegmentAnyTree | 0.497 | ForestFormer3D | 0.493 | +0.004 [−0.018, +0.024] |
+| Five sites, 81 | repeat | SegmentAnyTree | 0.497 | ForestFormer3D | 0.488 | +0.009 [−0.013, +0.029] |
 
 The pick is SegmentAnyTree in both runs. ForestFormer3D's F1 on the California
 cells moved by 0.008 between the runs, as much as the first run's margin, so a
 run that moved the other way by the same amount would leave the two detectors
 tied there. SegmentAnyTree's output is identical between serial and parallel
 workers, so it adds no variation of its own. The band from the QL2 floor to
-8 pulses/m², where the routing's margin is 0.002, holds cells at 4.4, 2.2 and
-1.8 pulses/m², which were not repeated.
+8 pulses/m², where the routing's margin is 0.002, holds 25 native cells, which
+the repeat covers, and cells at 4.4, 2.2 and 1.8 pulses/m², which were not
+repeated. With ForestFormer3D's repeat on the band's 8 native California cells
+(95 stems), its F1 on the band's 115 California cells goes from 0.431 to 0.430
+against SegmentAnyTree's 0.433, and the margin from 0.002 to 0.003.
 
 ## Limitations
 

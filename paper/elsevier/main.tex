@@ -853,9 +853,8 @@ a quarter of its recall on the way (0.604 to 0.467). Below that level it
 collapses, to F1 0.376 at 1.1 pulses/m\textsuperscript{2} and 0.128 at 0.6, while its recall falls
 to 0.308 and 0.074 and its precision rises slightly. It returned no core
 detection in 19 of the 106 plots at 0.6 pulses/m\textsuperscript{2}, and such empty cells count as
-zero recall. Thinning whole pulses instead of returns softens the collapse
-without removing it (Section~\ref{sec:5.6}). The collapse is not a loss of chance
-agreement: its corrected F1
+zero recall. At the three sites where pulses can be recovered, thinning whole
+pulses instead of returns softens the collapse without removing it (Section~\ref{sec:5.6}). The collapse is not a loss of chance agreement: its corrected F1
 falls from 0.229 at native density to 0.150 and 0.047 (Fig.~\ref{fig:3}d). ForestFormer3D
 declines slowly, by 0.08 F1 over the whole series, and TreeisoNet stays between
 0.440 and 0.453. The classical detectors differ as much among themselves.
@@ -1151,22 +1150,29 @@ both detectors run on it: between 3DEP and NEON clouds both thinned to 2
 points/m\textsuperscript{2} (about 1.2 pulses/m\textsuperscript{2} in the plot cores), CHM-VWF differs by $-$0.026
 [$-$0.057, +0.006] F1 and \texttt{multichm} by $-$0.015 [$-$0.037, +0.009].
 
-That optimism is unlikely to come from thinning returns instead of whole
-pulses. A post hoc check thinned the three sparsest levels, the only ones
-tested, by whole pulses at the same first-return density, at the three sites
-whose GPS times separate pulses (SJER, WREF and ABBY: 69 plots and 1,920 stems,
-97\% of them in Washington; Section~S29). The pulse-thinned clouds hold about 0.6
-times the lines of sight of the levels thinned by returns, and no detector
-scores clearly lower on them. Seven of the eight detectors, and the baseline
-without its smoothing, score within $-$0.015 to +0.025 F1 of their scores on
-thinned returns. SegmentAnyTree scores higher with whole pulses, by 0.021
-[0.002, 0.040] F1 at the QL2 level, 0.044 [0.025, 0.064] at 1.1 pulses/m\textsuperscript{2} and
-0.113 [0.080, 0.143] at 0.6, because its grouping stage assigns more points
-when the returns of a pulse stay together. It still collapses, from 0.484 at
-the QL2 level to 0.248 at 0.6 pulses/m\textsuperscript{2}: to 0.156 in WREF's old growth, and not
-at all in SJER's open woodland, on 57 stems. For this detector thinning by
-returns is pessimistic, and Table~\ref{tab:4} understates it below the QL2 level on
-whole-pulse clouds, by about 0.04 and 0.11 F1 at these sites.
+A post hoc check gives no sign that this optimism comes from thinning returns
+instead of whole pulses, though it could test only the three sparsest levels, at
+and below 1.8 pulses/m\textsuperscript{2}, and mostly Washington plots, while the optimism was
+measured against the levels at about 4.9 and 2.5 pulses/m\textsuperscript{2} in California. The
+check thinned those three levels again by whole pulses at the same first-return
+density, at the three sites whose GPS times separate pulses (SJER, WREF and
+ABBY: 69 plots and 1,920 stems, 97\% of them in Washington; Section~S29). The
+pulse-thinned clouds hold about 0.6 times the lines of sight of the levels
+thinned by returns, and no detector scores clearly lower on them. Seven of the
+eight detectors, and the baseline without its smoothing, score within $-$0.015 to
++0.025 F1 of their scores on thinned returns. SegmentAnyTree scores higher with
+whole pulses, by 0.021 [0.002, 0.040] F1 at the QL2 level, 0.044 [0.025, 0.064]
+at 1.1 pulses/m\textsuperscript{2} and 0.113 [0.080, 0.143] at 0.6, because its grouping stage
+assigns more points when the returns of a pulse stay together. It still
+collapses, from 0.484 at the QL2 level to 0.248 at 0.6 pulses/m\textsuperscript{2}: to 0.156 in
+WREF's old growth, and not at all in SJER's open woodland, on 57 stems and in
+cores that hold about a fifth more returns with whole pulses. With whole pulses
+the native ranking keeps some agreement at 1.1 pulses/m\textsuperscript{2}, a Spearman correlation
+of 0.31 [0.05, 0.62] against 0.02 [$-$0.19, 0.33] with thinned returns on these
+plots, and none at 0.6 ($-$0.19 under both). For this detector thinning by returns
+is pessimistic against thinning by whole pulses, and Table~\ref{tab:4} understates it
+below the QL2 level on whole-pulse clouds, by about 0.04 and 0.11 F1 at these
+sites, pooled.
 
 \begin{figure}[!htbp]
 \centering
@@ -1262,9 +1268,9 @@ the five classical ones with only a CPU; the Washington cells check each pick
 cautions apply. The table was designed after the results were known. Its GPU
 picks above the floor lead ForestFormer3D by 0.009 and 0.002 F1 on the
 development data, with intervals that include zero and margins of the size of
-ForestFormer3D's run-to-run variation: in a second run its F1 on the cells of
-the densest band moved by 0.008, which left the pick in place and the margin at
-0.017 (Section~S30). And
+ForestFormer3D's run-to-run variation: in a second run its F1 on the California
+cells of the densest band moved by 0.008, which left the pick in place and the
+margin at 0.017 (Section~S30). And
 the pick between the floors changes with the definition of density.
 
 At QL1 density or denser, at least 8 pulses/m\textsuperscript{2}, a user with a GPU can run either
@@ -1387,9 +1393,9 @@ check on ten California plots at 1.1 and 0.6 pulses/m\textsuperscript{2}, radii 
 the point spacing changed F1 by $-$0.02 to +0.03, within intervals that include
 zero, and the larger merged neighbouring trees (Section~S18). Pulse structure
 matters as well as density: with whole pulses thinned to the same first-return
-density, so that each return keeps its neighbours along the beam, the grouped
-share of tree points at 0.6 pulses/m\textsuperscript{2} is 0.14 against 0.06 at the three sites
-of Section~S29, and the collapse is shallower. The coarse voxels
+density, the grouped share of tree points at 0.6 pulses/m\textsuperscript{2} is 0.14 against 0.06
+at the three sites of Section~S29, and the collapse is shallower; why was not
+tested. The coarse voxels
 of TreeisoNet's localisation pass aggregate sparse returns, consistent with its
 flat response. Ablations by the model authors would settle the mechanisms.
 
@@ -1449,9 +1455,9 @@ Of the threats in Table~\ref{tab:7}, three bear on every conclusion: the referen
 incomplete, so nominal-plot precision is a lower bound and the corrected scores,
 which measure agreement beyond shifted copies of the same detections, are not
 bounds on skill; every density below native is simulated by thinning, which the
-one native comparison, at 3 to 5 pulses/m\textsuperscript{2}, suggests is optimistic, though
-probably not because returns were thinned instead of pulses (Section~\ref{sec:5.6}); and
-the
+one native comparison, at 3 to 5 pulses/m\textsuperscript{2}, suggests is optimistic, though a
+check by whole pulses at and below 1.8 pulses/m\textsuperscript{2} gives no sign that thinning
+returns instead of pulses is the cause (Section~\ref{sec:5.6}); and the
 chance null, its censused form, the unsmoothed baseline, the simulation of the
 correction, the split-crown count and the decision table were added after the
 five-site results were known. The learned detectors are
@@ -1500,7 +1506,8 @@ it, on the nominal cores or inside censused subplots. The rule costs the
 baseline accuracy in Washington only, and in California the two segmenters still
 lead the unsmoothed baseline above chance at 4.4 pulses/m\textsuperscript{2}. Native-density rank
 predicts rank down to the QL2 level and not below it, where two of the eight
-detectors move by 0.1 to 0.4 F1 (RQ3).
+detectors move by 0.1 to 0.4 F1 (RQ3); with whole pulses, at three sites, some
+agreement remains at 1.1 pulses/m\textsuperscript{2} (Section~\ref{sec:5.6}).
 
 For users of national-mapping LiDAR (RQ4) we offer guidance, not a tested
 pipeline. With a GPU, ForestFormer3D can be run at every density: on the five

@@ -16,15 +16,16 @@ pre-submission review, and none of the paper's tables changes.
 
 - **Coverage.** Pulses can be recovered at three of the five sites: SJER,
   WREF and ABBY, 69 of the 106 plots and 1,920 of the 2,525 stems. In the 2021
-  SOAP and TEAK tiles about 100 returns of different pulses share each GPS
-  time, so pulses cannot be told apart there.
+  SOAP and TEAK tiles tens of returns of different pulses share each stored
+  GPS time, and the times lie less than a nanosecond apart, so pulses cannot
+  be told apart there.
 - **The two versions differ in lines of sight, not in density.** Plot by
   plot, the pulse-thinned clips hold 0.99 of the first returns of the
   thinned-by-returns clips over the whole clip and 1.00 to 1.02 inside the
   plot core (medians), 1.02 to 1.04 of the returns in the core, and 0.57 to
   0.61 of the lines of sight. Thinning by returns keeps 1.7 to 1.8 distinct
   pulses per first return.
-- **Seven of the eight detectors do not depend on the scheme.** For CHM-VWF,
+- **Seven of the eight detectors depend little on the scheme.** For CHM-VWF,
   `multichm`, `lmfauto`, `ptrees`, AMS3D, ForestFormer3D and TreeisoNet, and
   for CHM-VWF without its smoothing, F1 with whole pulses differs from F1 with
   thinned returns by −0.015 to +0.025 over the three levels. Three of the 24
@@ -37,15 +38,19 @@ pre-submission review, and none of the paper's tables changes.
   0.6 pulses/m² and stays 0.131 below the baseline there.
 - **Why.** SegmentAnyTree groups more of the points it labels as tree into
   instances when pulses are whole: 0.53 against 0.45 at the QL2 level, 0.36
-  against 0.24 at 1.1 pulses/m² and 0.14 against 0.06 at 0.6 pulses/m². The
-  returns of one pulse lie close together along the beam; single returns of
-  different pulses do not.
-- **For the paper.** Thinning by returns is not optimistic against thinning by
-  pulses for any detector here; for SegmentAnyTree it is pessimistic. The
+  against 0.24 at 1.1 pulses/m² and 0.14 against 0.06 at 0.6 pulses/m². Why
+  whole pulses help the grouping was not tested.
+- **For the paper.** Thinning by returns is not clearly optimistic against
+  thinning by pulses for any detector here (for AMS3D at the QL2 level it is,
+  narrowly: −0.012 [−0.025, −0.001]); for SegmentAnyTree it is pessimistic. The
   paper's density series therefore understates SegmentAnyTree below the QL2
   level by about 0.04 F1 at 1.1 pulses/m² and 0.11 at 0.6 pulses/m² at these
-  sites. The collapse itself, the leads at the QL2 level and the loss of rank
-  agreement at 0.6 pulses/m² are the same under both schemes.
+  sites. The collapse itself, the readings of the leads at the QL2 level
+  (except the narrow lead of `ptrees` over CHM-VWF, which becomes level) and
+  the loss of rank agreement at 0.6 pulses/m² are the same under both schemes;
+  at 1.1 pulses/m² the rank agreement with native density is 0.31
+  [0.05, 0.62] with whole pulses against 0.02 [−0.19, 0.33] with thinned
+  returns.
 
 ## Design
 
@@ -55,8 +60,10 @@ pre-submission review, and none of the paper's tables changes.
   than one first return, and consecutive pulses are 2.5 µs apart at SJER and
   6 to 7 µs apart at WREF. In the 2021 SOAP and TEAK tiles the times do not: a
   30 m square of a SOAP tile holds 21,448 returns, 13,160 of them first, on
-  348 distinct times, and one of a TEAK tile 19,061 returns on 276. Pulses
-  cannot be recovered there and the provider refuses such clips. The study
+  348 distinct stored times, and one of a TEAK tile 19,061 returns on 276,
+  most of the times less than a nanosecond apart; to the microsecond, the
+  resolution of the frozen clips, such a square holds 5 to 15 distinct times.
+  Pulses cannot be recovered there and the provider refuses such clips. The study
   therefore covers SJER, the smallest California site (6 plots, 57 stems),
   and both Washington sites (WREF 38 plots and 1,063 stems, ABBY 25 plots and
   800 stems): Washington holds 97% of its stems.
@@ -69,9 +76,11 @@ pre-submission review, and none of the paper's tables changes.
   n of its returns (n = 80, 50 and 25 at the three levels). A fractional
   q is rounded per cell at random, so the expectation holds. Pulses are thus
   spread evenly over the clip, as a flight at constant pulse density spreads
-  them, at the first-return density that labels the level. About 1% of the
-  pulses of a clip have no first return in it, so the pulse-thinned clip
-  holds that much fewer first returns than the other.
+  them, at the first-return density that labels the level. About 1.5% of the
+  pulses of a clip (0.7% at SJER, 1.1% at ABBY, 1.9% at WREF) have no first
+  return in it, mostly pulses at the clip edge whose first return falls
+  outside it, so the pulse-thinned clip holds that much fewer first returns
+  than the other.
 - **Frozen roots.** `freeze_clips.R THIN=pulses` wrote the pulse-thinned clips
   into two sealed roots, `neon/frozen_2021_pulse` (3.2 and 1 points/m²) and
   `neon/frozen_2021_pulse_r2` (2 points/m²), with the canonical root's
@@ -131,7 +140,10 @@ against its thinned-by-returns clip, as a ratio, median [range]:
 | 0.6 | WREF | 38 | 0.98 [0.94, 1.01] | 1.02 [0.85, 1.22] | 1.03 [0.94, 1.13] | 0.56 [0.52, 0.69] |
 | 0.6 | ABBY | 25 | 0.99 [0.95, 1.00] | 1.04 [0.86, 1.49] | 1.04 [0.90, 1.47] | 0.57 [0.47, 0.80] |
 
-- Over the whole clip the first-return densities agree to 1%, as designed.
+- Over the whole clip the pulse-thinned clips hold 1.4% fewer first returns
+  in the median (2% at WREF, and 5.7% in the most affected clip), because
+  pulses at the clip edge whose first return falls outside the clip count
+  toward the quota.
 - Inside single cores they differ by up to a half, because the schemes spread
   the first returns differently. Thinning by returns keeps the same number of
   returns in every 5 m cell, and so fewer pulses where the canopy returns
@@ -141,7 +153,7 @@ against its thinned-by-returns clip, as a ratio, median [range]:
   22% more returns. In Washington the two differ by 0 to 4%.
 - At these densities nearly every return that thinning by returns keeps
   comes from a different pulse (1.04 to 1.12 returns per line of sight), so
-  its clouds hold 1.7 to 1.8 times the lines of sight of a pulse-thinned cloud
+  its clouds hold 1.6 to 1.8 times the lines of sight of a pulse-thinned cloud
   with the same first returns.
 
 ## Scores under each scheme
@@ -165,7 +177,8 @@ pulses, and the paired difference, pulses minus returns:
   baseline the 24 differences run from −0.015 to +0.025. Three exclude zero:
   `multichm` (+0.012) and AMS3D (−0.012) at the QL2 level, both narrowly, and
   `lmfauto` at 0.6 pulses/m² (+0.025). Twenty of the 24 point estimates are
-  positive: whole pulses cost these detectors nothing.
+  positive, and the one loss whose interval excludes zero, AMS3D's at the QL2
+  level, is narrow.
 - The canopy-model detectors read the highest returns, and both schemes hold
   the same first returns. The extra lines of sight of thinning by returns are
   later returns from inside the canopy, which a canopy model does not use.
@@ -191,7 +204,7 @@ With whole pulses SegmentAnyTree places more detections at every level and
 recalls 0.06 to 0.10 more of the stems. Its F1 at native density on these
 plots is 0.493. With thinned returns it has lost 0.030 of that at the QL2
 level, 0.104 at 1.1 pulses/m² and 0.358 at 0.6; with whole pulses 0.009,
-0.059 and 0.245. The fall between 1.1 and 0.6 pulses/m² is 0.25 with thinned
+0.060 and 0.245. The fall between 1.1 and 0.6 pulses/m² is 0.25 with thinned
 returns and 0.19 with whole pulses.
 
 By site, F1 with thinned returns and with whole pulses, and the difference:
@@ -254,12 +267,14 @@ plots):
 SegmentAnyTree's semantic head labels the same share of points as tree under
 both schemes. Its grouping stage, which searches within a fixed radius of
 0.3 m, assigns more of them when pulses are whole, and about twice as many
-instances at 0.6 pulses/m². A whole pulse gives each of its returns
-neighbours along the beam; single returns of different pulses stand alone.
-With whole pulses the share grouped at 0.6 pulses/m² (0.14) lies between the
-shares grouped with thinned returns at 1.1 (0.24) and at 0.6 (0.06): the
-grouping still empties, later. ForestFormer3D keeps grouping under both
-schemes.
+instances at 0.6 pulses/m². Why was not tested: the radius acts on points
+shifted toward their predicted tree centres, which the audit does not record,
+and in the clouds themselves the returns of one pulse lie a median of about
+2 m apart, so whole pulses give a point no more neighbours within 0.3 m than
+thinned returns do. With whole pulses the share grouped at 0.6 pulses/m²
+(0.14) lies between the shares grouped with thinned returns at 1.1 (0.24) and
+at 0.6 (0.06): the grouping still empties, later. ForestFormer3D keeps
+grouping under both schemes.
 
 ## Rank agreement with native density
 
@@ -289,18 +304,26 @@ With eight detectors the correlation takes few values.
   comparison sits at about 4.6 pulses/m², denser than the levels tested here;
   it more likely lies in what the flights differ in otherwise (sensor, year,
   canopy change, swath geometry).
-- **SegmentAnyTree's collapse below the QL2 level stands, and the paper's
-  numbers for it are a lower bound at these sites.** With whole pulses it
-  keeps 0.04 more F1 at 1.1 pulses/m² and 0.11 more at 0.6, is behind the
-  baseline without its smoothing at 1.1 pulses/m² and collapses at 0.6 under
-  both schemes. How deep the collapse is depends on the site: to 0.156 in
-  WREF's old growth, absent in SJER's open woodland with whole pulses.
-- **At the QL2 level nothing changes.** Every detector's lead over either
-  baseline changes by at most 0.022, and SegmentAnyTree, the routing's pick
-  from that level up, is not worse with whole pulses.
-- **The mechanism of the collapse is sharper.** It depends on how many
-  neighbours each point has within the grouping radius, which pulse structure
-  changes at a fixed density, and not on first-return density alone.
+- **SegmentAnyTree's collapse below the QL2 level stands, and pooled over these
+  sites the paper's numbers for it are lower than its scores on whole-pulse
+  clouds.** With whole pulses it keeps 0.04 more F1 at 1.1 pulses/m² and 0.11
+  more at 0.6, is behind the baseline without its smoothing at 1.1 pulses/m² and
+  collapses at 0.6 under both schemes. At SJER alone its scores at the QL2 level
+  and at 1.1 pulses/m² are not lower with thinned returns, and against natively
+  sparse flights thinning was optimistic for its recall, so the paper's numbers
+  are not a lower bound on what it would score on a sparse acquisition. How deep
+  the collapse is depends on the site: to 0.156 in WREF's old growth, absent in
+  SJER's open woodland with whole pulses.
+- **At the QL2 level little changes.** Every detector's lead over either
+  baseline changes by at most 0.022. Only AMS3D's lead over CHM-VWF changes by
+  an amount whose interval excludes zero (−0.022 [−0.038, −0.006]), and only
+  the reading of `ptrees` changes, from a narrow lead over CHM-VWF
+  (+0.025 [+0.002, +0.050]) to level (+0.014 [−0.007, +0.036]).
+  SegmentAnyTree, the routing's GPU pick from the QL2 floor up, is not worse
+  with whole pulses.
+- **The collapse does not follow first-return density alone.** At one
+  first-return density, whole pulses raise the share of tree points grouped
+  into instances (0.14 against 0.06 at 0.6 pulses/m²); why was not tested.
 
 ## Limitations
 

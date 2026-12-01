@@ -85,3 +85,42 @@ test_that("frozen_clip records pulse thinning and refuses a cache of the other s
   expect_null(jsonlite::read_json(r$manifest, simplifyVector = TRUE)$thinning)
   expect_error(clip("chunks"), "should be one of")
 })
+
+test_that("pulse thinning caps each cell's quota at the pulses it holds", {
+  # One dense 5 m cell beside two sparse ones: the uniform quota q must solve
+  # sum(pmin(q, held)) = expected_first, and the sparse cells keep every pulse.
+  set.seed(3)
+  held <- c(2000, 20, 20)
+  n <- sum(held)
+  k <- sample(1:2, n, replace = TRUE)
+  x0 <- unlist(lapply(seq_along(held), function(j) runif(held[j], 5 * (j - 1) + 0.5, 5 * j - 0.5)))
+  y0 <- runif(n, 0.5, 4.5)
+  pts <- rbindlist(lapply(seq_len(n), function(i) {
+    r <- seq_len(k[i])
+    data.table(X = x0[i], Y = y0[i], Z = 30 - 7 * (r - 1), gpstime = 1000 + i * 2.5e-6,
+               ReturnNumber = r, NumberOfReturns = k[i],
+               Classification = ifelse(r == k[i], 2L, 5L))
+  }))
+  las <- LAS(pts); sf::st_crs(las) <- 32610L
+  set.seed(1); out <- frozen_thin_pulses(las, rung = 2, res = 5)
+  q <- out$pulse_target * 25
+  expect_gt(q, 20)                                   # the cap binds in the sparse cells
+  expect_equal(sum(pmin(q, held)), out$expected_first, tolerance = 1e-6)
+  first <- out$las@data[ReturnNumber == 1L]
+  expect_equal(as.integer(table(factor(floor(first$X / 5), levels = 0:2))[2:3]), c(20L, 20L))
+  expect_lt(abs(out$pulses_kept - out$expected_first), 1)   # only the dense cell rounds
+})
+
+test_that("a fractional quota is rounded per cell at random, so the expectation holds", {
+  las <- synth_pulses()                              # q is about 27.5 at rung 2
+  kept <- vapply(1:40, function(s) {
+    set.seed(s); frozen_thin_pulses(las, rung = 2, res = 5)$pulses_kept
+  }, numeric(1))
+  set.seed(1); out <- frozen_thin_pulses(las, rung = 2, res = 5)
+  q <- out$pulse_target * 25
+  expect_gt(q - floor(q), 0.2); expect_lt(q - floor(q), 0.8)
+  first <- out$las@data[ReturnNumber == 1L]
+  cells <- table(paste(floor(first$X / 5), floor(first$Y / 5)))
+  expect_true(all(c(floor(q), ceiling(q)) %in% cells))   # both roundings occur
+  expect_equal(mean(kept), out$expected_first, tolerance = 3 / out$expected_first)
+})

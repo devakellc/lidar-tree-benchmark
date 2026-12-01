@@ -9,9 +9,10 @@
 # arms and the plot resamples fixed, and its change from native density in both
 # runs (repeat_contrasts.csv); and, with the density routing's cell table, the
 # GPU pick of the QL1-or-denser band, whose cells are all native, recomputed
-# with the repeat (band_a.csv), which must reproduce the routing's own scores
-# from the first run. Equal support is enforced: every arm must cover every
-# declared cell of the repeated rungs.
+# with the repeat on the routing's own resamples (band_a.csv); the first run
+# must reproduce the routing's pick, scores, margin and margin interval
+# (routing_picks.csv and routing_contrasts.csv next to ROUTING). Equal support
+# is enforced: every arm must cover every declared cell of the repeated rungs.
 #   Rscript scripts/analyze_learned_repeats.R BASE=<job dir> REPEATS=<job dir>
 #     [ARMS=forestformer3d,treeisonet]
 #     [OTHERS=segmentanytree,chm_vwf,multichm,lmfauto,ptrees,ams3d]
@@ -59,13 +60,26 @@ lr_pick <- function(rows, swap, candidates) {
 
 # The routing's QL1-or-denser band (band A): its cells, all at native density,
 # per region; the pick and margin of each run (first, then each repeat), and
-# the bootstrap interval of the pick-minus-runner-up F1 on the first run's
-# resamples of the band's plots.
-lr_band_a <- function(rows, reps, routing, regions = MT_REGIONS, n_boot = MT_N_BOOT,
+# the bootstrap interval of the pick-minus-runner-up F1 on the routing's
+# resamples: one draw over every plot of the population (`plots`), each scope
+# taking its rows, and plots without a band-A cell counting zero.
+lr_band_a <- function(rows, reps, routing, plots, regions = MT_REGIONS, n_boot = MT_N_BOOT,
                       seed = MT_SEED, candidates = LR_GPU_ARMS) {
   cells <- routing[routing$band == "A", , drop = FALSE]
   if (any(cells$level != "native")) stop("Band A holds a cell that is not at native density")
   key <- function(x) paste(x$site, x$plot, sep = "::")
+  if (!all(key(cells) %in% plots)) stop("A band-A cell lies outside the resampled plots")
+  Wall <- mt_plot_weights(sub("::.*$", "", plots), sub("^[^:]*::", "", plots), n_boot, seed)
+  zero_fill <- function(x, ids) {
+    out <- do.call(rbind, lapply(split(x, x$detector), function(d) {
+      m <- d[match(ids, key(d)), c("TP", "n_ref", "n_det", "tp_core")]
+      m[is.na(m)] <- 0
+      data.frame(site = sub("::.*$", "", ids), plot = sub("^[^:]*::", "", ids),
+                 detector = d$detector[1], rung = "native", m, stringsAsFactors = FALSE)
+    }))
+    rownames(out) <- NULL
+    out
+  }
   nat <- rows[rows$rung == "native" & key(rows) %in% key(cells), , drop = FALSE]
   runs <- c(list(first = list()), lapply(reps, function(r)
     lapply(r, function(x) x[x$rung == "native" & key(x) %in% key(cells), , drop = FALSE])))
@@ -74,14 +88,15 @@ lr_band_a <- function(rows, reps, routing, regions = MT_REGIONS, n_boot = MT_N_B
   for (sc in names(scopes)) {
     xs <- nat[nat$site %in% scopes[[sc]], , drop = FALSE]
     if (!nrow(xs)) next
-    W <- mt_plot_weights(xs$site, xs$plot, n_boot, seed)
+    W <- Wall[sub("::.*$", "", rownames(Wall)) %in% scopes[[sc]], , drop = FALSE]
     for (n in names(runs)) {
       swap <- lapply(runs[[n]], function(x) x[x$site %in% scopes[[sc]], , drop = FALSE])
       p <- lr_pick(xs, swap, candidates)
       xr <- xs[!xs$detector %in% names(swap), , drop = FALSE]
       for (a in names(swap)) xr <- rbind(xr, swap[[a]][, names(xr)])
-      s <- mt_boot_scores(xr[xr$detector %in% p$detector[1:2], , drop = FALSE], W,
-                          c("detector", "rung"))
+      two <- xr[xr$detector %in% p$detector[1:2], , drop = FALSE]
+      two$tp_core[two$n_det == 0] <- 0
+      s <- mt_boot_scores(zero_fill(two, rownames(W)), W, c("detector", "rung"))
       ci <- mt_contrast(s, paste(p$detector[2], "native", sep = "|"),
                         paste(p$detector[1], "native", sep = "|"), "F1")
       out[[length(out) + 1]] <- cbind(
@@ -93,6 +108,29 @@ lr_band_a <- function(rows, reps, routing, regions = MT_REGIONS, n_boot = MT_N_B
     }
   }
   do.call(rbind, out)
+}
+
+# The first run must reproduce the routing's band-A pick, runner-up, F1,
+# margin and margin interval (routing_picks.csv, routing_contrasts.csv).
+lr_check_routing <- function(ba, routing_dir, tol = 1e-12) {
+  pk <- read.csv(file.path(routing_dir, "routing_picks.csv"), stringsAsFactors = FALSE)
+  pk <- pk[pk$route == "gpu" & pk$band == "A", , drop = FALSE]
+  rc <- read.csv(file.path(routing_dir, "routing_contrasts.csv"), stringsAsFactors = FALSE)
+  f <- ba[ba$run == "first" & ba$rank <= 2, , drop = FALSE]
+  ca <- f[f$scope == "California", , drop = FALSE]
+  if (nrow(pk) != 1 || ca$detector[1] != pk$pick || ca$detector[2] != pk$ca_runner_up ||
+      abs(ca$F1[1] - pk$ca_F1) > tol || abs(ca$F1[2] - pk$ca_runner_up_F1) > tol ||
+      abs(ca$margin[1] - pk$ca_margin) > tol)
+    stop("The first run does not reproduce the routing's band-A pick")
+  for (sc in unique(f$scope)) {
+    y <- f[f$scope == sc, , drop = FALSE]
+    r <- rc[rc$scope == sc & rc$slice == "A" & rc$policy == "gpu_route" &
+              rc$versus == y$detector[2] & rc$metric == "F1", , drop = FALSE]
+    if (nrow(r) != 1 || max(abs(c(y$margin[1] - r$estimate, y$margin_lower[1] - r$lower,
+                                  y$margin_upper[1] - r$upper))) > tol)
+      stop("The first run's band-A margin in ", sc, " differs from routing_contrasts.csv")
+  }
+  invisible(TRUE)
 }
 
 # The reading of a contrast, as the paper words it: level when its interval
@@ -245,9 +283,15 @@ lr_main <- function() {
   ba <- NULL
   if (file.exists(ROUTING) && "native" %in% RUNGS) {
     routing <- read.csv(ROUTING, stringsAsFactors = FALSE, colClasses = c(level = "character"))
+    whole <- setequal(SITES, unique(routing$site)) && N_BOOT == MT_N_BOOT && SEED == MT_SEED
     routing <- routing[routing$site %in% SITES, , drop = FALSE]
-    ba <- lr_band_a(eq, reps, routing, n_boot = N_BOOT, seed = SEED,
+    allpop <- pop[pop[[paste0("in_", POP)]], , drop = FALSE]
+    ba <- lr_band_a(eq, reps, routing, sort(unique(paste(allpop$site, allpop$plotID, sep = "::"))),
+                    n_boot = N_BOOT, seed = SEED,
                     candidates = intersect(LR_GPU_ARMS, c(ARMS, OTHERS)))
+    # Checked only when this run covers the routing's sites with its draws.
+    if (whole) lr_check_routing(ba, dirname(ROUTING)) else
+      cat("band A not checked against the routing (other sites, draws or seed)\n")
     write.csv(ba, file.path(OUT, "band_a.csv"), row.names = FALSE)
   } else cat("no routing cells at ", ROUTING, "; band A skipped\n", sep = "")
   writeLines(c(sprintf("Population %s, %d plots, rungs %s; root %s; %d draws, seed %d.",

@@ -23,7 +23,8 @@
 #     [NOSMOOTH_RETURNS=<job dir>:<root>,...]
 #     [ARMS=chm_vwf,multichm,lmfauto,ptrees,ams3d,forestformer3d,treeisonet,segmentanytree]
 #     [RUNGS=<the pulse roots' rungs>] [SITES=<the pulse roots' sites>] [POP=adopted]
-#     [NATIVE=<job dir>:<root>, default the first RETURNS part]
+#     [NATIVE=<job dir>:<root>, default the RETURNS part whose root holds the
+#     most rungs]
 #     [N_BOOT=1000] [SEED=20261002] [DENSITY=1] [INSTANCES=1] [CORES=8]
 #     [OUT=<first pulse job dir>/neon/pulse_thinning]
 # Each rung must be held by exactly one root of each scheme.
@@ -401,6 +402,12 @@ pt_main <- function() {
   }
   parts_arg <- function(key) if (is.null(A[[key]])) list() else lapply(split_arg(A[[key]], ""), pt_part)
   nos_pulse <- parts_arg("NOSMOOTH_PULSE"); nos_ret <- parts_arg("NOSMOOTH_RETURNS")
+  for (p in nos_pulse) if (pt_thinning(p$root) != "pulses")
+    stop("NOSMOOTH_PULSE root is not pulse-thinned: ", p$root)
+  for (p in nos_ret) if (pt_thinning(p$root) != "returns")
+    stop("NOSMOOTH_RETURNS root is not point-thinned: ", p$root)
+  for (p in c(nos_pulse, nos_ret)) if (!pt_same_population(popn, pt_population(p$root, SITES, POP)))
+    stop(pulses[[1]]$root, " and ", p$root, " declare different plots or stems")
   BASES <- c(PT_BASE, if (length(nos_pulse) && length(nos_ret)) PT_NOSMOOTH)
 
   status <- list(); rows <- list(); parts <- list(returns = list(), pulses = list())
@@ -417,11 +424,15 @@ pt_main <- function() {
     for (a in ARMS) got <- c(got, list(
       pt_rows(rp, a, paste0(a, "@returns"), SITES, POP, keys, nref),
       pt_rows(pp, a, paste0(a, "@pulses"), SITES, POP, keys, nref)))
-    if (PT_NOSMOOTH %in% BASES) got <- c(got, list(
-      pt_rows(part_for(nos_ret, r, "NOSMOOTH_RETURNS"), PT_BASE, paste0(PT_NOSMOOTH, "@returns"),
-              SITES, POP, keys, nref),
-      pt_rows(part_for(nos_pulse, r, "NOSMOOTH_PULSE"), PT_BASE, paste0(PT_NOSMOOTH, "@pulses"),
-              SITES, POP, keys, nref)))
+    if (PT_NOSMOOTH %in% BASES) {
+      nr <- part_for(nos_ret, r, "NOSMOOTH_RETURNS"); np <- part_for(nos_pulse, r, "NOSMOOTH_PULSE")
+      # The unsmoothed baseline of each scheme runs on that scheme's root of the rung.
+      if (!identical(nr$root, rp$root) || !identical(np$root, pp$root))
+        stop("Rung ", r, ": a NOSMOOTH root is not the root of its scheme (", nr$root, ", ", np$root, ")")
+      got <- c(got, list(
+        pt_rows(nr, PT_BASE, paste0(PT_NOSMOOTH, "@returns"), SITES, POP, keys, nref),
+        pt_rows(np, PT_BASE, paste0(PT_NOSMOOTH, "@pulses"), SITES, POP, keys, nref)))
+    }
     for (x in got) {
       status[[length(status) + 1]] <- cbind(rung = r, x$status)
       rows[[length(rows) + 1]] <- x$rows
@@ -452,7 +463,13 @@ pt_main <- function() {
   # Rank stability under each scheme: Spearman correlation of the arms' F1 at
   # native density with their F1 at each thinned rung, on the same plots.
   rk <- NULL
-  nat <- if (is.null(A[["NATIVE"]])) returns[[1]] else pt_part(A[["NATIVE"]])
+  # By default the native rows come from the RETURNS part whose root holds the
+  # most thinned rungs (the canonical root), whatever the order of the parts.
+  nat <- if (is.null(A[["NATIVE"]]))
+    returns[[which.max(vapply(returns, function(p) length(p$rungs), integer(1)))]] else
+      pt_part(A[["NATIVE"]])
+  if (!pt_same_population(popn, pt_population(nat$root, SITES, POP)))
+    stop(pulses[[1]]$root, " and ", nat$root, " declare different plots or stems")
   nrows <- lapply(ARMS, function(a) pt_rows(nat, a, a, SITES, POP, ok_keys(nat$root, "native"), nref))
   if (all(vapply(nrows, function(x) x$status$status == "included", logical(1)))) {
     nat_rows <- do.call(rbind, lapply(nrows, `[[`, "rows"))
@@ -463,7 +480,8 @@ pt_main <- function() {
       if (is.null(rs)) NULL else cbind(rung = r, scheme = sch_, rs)
     }))))
     if (!is.null(rk)) write.csv(rk, file.path(OUT, "rank_stability.csv"), row.names = FALSE)
-  } else cat("native rows of ", nat$dir, " are incomplete; rank stability skipped\n", sep = "")
+  } else stop("native rows of ", nat$dir, " are incomplete; set NATIVE= to the job directory ",
+              "of the arms' native runs")
   den_sum <- NULL; den_pair <- NULL
   if (DENSITY) {
     cells <- unique(eq[, c("site", "plot", "rung", "scheme")])

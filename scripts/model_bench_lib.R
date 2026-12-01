@@ -261,9 +261,9 @@ frozen_canonical <- function(las) {               # modifies las@data by referen
 # keeps min(N, round(rung * res^2)) * F / N of them), so the pulse density of
 # the pulse-thinned clip is the first-return density that labels the
 # point-thinned level, and the schemes differ in the lines of sight. A pulse
-# whose first return is missing from the clip (about 1% in the NEON clips)
-# counts as a pulse, so the clip's first-return density falls that much short
-# of the point-thinned clip's. A fractional q is rounded per cell at random,
+# whose first return is missing from the clip (1 to 2% in the NEON clips,
+# mostly pulses at the clip edge) counts as a pulse, so the clip's
+# first-return density falls that much short of the point-thinned clip's. A fractional q is rounded per cell at random,
 # so its expectation holds. The grid is aligned to multiples of `res`, as
 # homogenize's is. Pulses are runs of equal GPS time in the time-sorted
 # canonical clip (lidR::retrieve_pulses); a clip whose times do not separate

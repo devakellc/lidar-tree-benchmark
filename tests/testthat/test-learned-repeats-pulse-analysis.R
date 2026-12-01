@@ -29,7 +29,8 @@ test_that("the band-A pick pools summed counts and swaps in the repeated arm", {
   expect_identical(swapped$detector[1], "forestformer3d")
   expect_equal(swapped$F1[1], f1(13, 20, 13, 17))
   routing <- data.frame(site = "SJER", plot = c("P1", "P2"), level = "native", band = "A")
-  ba <- lr_band_a(rows, list(repeat1 = list(forestformer3d = rep_ff)), routing,
+  ids <- c("SJER::P1", "SJER::P2")
+  ba <- lr_band_a(rows, list(repeat1 = list(forestformer3d = rep_ff)), routing, ids,
                   regions = list(California = "SJER"), n_boot = 100, seed = 1,
                   candidates = c("segmentanytree", "forestformer3d", "chm_vwf"))
   b1 <- ba[ba$scope == "California" & ba$run == "first", ]
@@ -37,7 +38,7 @@ test_that("the band-A pick pools summed counts and swaps in the repeated arm", {
   expect_true(b1$margin_lower[1] <= b1$margin[1] && b1$margin[1] <= b1$margin_upper[1])
   expect_identical(ba$detector[ba$scope == "California" & ba$run == "repeat1"][1], "forestformer3d")
   routing$level[2] <- "8"
-  expect_error(lr_band_a(rows, list(), routing, regions = list(California = "SJER")),
+  expect_error(lr_band_a(rows, list(), routing, ids, regions = list(California = "SJER")),
                "not at native density")
 })
 
@@ -150,4 +151,52 @@ test_that("instance assignment pools core points over the cells both schemes hol
   expect_equal(s$assigned_of_tree[s$scheme == "pulses"], 1)
   expect_equal(s$assigned_of_tree[s$scheme == "returns"], 2 / 3)
   expect_equal(s$mean_points[s$scheme == "pulses"], 3)
+})
+
+test_that("band-A margin intervals are drawn on the routing's resamples", {
+  # Two sites, one plot of each outside band A: the interval must come from one
+  # draw over every plot, the plots outside the band counting zero.
+  sites <- rep(c("SJER", "SOAP"), each = 4); plots <- paste0("P", 1:8)
+  sam <- c(6, 5, 7, 4, 6, 8, 3, 5); ff <- c(5, 6, 6, 5, 7, 5, 4, 6)
+  rows <- rbind(lrp_cells("segmentanytree", sites, plots, "native", sam, rep(9, 8), sam),
+                lrp_cells("forestformer3d", sites, plots, "native", ff, rep(10, 8), ff))
+  routing <- data.frame(site = sites, plot = plots, level = "native",
+                        band = ifelse(plots %in% c("P4", "P8"), "B", "A"),
+                        stringsAsFactors = FALSE)
+  ids <- sort(paste(sites, plots, sep = "::"))
+  W <- mt_plot_weights(sub("::.*", "", ids), sub(".*::", "", ids), 200, 7)
+  f1d <- function(det) {
+    x <- rows[rows$detector == det & !rows$plot %in% c("P4", "P8"), ]
+    M <- W[paste(x$site, x$plot, sep = "::"), , drop = FALSE]
+    r <- colSums(M * x$TP) / colSums(M * x$n_ref)
+    p <- colSums(M * x$tp_core) / colSums(M * x$n_det)
+    2 * r * p / (r + p)
+  }
+  want <- unname(quantile(f1d("segmentanytree") - f1d("forestformer3d"), c(0.025, 0.975)))
+  ba <- lr_band_a(rows, list(), routing, ids, regions = list(California = c("SJER", "SOAP")),
+                  n_boot = 200, seed = 7, candidates = c("segmentanytree", "forestformer3d"))
+  b <- ba[ba$scope == "California", ][1, ]
+  expect_equal(c(b$margin_lower, b$margin_upper), want)
+  expect_error(lr_band_a(rows, list(), routing, ids[-1], regions = list(California = c("SJER", "SOAP"))),
+               "outside the resampled plots")
+})
+
+test_that("the first run must reproduce the routing's band-A pick and intervals", {
+  d <- tempfile(); dir.create(d); on.exit(unlink(d, recursive = TRUE))
+  ba <- data.frame(scope = rep(c("California", "five sites"), each = 2), run = "first",
+                   detector = rep(c("segmentanytree", "forestformer3d"), 2), rank = rep(1:2, 2),
+                   F1 = c(0.456, 0.447, 0.497, 0.493), margin = rep(c(0.009, 0.004), each = 2),
+                   margin_lower = rep(c(-0.028, -0.018), each = 2),
+                   margin_upper = rep(c(0.043, 0.024), each = 2), stringsAsFactors = FALSE)
+  write.csv(data.frame(route = "gpu", band = "A", pick = "segmentanytree", ca_F1 = 0.456,
+                       ca_runner_up = "forestformer3d", ca_runner_up_F1 = 0.447, ca_margin = 0.009),
+            file.path(d, "routing_picks.csv"), row.names = FALSE)
+  rc <- data.frame(scope = c("California", "five sites"), slice = "A", policy = "gpu_route",
+                   versus = "forestformer3d", metric = "F1", estimate = c(0.009, 0.004),
+                   lower = c(-0.028, -0.018), upper = c(0.043, 0.024))
+  write.csv(rc, file.path(d, "routing_contrasts.csv"), row.names = FALSE)
+  expect_true(lr_check_routing(ba, d))
+  rc$lower[1] <- -0.025
+  write.csv(rc, file.path(d, "routing_contrasts.csv"), row.names = FALSE)
+  expect_error(lr_check_routing(ba, d), "differs from routing_contrasts.csv")
 })
