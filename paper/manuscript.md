@@ -319,7 +319,9 @@ the cores, with 79 of its 106 cores below 2 pulses/m². The baseline's density
 rules (Section 4.1) read the whole-clip density, as in the runs. Thinning
 removes returns rather than whole pulses and equalises density across the 5 m
 cells, so the thinned levels lack the swath-overlap and scan-angle variation of
-a real acquisition. Each level is one seeded realisation shared by all
+a real acquisition and hold returns of more pulses than one would record; a
+post hoc check thinned the three sparsest levels by whole pulses instead
+(Sections 5.6 and S29). Each level is one seeded realisation shared by all
 detectors. At the three California sites, on an earlier population without the
 DBH floor, eleven independent seeds give a standard deviation of per-site F1 of
 0.005 to 0.028 for the baseline; the spread was not measured for the other
@@ -564,12 +566,15 @@ metrics. Pooling by counts weights the sites by their stems: Washington holds
 74% of them and WREF alone 42%, so the five-site estimates are largely
 Washington estimates. The intervals express plot sampling only and condition on
 the five sites. They leave out thinning noise, stem-position uncertainty and
-run-to-run variation, since each learned-detector cell was inferred once.
-SegmentAnyTree's output was identical between serial and parallel workers.
-ForestFormer3D seeds its queries by farthest-point sampling from a random start
-and we fixed no seed, so its runs are not expected to repeat bit for bit;
-ForestMamba, a fork of its code, moved by up to 0.007 pooled F1 between two runs
-(Section S23). Nor are the intervals adjusted for multiple contrasts: of the 90
+run-to-run variation: the tables hold one inference run per learned-detector
+cell. SegmentAnyTree's output was identical between serial and parallel workers,
+and a post hoc second run of TreeisoNet at native density and at 0.6 pulses/m²
+repeated every cell. ForestFormer3D seeds its queries by farthest-point sampling
+from a random start and we fixed no seed: its second run repeated the counts of
+15 to 18% of the cells and moved its pooled F1 by 0.006 and 0.002, a single
+site's by up to 0.018 and no five-site contrast to another reading (Section
+S30), much as ForestMamba, a fork of its code, moved between two runs (0.007;
+Section S23). Nor are the intervals adjusted for multiple contrasts: of the 90
 corrected-lead contrasts at 4 and 2 m on the nominal cores of the five sites, 40
 exclude zero and eleven of these are positive leads, where about five exclusions
 would be expected under a global null, so the conclusions rest on families of
@@ -764,7 +769,9 @@ a quarter of its recall on the way (0.604 to 0.467). Below that level it
 collapses, to F1 0.376 at 1.1 pulses/m² and 0.128 at 0.6, while its recall falls
 to 0.308 and 0.074 and its precision rises slightly. It returned no core
 detection in 19 of the 106 plots at 0.6 pulses/m², and such empty cells count as
-zero recall. The collapse is not a loss of chance agreement: its corrected F1
+zero recall. Thinning whole pulses instead of returns softens the collapse
+without removing it (Section 5.6). The collapse is not a loss of chance
+agreement: its corrected F1
 falls from 0.229 at native density to 0.150 and 0.047 (Fig. 3d). ForestFormer3D
 declines slowly, by 0.08 F1 over the whole series, and TreeisoNet stays between
 0.440 and 0.453. The classical detectors differ as much among themselves.
@@ -1031,6 +1038,23 @@ both detectors run on it: between 3DEP and NEON clouds both thinned to 2
 points/m² (about 1.2 pulses/m² in the plot cores), CHM-VWF differs by −0.026
 [−0.057, +0.006] F1 and `multichm` by −0.015 [−0.037, +0.009].
 
+That optimism is unlikely to come from thinning returns instead of whole
+pulses. A post hoc check thinned the three sparsest levels, the only ones
+tested, by whole pulses at the same first-return density, at the three sites
+whose GPS times separate pulses (SJER, WREF and ABBY: 69 plots and 1,920 stems,
+97% of them in Washington; Section S29). The pulse-thinned clouds hold about 0.6
+times the lines of sight of the levels thinned by returns, and no detector
+scores clearly lower on them. Seven of the eight detectors, and the baseline
+without its smoothing, score within −0.015 to +0.025 F1 of their scores on
+thinned returns. SegmentAnyTree scores higher with whole pulses, by 0.021
+[0.002, 0.040] F1 at the QL2 level, 0.044 [0.025, 0.064] at 1.1 pulses/m² and
+0.113 [0.080, 0.143] at 0.6, because its grouping stage assigns more points
+when the returns of a pulse stay together. It still collapses, from 0.484 at
+the QL2 level to 0.248 at 0.6 pulses/m²: to 0.156 in WREF's old growth, and not
+at all in SJER's open woodland, on 57 stems. For this detector thinning by
+returns is pessimistic, and Table 4 understates it below the QL2 level on
+whole-pulse clouds, by about 0.04 and 0.11 F1 at these sites.
+
 ![Figure 6.](figures/figure_6.png)
 
 **Figure 6.** Recall on the natively sparse 2017 and 2018 flights and on the
@@ -1111,7 +1135,9 @@ the five classical ones with only a CPU; the Washington cells check each pick
 cautions apply. The table was designed after the results were known. Its GPU
 picks above the floor lead ForestFormer3D by 0.009 and 0.002 F1 on the
 development data, with intervals that include zero and margins of the size of
-the run-to-run variation measured for ForestMamba (0.007 F1; Section S23). And
+ForestFormer3D's run-to-run variation: in a second run its F1 on the cells of
+the densest band moved by 0.008, which left the pick in place and the margin at
+0.017 (Section S30). And
 the pick between the floors changes with the definition of density.
 
 At QL1 density or denser, at least 8 pulses/m², a user with a GPU can run either
@@ -1231,7 +1257,11 @@ point count instead. In SegmentAnyTree the grouping stage fails, not the learned
 semantics, and not through its fixed 0.3 m search radius alone: in a post hoc
 check on ten California plots at 1.1 and 0.6 pulses/m², radii of 1.5 and 3 times
 the point spacing changed F1 by −0.02 to +0.03, within intervals that include
-zero, and the larger merged neighbouring trees (Section S18). The coarse voxels
+zero, and the larger merged neighbouring trees (Section S18). Pulse structure
+matters as well as density: with whole pulses thinned to the same first-return
+density, so that each return keeps its neighbours along the beam, the grouped
+share of tree points at 0.6 pulses/m² is 0.14 against 0.06 at the three sites
+of Section S29, and the collapse is shallower. The coarse voxels
 of TreeisoNet's localisation pass aggregate sparse returns, consistent with its
 flat response. Ablations by the model authors would settle the mechanisms.
 
@@ -1267,11 +1297,11 @@ bias the results, and where it is tested.
 | --- | --- | --- |
 | Incomplete reference: unmapped or uncensused trees, half of each tower core unsampled; stems measured up to four years from the flight, on three SOAP plots only before a fire | Lowers every detector's precision, the baseline's most; in simulation an unsampled half of a core lowers a real F1 lead, and inside censused subplots the segmenters' leads widen; ForestFormer3D's lead vanishes on flight-year stems; leaving out the fire plots changes little | Sections 4.3, 5.1, 5.5, S4, S5, S12, S14, S20, S21 and S27 |
 | A 4 m match radius admits chance matches; the shift null is not an estimate of the chance part of a score | Raises every F1, shifted copies reaching 70 to 79% of native F1; in simulation corrected F1 leads understate a difference in skill when the extra detections are of the leader's own trees or uniform and overstate it when they lie beside trees (unmapped trees, split crowns), and corrected recall credits extra detections; the segmenters split crowns at about half the simulated rate or less, enough for part of their recall lead, and where the unmapped trees stand is not measured | Sections 4.2, 5.1, S12, S21, S27 and S28 |
-| Thinning instead of native sparse acquisitions; one seed per density level | Optimistic, mildly for four detectors and strongly for SegmentAnyTree's recall, untested at or below QL2; seed spread measured for the baseline only | Sections 3.3, 3.4 and 5.6 |
+| Thinning instead of native sparse acquisitions, and of returns instead of whole pulses; one seed per density level | Optimistic against native flights, mildly for four detectors and strongly for SegmentAnyTree's recall, untested at or below QL2; against thinning by whole pulses, within 0.025 F1 for seven detectors and pessimistic for SegmentAnyTree, by 0.02 to 0.11 F1 at the three sparsest levels of three sites; seed spread measured for the baseline only | Sections 3.3, 3.4, 5.6 and S29 |
 | The baseline's pre-declared smoothing rule | Costs it about 0.06 F1 and 0.02 to 0.04 corrected F1 on the thinned levels, inflating the leads over it | Sections 5.2 and S16 |
 | Settings developed in California; chance null, censused null, unsmoothed baseline, core densities, the simulation of the correction, the split-crown count and the decision table of Section 6.1 added post hoc | Favour California scores, Washington held out; choices not blind to Washington, the table's picks selected on California only, and its pick between the QL2 and QL1 floors changes with the definition of density | Sections 4.5, 4.7, 5.3, 6.1, S11, S19, S25, S26, S27 and S28 |
 | Pooling weights sites by stems, Washington holding 74%; intervals not adjusted for multiple contrasts | Five-site estimates are mostly Washington estimates; about five of 90 corrected-lead contrasts would exclude zero by chance alone | Sections 4.4 and S19 |
-| Learned detectors inferred once; TreeisoNet's threshold untuned for its voxel, no dense-domain control; Li 2012 run at native density only | Run-to-run variation of ForestFormer3D and TreeisoNet unknown, and of the size of the margins that decide the decision table's picks if it resembles ForestMamba's; TreeisoNet's precision-recall balance, hence its flat response, is that of an arbitrary operating point; Li 2012's density response unknown | Not tested (Sections 4.1, 4.4 and 6.1) |
+| One inference run per learned-detector cell in the tables; TreeisoNet's threshold untuned for its voxel, no dense-domain control; Li 2012 run at native density only | Between two runs ForestFormer3D's pooled F1 moves by up to 0.006 and a single site's by up to 0.018, the size of the margins that decide the decision table's picks; TreeisoNet repeats every cell, as SegmentAnyTree did between serial and parallel workers; TreeisoNet's precision-recall balance, hence its flat response, is that of an arbitrary operating point; Li 2012's density response unknown | Run-to-run variation: Sections 4.4, 6.1 and S30, two runs at two density levels; the rest not tested (Section 4.1) |
 | DeepForest trained on annotations from SJER and TEAK; checkpoints' training histories incomplete | Could favour DeepForest there, though its California lead does not follow them; overlap with the test data not excluded | Sections 3.5 and 5.3 |
 | Oak woodland and conifer forest in two western regions only; SJER's 31 March flight may precede its blue oaks' full leaf-out | Results may not transfer to closed-canopy broadleaf or deciduous forest | Not tested |
 | Mask quality not assessed on NEON | Rankings of masks rest on a proxy reference | Sections S7 and S8 |
@@ -1280,7 +1310,9 @@ Of the threats in Table 7, three bear on every conclusion: the reference is
 incomplete, so nominal-plot precision is a lower bound and the corrected scores,
 which measure agreement beyond shifted copies of the same detections, are not
 bounds on skill; every density below native is simulated by thinning, which the
-one native comparison, at 3 to 5 pulses/m², suggests is optimistic; and the
+one native comparison, at 3 to 5 pulses/m², suggests is optimistic, though
+probably not because returns were thinned instead of pulses (Section 5.6); and
+the
 chance null, its censused form, the unsmoothed baseline, the simulation of the
 correction, the split-crown count and the decision table were added after the
 five-site results were known. The learned detectors are
@@ -1320,7 +1352,9 @@ corrected leads are therefore not bounds on a difference in skill.
 Density response is a property of the individual model, not of its family (RQ2):
 SegmentAnyTree collapses just below the QL2 floor, between 1.8 and 1.1
 pulses/m², at its instance-grouping stage, while ForestFormer3D and TreeisoNet
-degrade gracefully. Below native density the five-site leads of ForestFormer3D,
+degrade gracefully. On clouds thinned by whole pulses instead of returns it
+keeps 0.04 to 0.11 more F1 below the floor at three sites and still collapses
+by 0.6 pulses/m². Below native density the five-site leads of ForestFormer3D,
 TreeisoNet and `multichm` over the baseline rest on its smoothing rule: without
 it the baseline is within 0.03 F1 of them, and above chance none of them leads
 it, on the nominal cores or inside censused subplots. The rule costs the
@@ -1373,7 +1407,8 @@ evaluation clips, field-stem references, plot populations, per-cell results and
 persisted detections, checkpoint hashes and container image identifiers are
 archived at Zenodo (DOI to be assigned at deposit), with a script that rebuilds
 every table from the archive, the density-routing analysis included; the radius
-check of Section S18 and the ForestMamba run of Section S23 are not in the
+check of Section S18, the ForestMamba run of Section S23, the pulse-thinned
+clips and runs of Section S29 and the repeat runs of Section S30 are not in the
 archive. The code is available at
 <https://github.com/devakellc/lidar-tree-benchmark> under the MIT licence.
 Third-party models are used under their own licences and are not redistributed;

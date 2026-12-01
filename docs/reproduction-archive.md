@@ -106,10 +106,12 @@ instead.
   frozen-root benchmark.
 - Logs, scratch figures and superseded copies of re-run outputs.
 - Runs added after the tables were fixed: the SegmentAnyTree grouping-radius
-  check of Section S18 of the supplement and the ForestMamba arm of Section
-  S23. Their reports in the repository,
-  `results/segmentanytree-radius-results.md` and
-  `results/forestmamba-results.md`, give the commands that regenerate them
+  check of Section S18 of the supplement, the ForestMamba arm of Section
+  S23, the pulse-thinned clips and their runs of Section S29 and the repeat
+  runs of ForestFormer3D and TreeisoNet of Section S30. Their reports in the
+  repository, `results/segmentanytree-radius-results.md`,
+  `results/forestmamba-results.md`, `results/pulse-thinning-results.md` and
+  `results/learned-repeat-results.md`, give the commands that regenerate them
   with a GPU.
 
 ## Licence

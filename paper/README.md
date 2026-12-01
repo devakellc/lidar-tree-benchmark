@@ -50,11 +50,16 @@ scores are no longer called conservative), and corrects citations and detector
 settings. On 18 November 2026 a count of split crowns in the benchmark's
 detections was added (Section S28): the segmenters split crowns at about half
 the simulated rate or less, enough for part of their corrected recall lead.
-With the routing moved to the supplement, the main text now has about 11,200
+On 1 December 2026 two checks that the review had asked for were added
+(Sections S29 and S30): thinning by whole pulses instead of returns, which
+softens SegmentAnyTree's collapse without removing it and leaves the other
+detectors unchanged, and second runs of ForestFormer3D and TreeisoNet, which
+put ForestFormer3D's run-to-run variation at 0.006 pooled F1.
+With the routing moved to the supplement, the main text now has about 11,600
 words of prose (9,200 before the revision) and the IEEE version 20 pages, the
-body ending on page 18 (18 and 16 before); the IEEE supplement has 29 pages
+body ending on page 18 (18 and 16 before); the IEEE supplement has 31 pages
 (19 before). The ISPRS Journal version, set in 12 pt on single-column A4 pages
-for review, has 37 pages and its supplement 30.
+for review, has 37 pages and its supplement 32.
 
 The [ISPRS Journal version](elsevier/README.md) uses Elsevier's elsarticle
 template. It keeps the highlights, the six keywords, the CRediT, competing
@@ -117,6 +122,8 @@ generated tables that report documents. The archive rebuilds those tables with
 | 4.1, 5.2, 6.1, 6.4 Baseline smoothing sensitivity | [baseline smoothing sensitivity](../results/baseline-smoothing-sensitivity-results.md) |
 | 3.1, 4.1, 6.2 Stands, apex floor, instance assignment | [instance audit](../results/instance-audit-results.md) |
 | 6.2 Grouping radius check (Section S18) | [radius check](../results/segmentanytree-radius-results.md) |
+| 3.3, 5.2, 5.6, 6.2, 7 Thinning by whole pulses (Section S29), added after the tables were fixed | [pulse-thinning study](../results/pulse-thinning-results.md) |
+| 4.4, 6.1 Repeat runs of ForestFormer3D and TreeisoNet (Section S30), added after the tables were fixed | [repeat runs](../results/learned-repeat-results.md) |
 | 4.3, 5.5 Reference completeness | [censused subplots](../results/census-support-results.md), [coverage gap](../results/coverage-gap-results.md) |
 | 4.5, 5.3 Regions | [configuration provenance](../docs/configuration-provenance.md), [master tables](../results/master-tables-results.md), [density ladder](../results/density-ladder-sweep-results.md) |
 | 4.4, 5.1, 5.2, 5.4 Accuracy, density, rank stability, crown classes | [master tables](../results/master-tables-results.md), [model comparison](../results/model-benchmark-results.md) |
@@ -143,6 +150,8 @@ generated tables that report documents. The archive rebuilds those tables with
 | Supplement S26 | [core density](../results/core-density-results.md) |
 | Supplement S27 | [chance-correction simulation](../results/chance-correction-simulation-results.md) |
 | Supplement S28 | [split-crown diagnostic](../results/split-crown-diagnostic-results.md) |
+| Supplement S29 | [pulse-thinning study](../results/pulse-thinning-results.md) |
+| Supplement S30 | [repeat runs](../results/learned-repeat-results.md) |
 
 Table 1's crown-class counts and stem heights come from `figure_1.csv`, the data
 file of Figure 1; Figure 7's per-panel recall and precision come from

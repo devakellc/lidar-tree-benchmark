@@ -25,8 +25,9 @@ DOI against the NEON release API on 2026-10-05.
 > detections, checkpoint hashes and container image identifiers are archived
 > at Zenodo (DOI to be assigned at deposit), with a script that rebuilds every
 > table from the archive, the density-routing analysis included; the radius
-> check of Section S18 and the ForestMamba run of Section S23 are not in the
-> archive. The code is available at
+> check of Section S18, the ForestMamba run of Section S23, the pulse-thinned
+> clips and runs of Section S29 and the repeat runs of Section S30 are not in
+> the archive. The code is available at
 > <https://github.com/devakellc/lidar-tree-benchmark> under the MIT licence.
 > Third-party models are used under their own licences and are not
 > redistributed; the archive lists their sources, versions and SHA-256
