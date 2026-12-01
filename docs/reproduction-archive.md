@@ -114,6 +114,14 @@ of which changes a table that the rebuild compares:
   description is replaced by `[e-mail address removed]`, and the cache
   manifest gives the edited file's size and SHA-256.
 
+Only e-mail addresses are edited. From 2019 on, NEON identifies its field
+staff in `measuredBy`, `recordedBy` and `identifiedBy` by ORCID iD instead of
+an e-mail address, and a few remarks keep the initials with which staff signed
+an edit. These are kept as NEON publishes them, in the `vst/` tables, in each
+non-empty `support_bundles.rds` and in the bundles' `reference_audit.csv`: the
+support identities that the census-support declarations admit are digests of
+bundles that hold them.
+
 The input contracts of the reference-support bundles (`input_contract.json`,
 also held in each non-empty `support_bundles.rds`) and the sparse epochs'
 `reference_manifest.json` record the MD5 of the NEON tables as downloaded,
@@ -127,8 +135,9 @@ match either.
 
 Provenance records keep the absolute paths of the machine that wrote them:
 the frozen clips' `manifest.json`, which the sealed roots' `clip_manifest.csv`
-covers; the reference-support bundles' input contracts and completion
-records; the optical arms' `coordinate_manifest.json`; the tree-top export's
+covers; the reference-support bundles' input contracts (also held in each
+non-empty `support_bundles.rds`) and completion records; the optical arms'
+`coordinate_manifest.json`; the tree-top export's
 `best_treetop_selection.csv` and `best_treetop_export_manifest.csv`; and the
 sparse comparison's `run_compare.sh` and `run_compare_2015.sh`. They are kept
 as written, and no step of the rebuild needs the paths to exist.

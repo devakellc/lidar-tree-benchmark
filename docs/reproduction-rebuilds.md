@@ -157,9 +157,13 @@ network switched off, from a source export of the commit in its
 snapshot of that commit, the rebuild's `reproduction_report.csv`, its console
 log and a checksum list.
 
-Two stagings earlier that day were set aside. The first, from commit
-`f1a7c2b`, was replaced before its rebuild finished, because the review of the
-staging step then corrected the archive's README. The second, from `3131b9d`,
-came before this section was written; the archive was staged again from a
-commit that holds it, so that the deposited source snapshot describes the
-archive it is deposited with.
+Three stagings earlier that day were set aside:
+
+- from commit `f1a7c2b`, before its rebuild finished, because the review of
+  the staging step then corrected the archive's README;
+- from `3131b9d`, because this section was written after it, and the
+  deposited source snapshot should describe the archive it is deposited with;
+- from `62c8e41`, before its rebuild finished, because the review of the
+  branch then found that from 2019 on NEON identifies its staff by ORCID iD.
+  The archive's README now says that the archive keeps these iDs, and names
+  the support bundles among the records that keep absolute paths.
