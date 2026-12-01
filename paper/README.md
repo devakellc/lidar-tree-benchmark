@@ -85,7 +85,7 @@ edit to the markdown made before the last step:
   2026, and a public repository of code and results that overlaps the paper's
   design, whose only commit is dated 11 November 2026, came to notice then
   (Section S24).
-- Deposit the archive. It was staged for deposit on 1 December 2026, with
+- Deposit the archive. It was staged for deposit on 2 December 2026, with
   the e-mail addresses of NEON field staff replaced by pseudonyms, and
   rebuilt in the clean container (see the [rebuild
   record](../docs/reproduction-rebuilds.md)). `scripts/package_deposit.sh`

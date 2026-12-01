@@ -1,8 +1,9 @@
 #!/usr/bin/env Rscript
 # Removes e-mail addresses from a staged reproduction archive
-# (stage_archive.sh), in place, after portable_rds.R. No table of the
-# benchmark depends on them: the reference audit reads remarks only for fire
-# words, which no address or pseudonym contains.
+# (stage_archive.sh), in place, after portable_rds.R. No table that the
+# rebuild compares depends on them: of its steps only the reference audit
+# reads remarks, and only for fire words, which no address or pseudonym
+# contains.
 #
 # - NEON tables (.rds): neonUtilities keeps the addresses of NEON's field
 #   staff in measuredBy, recordedBy and identifiedBy, and in remarks, some of
@@ -13,25 +14,29 @@
 #   its full address, or two letter cases of one address, get different
 #   pseudonyms. The mapping is one to one, so values that differed still
 #   differ, and no table built from them changes. Every table is rewritten
-#   and checked before any replaces its file, so a run that stops leaves the
-#   tables as they were, and a directory that already holds pseudonyms
-#   beside addresses is refused, since numbering again would reuse them.
-#   The ORCID iDs by which NEON names its staff from 2019 on are kept.
+#   and checked before any replaces its file, so a stop in this step leaves
+#   the tables as they were (the fire cache and the final check come after
+#   it), and a directory whose tables hold pseudonyms as well as addresses
+#   is refused, since numbering again would reuse them. The ORCID iDs by
+#   which NEON names its staff from 2019 on are kept.
 # - Cached fire-perimeter responses (reference_population_audit.R): an
 #   address in a service's text is replaced by "[e-mail address removed]",
 #   and the rows of the cache manifest that list the file get its new size
 #   and SHA-256, so the offline audit still verifies it.
 #
 # Then every .rds and every text file under the directory is checked, and the
-# run stops if an "@" is left with a non-space character on both sides (an
+# run stops if an "@" is left between characters an address can hold (an
 # address, or one the pattern does not match), or a pseudonym or the
 # placeholder sits beside a character that can belong to an address (part of
-# an address the pattern missed). In an .rds the check reads every character
-# value, name, factor level and other attribute, the contents of
-# environments, deparsed calls and functions, and raw vectors as text; it
-# matches bytes, so a string that is not valid UTF-8 is read too. Files with
-# a NUL byte in their first 8000 bytes are binary and skipped, as are LiDAR,
-# raster, image, PDF, GeoPackage and compressed (.gz, .zip, .tar) files by
+# an address the pattern missed). The check matches bytes, so a string that is
+# not valid UTF-8 is read too. In an .rds it reads every character value,
+# factor level and attribute (names, row names, dimnames and the rest),
+# deparsed calls and formulas, the code of functions other than package code,
+# and raw vectors that hold text. It evaluates nothing in the tables, so an
+# .rds holding an environment other than the global, base or a package one,
+# or serialized or compressed data in a raw vector, stops the run unread. Files with a NUL
+# byte in their first 8000 bytes are binary and skipped, as are LiDAR,
+# raster, image, PDF and GeoPackage files and archives (.gz, .zip, .tar) by
 # their extension.
 #   Rscript scripts/redact_archive_emails.R <dir>
 
@@ -41,16 +46,26 @@
 EMAIL_RE <- "[A-Za-z0-9._%+-]+(?:'[A-Za-z0-9._%+-]+)*@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)*"
 EMAIL_REMOVED <- "[e-mail address removed]"
 PSEUDONYM_RE <- "neon-staff-[0-9]+"
-# An "@" with a non-space character on both sides, as in any address.
-AT_RE <- "\\S@\\S"
+# An "@" between a character that can end an address's local part and one
+# that can start its domain, non-ASCII bytes included: every address has one,
+# and shell ("$@"), diff ("@@") and BibTeX (@misc) syntax, or an R slot read
+# after a call (f(x)@data), has none. A PROJ grid list (+nadgrids=@null) is
+# not an address. Matched on bytes.
+AT_RE <- "(?:[A-Za-z0-9!#$%&'*+/=?^_`{|}~.-]|[\\x80-\\xff])(?<!grids=)@(?:[A-Za-z0-9\\[-]|[\\x80-\\xff])"
 # A pseudonym or the placeholder right after a character that can end the
-# first part of an address's local part (any non-ASCII byte included), or
-# right before one that can continue a domain. Matched on bytes. The rarer
-# characters an address may hold, such as {, |, } and the backtick, are left
-# out: markup uses them around a pseudonym.
+# first part of an address's local part, or right before an underscore or a
+# non-ASCII byte (a domain the pattern cut short), with or without a dot
+# between. Non-ASCII bytes count, except those of the curly quotes, dashes
+# and no-break space that NEON's remarks put around words (UTF-8 E2 80
+# 93/94/98/99/9C/9D and C2 A0). The rarer characters an address may hold,
+# such as {, |, } and the backtick, are left out: markup puts them around a
+# pseudonym. Matched on bytes.
 TOKEN_RE <- "(?:neon-staff-[0-9]+|\\[e-mail address removed\\])"
-PARTIAL_RE <- paste0("(?:[A-Za-z0-9._%+!#$&*/=?^~-]|[\\x80-\\xff]|[A-Za-z0-9]')", TOKEN_RE,
-                     "|", TOKEN_RE, "(?:[A-Za-z_]|[\\x80-\\xff])")
+NOT_PUNCT_BEFORE <- "(?<!\\xe2\\x80[\\x93\\x94\\x98\\x99\\x9c\\x9d])(?<!\\xc2\\xa0)"
+NOT_PUNCT_AFTER <- "(?!\\xe2\\x80[\\x93\\x94\\x98\\x99\\x9c\\x9d])(?!\\xc2\\xa0)"
+PARTIAL_RE <- paste0("(?:[A-Za-z0-9._%+!#$&*/=?^~-]|[\\x80-\\xff]", NOT_PUNCT_BEFORE,
+                     "|[A-Za-z0-9]')", TOKEN_RE, "|", TOKEN_RE,
+                     "(?:_|\\.?", NOT_PUNCT_AFTER, "[\\x80-\\xff])")
 BINARY_EXT <- "\\.(laz|las|tif|tiff|png|jpe?g|pdf|gpkg|gz|zip|tar|rds)$"
 
 # The regular files under dir. Symbolic links are not followed: the job
@@ -87,21 +102,54 @@ re_walk <- function(x, f) {
   x
 }
 
+# Environments that are not data: the global, base and empty environments,
+# namespaces and attached packages.
+re_system_env <- function(e) {
+  identical(e, globalenv()) || identical(e, baseenv()) || identical(e, emptyenv()) ||
+    isNamespace(e) || any(vapply(search(), function(s) identical(e, as.environment(s)), logical(1)))
+}
+
+# The text of a raw vector that holds text: valid UTF-8 with no NUL and no
+# control byte but tab, newline and carriage return. Serialized R objects and
+# compressed data (zlib, gzip, bzip2, xz, zstd, zip) stop the run, since an
+# address inside them cannot be read as bytes; other binary data, such as
+# digests or numbers, gives NA.
+re_raw_text <- function(r) {
+  if (!any(r < as.raw(0x20) & !(r %in% as.raw(c(9, 10, 13)))) && !any(r == as.raw(0x7f))) {
+    s <- rawToChar(r)
+    if (validUTF8(s)) return(s)
+  }
+  starts <- function(m) length(r) >= length(m) && identical(r[seq_along(m)], m)
+  zlib <- length(r) >= 2L && r[1] == as.raw(0x78) &&
+    (as.integer(r[1]) * 256L + as.integer(r[2])) %% 31L == 0L
+  if (length(r) >= 2L && r[2] == as.raw(0x0a) && r[1] %in% charToRaw("XAB") || zlib ||
+      starts(as.raw(c(0x1f, 0x8b))) || starts(charToRaw("BZh")) ||
+      starts(as.raw(c(0xfd, 0x37, 0x7a, 0x58, 0x5a, 0x00))) ||
+      starts(as.raw(c(0x28, 0xb5, 0x2f, 0xfd))) || starts(as.raw(c(0x50, 0x4b, 0x03, 0x04))))
+    stop("It holds serialized or compressed data in a raw vector, which the check does not read")
+  NA_character_
+}
+
 # Every string in x, without NA: character values, factor levels, every
-# attribute (names, row names, dimnames and the rest), the contents of
-# environments other than named ones (global, package and namespace),
-# deparsed calls and functions, and raw vectors as text.
+# attribute (source references aside), deparsed calls and formulas, the code
+# of functions other than package code, and raw vectors that hold text. An
+# environment other than a system one stops the run: reading it could run
+# code (promises), and its contents are not data this archive holds.
 re_strings <- function(x) {
-  out <- list(); envs <- list()
+  out <- list()
   add <- function(s) out[[length(out) + 1L]] <<- s
   visit <- function(x) {
     if (is.environment(x)) {
-      if (nzchar(environmentName(x)) || any(vapply(envs, identical, logical(1), x))) return()
-      envs[[length(envs) + 1L]] <<- x
-      for (e in as.list(x, all.names = TRUE)) visit(e)
-    } else if (is.function(x) || is.language(x)) {
+      if (re_system_env(x)) return(invisible())
+      stop("It holds an environment, which the check does not read; save the data without it")
+    }
+    if (is.primitive(x)) return(invisible())
+    if (is.function(x)) {
+      if (isNamespace(topenv(environment(x)))) return(invisible())
       add(deparse(x))
-      if (is.function(x) && !is.null(environment(x))) visit(environment(x))
+      visit(environment(x))
+    } else if (is.language(x)) {
+      add(deparse(x))
     } else if (is.factor(x)) {
       add(levels(x))
     } else if (is.list(x)) {
@@ -109,13 +157,19 @@ re_strings <- function(x) {
     } else if (is.character(x)) {
       add(x)
     } else if (is.raw(x)) {
-      add(rawToChar(x[x != as.raw(0)]))
+      add(re_raw_text(x))
     }
-    for (a in attributes(x)) visit(a)
+    a <- attributes(x)
+    for (n in setdiff(names(a), c("srcref", "srcfile", "wholeSrcref"))) visit(a[[n]])
   }
   visit(x)
   s <- unlist(out, use.names = FALSE)
   s[!is.na(s)]
+}
+
+# The strings of the object saved in file f; a failure names the file.
+re_file_strings <- function(f) {
+  tryCatch(re_strings(readRDS(f)), error = function(e) stop(f, ": ", conditionMessage(e), call. = FALSE))
 }
 
 # Every address in x; whether a pseudonym in x sits beside part of one; and
@@ -161,7 +215,7 @@ re_redact_rds <- function(dir) {
   files <- grep("\\.rds$", re_files(dir), value = TRUE, ignore.case = TRUE)
   earlier <- FALSE
   per_file <- lapply(files, function(f) {
-    s <- re_strings(readRDS(f))
+    s <- re_file_strings(f)
     if (any(grepl(PSEUDONYM_RE, s, perl = TRUE, useBytes = TRUE))) earlier <<- TRUE
     a <- unique(unlist(regmatches(s, gregexpr(EMAIL_RE, s, perl = TRUE)), use.names = FALSE))
     if (!length(a) && re_flagged(s)) stop("An address is left in ", f)
@@ -169,7 +223,7 @@ re_redact_rds <- function(dir) {
   })
   addresses <- unlist(per_file, use.names = FALSE)
   if (earlier && length(addresses))
-    stop("Pseudonyms of an earlier run sit beside addresses in ", dir,
+    stop("Pseudonyms of an earlier run and addresses are both in ", dir,
          "; stage again into a new directory")
   map <- re_pseudonyms(addresses)
   tmp <- character()
@@ -239,8 +293,7 @@ re_check <- function(dir) {
   is_rds <- grepl("\\.rds$", files, ignore.case = TRUE)
   rds <- files[is_rds]
   other <- files[!is_rds & !grepl(BINARY_EXT, files, ignore.case = TRUE)]
-  left <- rds[vapply(rds, function(f) re_flagged(re_strings(readRDS(f))), logical(1),
-                     USE.NAMES = FALSE)]
+  left <- rds[vapply(rds, function(f) re_flagged(re_file_strings(f)), logical(1), USE.NAMES = FALSE)]
   n_text <- 0L
   for (f in other) {
     raw <- readBin(f, "raw", file.size(f))

@@ -114,13 +114,15 @@ of which changes a table that the rebuild compares:
   description is replaced by `[e-mail address removed]`, and the cache
   manifest gives the edited file's size and SHA-256.
 
-Only e-mail addresses are edited. From 2019 on, NEON identifies its field
-staff in `measuredBy`, `recordedBy` and `identifiedBy` by ORCID iD instead of
-an e-mail address, and a few remarks keep the initials with which staff signed
-an edit. These are kept as NEON publishes them, in the `vst/` tables, in each
-non-empty `support_bundles.rds` and in the bundles' `reference_audit.csv`: the
-support identities that the census-support declarations admit are digests of
-bundles that hold them.
+Of the ways NEON's tables name its staff, only e-mail addresses are edited.
+From 2019 on, and in six SJER records of 2016, NEON identifies its field staff
+in `measuredBy`, `recordedBy` and `identifiedBy` by ORCID iD instead of an
+e-mail address. The iDs are kept as NEON publishes them, in the `vst/` tables,
+in each non-empty `support_bundles.rds` and in the bundles'
+`reference_audit.csv`: the support identities that the census-support
+declarations admit are digests of bundles that hold them. A few remarks keep
+staff initials, most of them signing a correction or a taxon check; they are
+kept too, in the `vst/` tables and in the ABBY 2020 bundles and their audits.
 
 The input contracts of the reference-support bundles (`input_contract.json`,
 also held in each non-empty `support_bundles.rds`) and the sparse epochs'
@@ -166,5 +168,8 @@ as written, and no step of the rebuild needs the paths to exist.
 
 The data in this archive are derived from NEON data products released under
 CC0 1.0 and from USGS 3DEP point clouds in the public domain, and are released
-under CC0 1.0. The code is MIT-licensed in the
-repository.
+under CC0 1.0. The exception is the reference audit's cached responses of the
+CAL FIRE and NIFC fire-perimeter services
+(`paper_runs/reference_audit/fire_cache/`): they are kept as the services
+returned them, but for the address removed above, and stay under their
+publishers' terms. The code is MIT-licensed in the repository.

@@ -27,7 +27,7 @@ deposit keeps its own (last section).
 ## Steps added after it
 
 The archive of 5 October does not hold the outputs of the steps added to the
-rebuild script later. The archives staged on 18 November and 1 December 2026
+rebuild script later. The archives staged on 18 November and 2 December 2026
 (last two sections) hold them, and their clean-container rebuilds ran them;
 before them, only the two tests below, on staged copies on the development
 machine, had:
@@ -125,11 +125,11 @@ superseded figure folder out of the archive.
 `2ad0bbc`, the rebuild's `reproduction_report.csv`, its console log and a
 checksum list. The package was kept under
 `work/zenodo/deposit-2026-11-18/deposit/` and was not deposited: the archive
-was staged again on 1 December 2026 (next section).
+was staged again for deposit in December 2026 (next section).
 
 ## Archive staged for deposit
 
-The archive for deposit was staged on 1 December 2026, after the
+The archive for deposit was staged on 2 December 2026, after the
 pulse-thinning check and the repeat runs of ForestFormer3D and TreeisoNet were
 merged; it does not hold their outputs (the archive guide lists what it
 leaves out). It holds the same 37,715 file paths and ten links as the archive
@@ -148,7 +148,8 @@ staged on 18 November, and 55 of the files differ:
   values, by pseudonyms, and the reference audit's cached CAL FIRE perimeter
   response, from which it removed a contact address, with the cache manifest
   that gives the response's size and SHA-256. The archive guide lists these
-  edits.
+  edits, and says what it keeps: the ORCID iDs by which NEON names its staff
+  from 2019 on, and a few staff initials in remarks.
 
 It was rebuilt in the clean container (the image built on 18 November 2026
 from `reproduce/Dockerfile`), on CPU with 8 cores and with the container's
@@ -157,13 +158,27 @@ network switched off, from a source export of the commit in its
 snapshot of that commit, the rebuild's `reproduction_report.csv`, its console
 log and a checksum list.
 
-Three stagings earlier that day were set aside:
+Four stagings of 1 December were set aside:
 
 - from commit `f1a7c2b`, before its rebuild finished, because the review of
   the staging step then corrected the archive's README;
 - from `3131b9d`, because this section was written after it, and the
-  deposited source snapshot should describe the archive it is deposited with;
-- from `62c8e41`, before its rebuild finished, because the review of the
-  branch then found that from 2019 on NEON identifies its staff by ORCID iD.
-  The archive's README now says that the archive keeps these iDs, and names
-  the support bundles among the records that keep absolute paths.
+  deposited source snapshot should describe the archive it is deposited with.
+  Its archive differs from the deposited one only in `CODE_COMMIT` and the
+  README. Its rebuild, in the same container, ran to the end: 79 steps, exit
+  status 0 after 3 hours 12 minutes; of the 1,503 files compared, 1,475 were
+  byte-identical, 5 equal within 1e-8, 1 within the length allowance (SJER's
+  coverage-gap table: height RMSE 0.7 mm) and 22 intermediate, and none
+  differed, was missing or was extra;
+- from `62c8e41` and from `0f31051`, before their rebuilds finished, because
+  the reviews of the branch then found that from 2019 on NEON identifies its
+  staff by ORCID iD. The archive's README now says that the archive keeps
+  these iDs and the staff initials in some remarks, names the support bundles
+  among the records that keep absolute paths, and says that the cached
+  fire-perimeter responses stay under their publishers' terms.
+
+The final staging's redaction step was also made stricter than in those
+stagings: its checks read attributes, calls and raw text in the tables too,
+and it replaces the tables only when all pass. Run on copies of the tables
+and fire cache of the archive staged on 18 November, it writes every file as
+the earlier stagings did.

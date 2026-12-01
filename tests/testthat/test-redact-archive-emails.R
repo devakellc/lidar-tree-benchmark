@@ -105,7 +105,7 @@ test_that("an address in a factor level or a name, or a partial match, stops the
   expect_error(re_redact_rds(d), "address is left")
 })
 
-test_that("an address in an attribute, an environment or a call is found", {
+test_that("an address in an attribute, a call or raw text is found", {
   d <- ra_dir(); on.exit(unlink(d, recursive = TRUE))
   # Attributes are not rewritten, so the run stops instead of leaving them.
   f <- ra_save(structure(data.frame(m = "a@x.org"), contact = "b@x.org"), d, "f.rds")
@@ -115,14 +115,56 @@ test_that("an address in an attribute, an environment or a call is found", {
   expect_error(re_redact_rds(d), "address is left")
   unlink(f)
   # The final check reads them too.
-  e <- new.env()
-  assign("who", "a@x.org", envir = e)
-  for (x in list(structure(list(1), label = "a@x.org"), list(env = e), list(call = quote(f("a@x.org"))),
-                 list(blob = charToRaw("a@x.org")))) {
+  for (x in list(structure(list(1), label = "a@x.org"), list(call = quote(f("a@x.org"))),
+                 list(blob = charToRaw("a@x.org")), list(ascii = serialize("a@x.org", NULL, ascii = TRUE)))) {
     f <- ra_save(x, d, "f.rds")
     expect_equal(re_check(d)$left, normalizePath(f))
     unlink(f)
   }
+})
+
+test_that("what the check cannot read without running code stops the run", {
+  d <- ra_dir(); on.exit(unlink(d, recursive = TRUE))
+  e <- new.env()
+  assign("a@x.org", 1L, envir = e)
+  named <- new.env()
+  attr(named, "name") <- "staff"
+  # A model fitted inside a function keeps that function's frame.
+  fit <- function(d, ...) lm(h ~ dbh, data = d, ...)
+  for (x in list(list(env = e), list(env = named), fit(data.frame(h = c(10, 20, 30), dbh = c(12, 30, 45))))) {
+    f <- ra_save(x, d, "f.rds")
+    expect_error(re_check(d), "f.rds: It holds an environment")
+    unlink(f)
+  }
+  for (x in list(serialize(list("a@x.org"), NULL), memCompress(charToRaw("a@x.org"), "gzip"),
+                 memCompress(charToRaw("a@x.org"), "xz"), as.raw(c(0x1f, 0x8b, 0x08, 0x00)))) {
+    f <- ra_save(list(blob = x), d, "f.rds")
+    expect_error(re_check(d), "serialized or compressed")
+    unlink(f)
+  }
+})
+
+test_that("text that is not an address passes the check", {
+  d <- ra_dir(); on.exit(unlink(d, recursive = TRUE))
+  notes <- c('exec "$@"', 'echo "${@:3}"', "mkdir -p $(dir $@)", '"patch": "@@ -258,6 +258,7 @@"',
+             "h <- readLAS(f)@data$Z", '"srs": "+proj=merc +a=6378137 +nadgrids=@null +wktext"',
+             "@misc{neon, title = {Vegetation structure}}", "13.9m @ 91.1 degrees",
+             "a pseudonym such as `neon-staff-07`, “neon-staff-07” or ‘neon-staff-07’s",
+             "`[e-mail address removed]`")
+  writeLines(enc2utf8(notes), file.path(d, "notes.txt"), useBytes = TRUE)
+  formula <- y ~ x
+  environment(formula) <- globalenv()
+  ra_save(list(crs = "+proj=merc +nadgrids=@null", model = formula, f = stats::median, g = methods::show,
+               digest = as.raw(c(0x00, 0xff, 0x40, 0x41, 0x40, 0x7a)), text = charToRaw("plain text\n")),
+          d, "t.rds")
+  chk <- re_check(d)
+  expect_length(chk$left, 0)
+  expect_equal(chk$text, 1L)
+  # Curly quotes and dashes around an address in a remark stay outside it.
+  d2 <- ra_dir(); on.exit(unlink(d2, recursive = TRUE), add = TRUE)
+  f <- ra_save(data.frame(remarks = "ask ‘a@x.org’ – or “b@x.org”"), d2, "f.rds")
+  expect_equal(re_redact_rds(d2)$files, 1L)
+  expect_identical(readRDS(f)$remarks, "ask ‘neon-staff-01’ – or “neon-staff-02”")
 })
 
 test_that("a string that is not valid UTF-8 cannot hide an address", {
@@ -133,7 +175,7 @@ test_that("a string that is not valid UTF-8 cannot hide an address", {
   expect_length(suppressWarnings(re_check(d))$left, 1)
 })
 
-test_that("a run that stops leaves every table as it was", {
+test_that("a stop in the table step leaves every table as it was", {
   d <- ra_dir(); on.exit(unlink(d, recursive = TRUE))
   a <- ra_save(data.frame(measuredBy = "b@x.org"), d, "a.rds")
   ra_save(data.frame(measuredBy = factor("a@x.org"), recordedBy = "c@x.org"), d, "b.rds")
