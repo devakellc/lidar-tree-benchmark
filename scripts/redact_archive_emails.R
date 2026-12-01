@@ -6,10 +6,12 @@
 # - NEON tables (.rds): neonUtilities keeps the addresses of NEON's field
 #   staff in measuredBy, recordedBy and identifiedBy, and in remarks, some of
 #   them written without their domain suffix (<name>@field-ops). Each
-#   address becomes a pseudonym, neon-staff-NN, the same in every table: the
-#   distinct addresses of all .rds files, compared exactly, are sorted
-#   (C locale) and numbered. The mapping is one to one, so values that
-#   differed still differ, and no table built from them changes.
+#   address becomes a pseudonym, neon-staff-NN, the same for the same
+#   spelling in every table: the distinct addresses of all .rds files,
+#   compared exactly, are sorted (C locale) and numbered, so a handle and
+#   its full address, or two letter cases of one address, get different
+#   pseudonyms. The mapping is one to one, so values that differed still
+#   differ, and no table built from them changes.
 # - Cached fire-perimeter responses (reference_population_audit.R): an
 #   address in a service's text is replaced by "[e-mail address removed]",
 #   and the rows of the cache manifest that list the file get its new size

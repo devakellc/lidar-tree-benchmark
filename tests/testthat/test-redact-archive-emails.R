@@ -18,8 +18,9 @@ ra_save <- function(x, ...) {
 
 # A NEON-like woody-vegetation object: a list of tables, a named character
 # vector and a citation. The addresses include a case variant, an inner
-# apostrophe and a handle without a domain suffix; the remarks hold two
-# addresses in one value and an "@" that is not an address.
+# apostrophe and handles without a domain suffix, one with an upper-case
+# domain; the remarks hold two addresses in one value and an "@" that is not
+# an address.
 ra_neon <- function() {
   list(
     vst_apparentindividual = data.frame(
@@ -27,7 +28,8 @@ ra_neon <- function() {
       height = c(1.5, 2, 3, 4),
       measuredBy = c("b@x.org", "a@x.org", NA, "A@x.org"),
       recordedBy = c("a@x.org", "a@x.org", "c@y.org", "ed'brien@field-ops.org"),
-      remarks = c("measuredBy ed@field-ops; recordedBy b@x.org", NA, "13.9m @ 91.1 degrees", "none"),
+      remarks = c("measuredBy ed@field-ops; recordedBy b@x.org", "recordedBy Al@Field-ops",
+                  "13.9m @ 91.1 degrees", "none"),
       stringsAsFactors = FALSE),
     vst_perplotperyear = data.frame(
       remarks = c("ask b@x.org or c@y.org about it", "none", NA), stringsAsFactors = FALSE),
@@ -45,19 +47,19 @@ test_that("each address becomes the same pseudonym in every table", {
   before3 <- unname(tools::md5sum(f3))
 
   r <- re_redact_rds(d)
-  # Sorted bytewise: A@x.org, a@x.org, b@x.org, c@y.org, d@z.org,
-  # ed'brien@field-ops.org, ed@field-ops. Exact matching keeps A@x.org
-  # apart from a@x.org.
-  expect_equal(r, list(files = 2L, values = 12L, addresses = 7L))
+  # Sorted bytewise: A@x.org, Al@Field-ops, a@x.org, b@x.org, c@y.org,
+  # d@z.org, ed'brien@field-ops.org, ed@field-ops. Exact matching keeps
+  # A@x.org apart from a@x.org.
+  expect_equal(r, list(files = 2L, values = 13L, addresses = 8L))
   y <- readRDS(f1)
   ai <- y$vst_apparentindividual
-  expect_equal(ai$measuredBy, c("neon-staff-03", "neon-staff-02", NA, "neon-staff-01"))
-  expect_equal(ai$recordedBy, c("neon-staff-02", "neon-staff-02", "neon-staff-04", "neon-staff-06"))
-  expect_equal(ai$remarks, c("measuredBy neon-staff-07; recordedBy neon-staff-03", NA,
+  expect_equal(ai$measuredBy, c("neon-staff-04", "neon-staff-03", NA, "neon-staff-01"))
+  expect_equal(ai$recordedBy, c("neon-staff-03", "neon-staff-03", "neon-staff-05", "neon-staff-07"))
+  expect_equal(ai$remarks, c("measuredBy neon-staff-08; recordedBy neon-staff-04", "recordedBy neon-staff-02",
                              "13.9m @ 91.1 degrees", "none"))
-  expect_equal(y$vst_perplotperyear$remarks, c("ask neon-staff-03 or neon-staff-04 about it", "none", NA))
-  expect_identical(y$staff, c(lead = "neon-staff-02", note = "plain"))
-  expect_equal(readRDS(f2)$measuredBy, c("neon-staff-04", "neon-staff-05"))
+  expect_equal(y$vst_perplotperyear$remarks, c("ask neon-staff-04 or neon-staff-05 about it", "none", NA))
+  expect_identical(y$staff, c(lead = "neon-staff-03", note = "plain"))
+  expect_equal(readRDS(f2)$measuredBy, c("neon-staff-05", "neon-staff-06"))
 
   # Everything else is kept: other columns, attributes, the citation's "@",
   # and the file without addresses.
@@ -172,6 +174,9 @@ test_that("the check finds addresses left in text and .rds files and skips binar
   u <- ra_save(list(m = "x@y.org"), d, "u.rds")
   expect_equal(re_check(d)$left, normalizePath(u))
   unlink(u)
+  u <- ra_save(list(m = "ask jo!neon-staff-01"), d, "u.rds")
+  expect_equal(re_check(d)$left, normalizePath(u))
+  unlink(u)
   p <- file.path(d, "paper_runs", "notes.txt")
   writeLines("ask jo!neon-staff-01", p)
   expect_equal(re_check(d)$left, normalizePath(p))
@@ -205,6 +210,6 @@ test_that("the script runs on a staged directory and reports what it changed", {
   out <- suppressWarnings(system2(rscript, shQuote(c(script, d)), stdout = TRUE, stderr = TRUE))
   expect_null(attr(out, "status"))
   expect_match(paste(out, collapse = "\n"),
-               "6 addresses pseudonymized in 10 values of 1 .rds files; 1 cached fire responses redacted")
+               "7 addresses pseudonymized in 11 values of 1 .rds files; 1 cached fire responses redacted")
   expect_length(re_check(d)$left, 0)
 })

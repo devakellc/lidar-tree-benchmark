@@ -106,15 +106,16 @@ of which changes a table that the rebuild compares:
   (`vst/`), each address of NEON's field staff in `measuredBy`,
   `recordedBy`, `identifiedBy` and `remarks`, including four that remarks
   give without their domain suffix, is replaced by a pseudonym such as
-  `neon-staff-07`, the same for the same address in every table; NEON's
-  RELEASE-2026 of the data product (DP1.10098.001) carries the addresses. In
-  the reference audit's cached response of the CAL FIRE perimeter layer, a
-  contact address in the layer's description is replaced by
-  `[e-mail address removed]`, and the cache manifest gives the edited file's
-  size and SHA-256.
+  `neon-staff-07`, the same for the same spelling in every table: a handle
+  without its domain suffix, or an address in other letter case, has a
+  pseudonym of its own. NEON's RELEASE-2026 of the data product
+  (DP1.10098.001) carries the addresses. In the reference audit's cached
+  response of the CAL FIRE perimeter layer, a contact address in the layer's
+  description is replaced by `[e-mail address removed]`, and the cache
+  manifest gives the edited file's size and SHA-256.
 
 The input contracts of the reference-support bundles (`input_contract.json`,
-also held in each `support_bundles.rds`) and the sparse epochs'
+also held in each non-empty `support_bundles.rds`) and the sparse epochs'
 `reference_manifest.json` record the MD5 of the NEON tables as downloaded,
 so they do not match the rewritten copies. The bundles' completion records
 give the MD5 of each bundle's outputs. Rewriting the `.rds` files changed the

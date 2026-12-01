@@ -683,7 +683,11 @@ the tables were computed with. The [archive guide](docs/reproduction-archive.md)
 lists its layout and what it leaves out;
 [model-provenance.json](docs/model-provenance.json) records the checkpoint
 hashes, image IDs and source commits of the learned arms.
-`scripts/stage_archive.sh` builds the archive from a working directory.
+`scripts/stage_archive.sh` builds the archive from a working directory, with
+the edits the archive guide lists: the `.rds` files are rewritten as plain R
+vectors, and `scripts/redact_archive_emails.R` replaces NEON field staff's
+e-mail addresses with pseudonyms and removes a contact address from the cached
+fire-perimeter responses.
 `scripts/package_deposit.sh` packs a staged archive for deposit: the archive as
 one tarball, a source snapshot of its `CODE_COMMIT`, its README and the report
 of its rebuild, with checksums.
@@ -774,7 +778,7 @@ scripts and configuration.
 | Paper LaTeX version for the ISPRS Journal of Photogrammetry and Remote Sensing (the target) | [paper_to_elsevier.py](scripts/paper_to_elsevier.py), [paper/elsevier](paper/elsevier/README.md) |
 | Paper LaTeX version for IEEE JSTARS (the fallback) | [paper_to_ieee.py](scripts/paper_to_ieee.py), [paper/ieee](paper/ieee/README.md) |
 | Native 3DEP cross-check | [native_ql2_crosscheck.R](scripts/native_ql2_crosscheck.R), [native_ql2_paired.R](scripts/native_ql2_paired.R), [ept_discovery.R](scripts/ept_discovery.R), [clip_noise_audit.R](scripts/clip_noise_audit.R) |
-| Reproduction archive and table rebuild | [stage_archive.sh](scripts/stage_archive.sh), [package_deposit.sh](scripts/package_deposit.sh), [reproduce_paper_tables.sh](scripts/reproduce_paper_tables.sh), [compare_reproduction.R](scripts/compare_reproduction.R), [reproduce/Dockerfile](reproduce/Dockerfile) |
+| Reproduction archive and table rebuild | [stage_archive.sh](scripts/stage_archive.sh), [portable_rds.R](scripts/portable_rds.R), [redact_archive_emails.R](scripts/redact_archive_emails.R), [package_deposit.sh](scripts/package_deposit.sh), [reproduce_paper_tables.sh](scripts/reproduce_paper_tables.sh), [compare_reproduction.R](scripts/compare_reproduction.R), [reproduce/Dockerfile](reproduce/Dockerfile) |
 | NEON censused-subplot precision | [neon_reference_support.R](scripts/neon_reference_support.R), [review_census_support.R](scripts/review_census_support.R), [score_census_support.R](scripts/score_census_support.R) |
 | Native sparse epochs and flights of another year | [prepare_sparse_epoch.R](scripts/prepare_sparse_epoch.R), [audit_sparse_epoch.R](scripts/audit_sparse_epoch.R), [compare_sparse_epoch.R](scripts/compare_sparse_epoch.R), [epoch_stand_measures.R](scripts/epoch_stand_measures.R), [sparse_epoch_lib.R](scripts/sparse_epoch_lib.R) |
 | NEON density ladder | [run_sweep.R](scripts/run_sweep.R), [analyze_sweep.R](scripts/analyze_sweep.R), [compare_sites.R](scripts/compare_sites.R) |

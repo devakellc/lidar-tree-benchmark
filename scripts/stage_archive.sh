@@ -15,11 +15,11 @@
 # E-mail addresses are then removed (redact_archive_emails.R): each address
 # of NEON's field staff in the cached NEON tables, including handles written
 # without their domain suffix, becomes a pseudonym, neon-staff-NN, the same
-# in every table, and a contact address in a cached fire-perimeter response
-# is removed, with the cache manifest's size and SHA-256 updated. The step
-# stops if an address, or a pseudonym that follows part of one, is left in
-# any .rds or text file of the archive. The working directory keeps the
-# originals.
+# for the same spelling in every table, and a contact address in a cached
+# fire-perimeter response is removed, with the cache manifest's size and
+# SHA-256 updated. The step stops if an address, or a pseudonym that follows
+# part of one, is left in any .rds or text file of the archive. The working
+# directory keeps the originals.
 #
 # Left out: the RGB mosaics and raw NEON tiles (public NEON data, about 16 GB;
 # a per-site rgb_tiles.csv keeps the tile extents the optical arms read), the
