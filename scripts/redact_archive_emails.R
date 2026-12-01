@@ -4,9 +4,10 @@
 # benchmark reads them.
 #
 # - NEON tables (.rds): neonUtilities keeps the addresses of NEON's field
-#   staff in measuredBy, recordedBy and identifiedBy, and in the odd remark.
-#   Each address becomes a pseudonym, neon-staff-NN, the same in every table:
-#   the distinct addresses of all .rds files, compared exactly, are sorted
+#   staff in measuredBy, recordedBy and identifiedBy, and in remarks, some of
+#   them written without their domain suffix (<name>@field-ops). Each
+#   address becomes a pseudonym, neon-staff-NN, the same in every table: the
+#   distinct addresses of all .rds files, compared exactly, are sorted
 #   (C locale) and numbered. The mapping is one to one, so values that
 #   differed still differ, and no table built from them changes.
 # - Cached fire-perimeter responses (reference_population_audit.R): an
@@ -15,13 +16,22 @@
 #   and SHA-256, so the offline audit still verifies it.
 #
 # Then every .rds and every text file under the directory is checked, and the
-# run stops if an address is left. Files with a NUL byte in their first 8000
-# bytes are binary and skipped, as are LiDAR, raster, image and GeoPackage
-# files by their extension.
+# run stops if an address is left, or a pseudonym or the placeholder follows
+# a character that can belong to an address (part of an address the pattern
+# missed). Files with a NUL byte in their first 8000 bytes are binary and
+# skipped, as are LiDAR, raster, image and GeoPackage files by their
+# extension.
 #   Rscript scripts/redact_archive_emails.R <dir>
 
-EMAIL_RE <- "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"
+# An address: a local part of letters, digits, ._%+- and inner apostrophes,
+# "@" and a domain of labels separated by dots. The domain need not hold a
+# dot, so a handle such as <name>@field-ops counts as an address.
+EMAIL_RE <- "[A-Za-z0-9._%+-]+(?:'[A-Za-z0-9._%+-]+)*@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)*"
 EMAIL_REMOVED <- "[e-mail address removed]"
+# A pseudonym or the placeholder right after a character that can end the
+# first part of an address's local part.
+PARTIAL_RE <- paste0("(?:[A-Za-z0-9._%+!#$&*/=?^~-]|[A-Za-z0-9]')",
+                     "(?:neon-staff-[0-9]+|\\[e-mail address removed\\])")
 BINARY_EXT <- "\\.(laz|las|tif|tiff|png|jpe?g|pdf|gpkg|gz|zip|tar|rds)$"
 
 # The regular files under dir. Symbolic links are not followed: the job
@@ -57,23 +67,26 @@ re_walk <- function(x, f) {
   x
 }
 
-# Every address in the character vectors, factor levels and names of x.
-re_addresses <- function(x) {
-  found <- character()
-  grab <- function(v) {
-    v <- v[!is.na(v)]
-    hit <- regmatches(v, gregexpr(EMAIL_RE, v, perl = TRUE))
-    found <<- c(found, unlist(hit, use.names = FALSE))
-  }
+# Every character value, name and factor level in x, without NA.
+re_strings <- function(x) {
+  out <- list()
   visit <- function(x) {
-    if (!is.null(names(x))) grab(names(x))
-    if (is.factor(x)) grab(levels(x))
+    if (!is.null(names(x))) out[[length(out) + 1L]] <<- names(x)
+    if (is.factor(x)) out[[length(out) + 1L]] <<- levels(x)
     else if (is.list(x)) for (e in x) visit(e)
-    else if (is.character(x)) grab(x)
+    else if (is.character(x)) out[[length(out) + 1L]] <<- x
   }
   visit(x)
-  unique(found)
+  s <- unlist(out, use.names = FALSE)
+  s[!is.na(s)]
 }
+
+# Every address in x, and whether a pseudonym in x follows part of one.
+re_addresses <- function(x) {
+  s <- re_strings(x)
+  unique(unlist(regmatches(s, gregexpr(EMAIL_RE, s, perl = TRUE)), use.names = FALSE))
+}
+re_partial <- function(x) any(grepl(PARTIAL_RE, re_strings(x), perl = TRUE))
 
 # The pseudonym of each address: the addresses sorted (C locale) and
 # numbered, neon-staff-01, neon-staff-02, ...
@@ -113,6 +126,7 @@ re_redact_rds <- function(dir) {
       re_replace(v, map)
     })
     if (length(re_addresses(y))) stop("An address is left in ", files[[i]])
+    if (re_partial(y)) stop("A pseudonym follows part of an address in ", files[[i]])
     saveRDS(y, files[[i]])
     n_files <- n_files + 1L
   }
@@ -135,7 +149,10 @@ re_redact_fire_cache <- function(cache) {
     if (any(raw == as.raw(0))) next
     txt <- rawToChar(raw)
     if (!grepl(EMAIL_RE, txt, perl = TRUE, useBytes = TRUE)) next
-    writeBin(charToRaw(gsub(EMAIL_RE, EMAIL_REMOVED, txt, perl = TRUE, useBytes = TRUE)), f)
+    new <- gsub(EMAIL_RE, EMAIL_REMOVED, txt, perl = TRUE, useBytes = TRUE)
+    if (grepl(PARTIAL_RE, new, perl = TRUE, useBytes = TRUE))
+      stop("The placeholder follows part of an address in ", f)
+    writeBin(charToRaw(new), f)
     rows <- man$file == name
     man$bytes[rows] <- as.character(file.size(f))
     man$sha256[rows] <- digest::digest(file = f, algo = "sha256")
@@ -151,20 +168,25 @@ re_fire_caches <- function(dir) {
   dirname(mfs[basename(dirname(mfs)) == "fire_cache"])
 }
 
-# The files under dir that still hold an address, and how many .rds and
-# text files were read.
+# The files under dir that still hold an address or part of one, and how
+# many .rds and text files were read.
 re_check <- function(dir) {
   files <- re_files(dir)
   rds <- files[grepl("\\.rds$", files)]
   other <- files[!grepl(BINARY_EXT, files, ignore.case = TRUE)]
-  left <- rds[vapply(rds, function(f) length(re_addresses(readRDS(f))) > 0L, logical(1))]
+  left <- rds[vapply(rds, function(f) {
+    x <- readRDS(f)
+    length(re_addresses(x)) > 0L || re_partial(x)
+  }, logical(1))]
   n_text <- 0L
   for (f in other) {
     raw <- readBin(f, "raw", file.size(f))
     if (any(raw[seq_len(min(8000L, length(raw)))] == as.raw(0))) next
     n_text <- n_text + 1L
     if (any(raw == as.raw(0))) raw <- raw[raw != as.raw(0)]
-    if (grepl(EMAIL_RE, rawToChar(raw), perl = TRUE, useBytes = TRUE)) left <- c(left, f)
+    txt <- rawToChar(raw)
+    if (grepl(EMAIL_RE, txt, perl = TRUE, useBytes = TRUE) ||
+        grepl(PARTIAL_RE, txt, perl = TRUE, useBytes = TRUE)) left <- c(left, f)
   }
   list(left = left, rds = length(rds), text = n_text)
 }
