@@ -87,9 +87,10 @@ edit to the markdown made before the last step:
   (Section S24).
 - Deposit the archive. It was staged for deposit on 2 December 2026, with
   the e-mail addresses of NEON field staff replaced by pseudonyms, and
-  rebuilt in the clean container (see the [rebuild
-  record](../docs/reproduction-rebuilds.md)). `scripts/package_deposit.sh`
-  packs it with a source snapshot of its commit and the rebuild's report.
+  rebuilt in the clean container: 1,503 files compared, none differing (see
+  the [rebuild record](../docs/reproduction-rebuilds.md)).
+  `scripts/package_deposit.sh` has packed it with a source snapshot of its
+  commit and the rebuild's report.
   After the deposit, replace "DOI to be assigned at deposit" in the
   availability statement. If any archived output is re-run before the
   deposit, stage and rebuild again.

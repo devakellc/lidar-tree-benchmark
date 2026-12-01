@@ -151,12 +151,27 @@ staged on 18 November, and 55 of the files differ:
   edits, and says what it keeps: the ORCID iDs by which NEON names its staff
   from 2019 on, and a few staff initials in remarks.
 
-It was rebuilt in the clean container (the image built on 18 November 2026
-from `reproduce/Dockerfile`), on CPU with 8 cores and with the container's
-network switched off, from a source export of the commit in its
-`CODE_COMMIT`. `scripts/package_deposit.sh` packs the archive with a source
-snapshot of that commit, the rebuild's `reproduction_report.csv`, its console
-log and a checksum list.
+Its `CODE_COMMIT` is `645f781`. It was rebuilt the same day in the clean
+container (the image built on 18 November 2026 from `reproduce/Dockerfile`),
+on CPU with 8 cores and with the container's network switched off, from a
+source export of that commit: 79 steps, exit status 0 after 2 hours 58
+minutes. The console log gives its times in UTC, four hours behind local
+time, so its dates read 1 December. Of the 1,503 files compared, 1,474 were
+byte-identical, 5 equal within 1e-8, 1 within the length and overlap
+allowances (SJER's fusion table: height RMSE 1.2 mm, summed crown IoU
+0.0026), 23 intermediate, and none differing, missing or extra. The
+intermediate files are the PDF and PNG of the nine figures, the native QL2
+cross-check's detection results at SOAP and TEAK with their pooled table
+(counts moving by one or two detections), one re-detected tree-top cache at
+ABBY, in which one apex moved by a 0.5 m cell to an equal canopy maximum, and
+the tree-top export it feeds.
+
+`scripts/package_deposit.sh` packed the archive with a source snapshot of
+`645f781`, the rebuild's `reproduction_report.csv`, its console log and a
+checksum list. The package is kept under
+`work/zenodo/deposit-2026-12-02-645f781/deposit/`, with the fields of the
+deposit form in `zenodo-metadata.json` beside it. A change to any archived
+output before the deposit needs a new staging and rebuild.
 
 Four stagings of 1 December were set aside:
 
