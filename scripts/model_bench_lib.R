@@ -248,10 +248,71 @@ frozen_canonical <- function(las) {               # modifies las@data by referen
   data.table::setorderv(las@data, intersect(FROZEN_POINT_ORDER, names(las@data)))
   invisible(las)
 }
+# Whole-pulse thinning, the alternative to thinning single returns
+# (freeze_clips.R THIN=pulses). Point thinning (lidR::homogenize) keeps
+# round(rung * res^2) single returns of each 5 m cell, from about as many
+# pulses as points, so a thinned cloud samples more lines of sight than its
+# first-return density says; a sparse acquisition records every return of
+# fewer pulses. Here each pulse belongs to the 5 m cell of its first point,
+# every cell keeps the same number of pulses, q in expectation (capped by the
+# pulses it holds), and every return of a kept pulse is kept, wherever it
+# falls. q is set so that the clip keeps as many pulses as point thinning
+# keeps first returns in expectation (a cell of N points and F first returns
+# keeps min(N, round(rung * res^2)) * F / N of them), so the pulse density of
+# the pulse-thinned clip is the first-return density that labels the
+# point-thinned level, and the schemes differ in the lines of sight. A pulse
+# whose first return is missing from the clip (1 to 2% in the NEON clips,
+# mostly pulses at the clip edge) counts as a pulse, so the clip's
+# first-return density falls that much short of the point-thinned clip's. A
+# fractional q is rounded per cell at random, so its expectation holds. The
+# grid is aligned to multiples of `res`, as homogenize's is. Pulses are runs of
+# equal GPS time in the time-sorted canonical clip (lidR::retrieve_pulses); a
+# clip whose times do not separate pulses, where more than `max_merged` of the
+# pulses hold several first returns (the 2021 SOAP and TEAK tiles), is refused.
+# Draws from the caller's RNG state (frozen_clip seeds it).
+FROZEN_THINNING <- c("returns", "pulses")
+frozen_thin_pulses <- function(las, rung, res = 5, max_merged = 0.01) {
+  if (!"gpstime" %in% names(las@data)) stop("Pulse thinning needs GPS time")
+  las <- lidR::retrieve_pulses(las)          # stable sort by time: canonical order kept
+  D <- las@data
+  pid <- D$pulseID
+  first <- D$ReturnNumber == 1L
+  firsts <- tabulate(pid[first], nbins = max(pid))
+  merged <- sum(firsts > 1L) / max(1L, sum(firsts > 0L))
+  if (merged > max_merged)
+    stop(sprintf("GPS time does not separate pulses: %.1f%% of pulses hold several first returns",
+                 100 * merged))
+  # First returns that point thinning at the rung keeps in expectation.
+  cell_pt <- paste(floor(D$X / res), floor(D$Y / res))
+  n_pt <- table(cell_pt)
+  f_pt <- table(factor(cell_pt[first], levels = names(n_pt)))
+  quota <- round(rung * res^2)
+  expected_first <- sum(pmin(as.numeric(n_pt), quota) * as.numeric(f_pt) / as.numeric(n_pt))
+  # Pulses per cell by their first point, in canonical order; the uniform
+  # quota q that keeps expected_first of them.
+  anchor <- !duplicated(pid)
+  cell <- paste(floor(D$X[anchor] / res), floor(D$Y[anchor] / res))
+  by_cell <- split(pid[anchor], factor(cell, levels = unique(cell)))
+  held <- lengths(by_cell)
+  gap <- function(q) sum(pmin(q, held)) - expected_first
+  q <- if (gap(max(held)) <= 0) max(held) else
+    stats::uniroot(gap, c(0, max(held)), tol = 1e-9)$root
+  kept <- unlist(lapply(by_cell, function(p) {
+    k <- floor(q) + (stats::runif(1) < q - floor(q))
+    if (length(p) <= k) p else p[sort(sample.int(length(p), k))]
+  }), use.names = FALSE)
+  keep <- pid %in% kept
+  data.table::set(las@data, j = "pulseID", value = NULL)
+  las <- lidR::filter_poi(las, keep)
+  list(las = las, points_per_pulse = length(pid) / sum(held), pulse_target = q / res^2,
+       expected_first = expected_first, pulses_kept = length(kept), merged_share = merged)
+}
+
 frozen_clip <- function(ctg, site, plot, rung, cx, cy, core_half, out_root,
-                        buffer = 25, salt = 0L) {
+                        buffer = 25, salt = 0L, thinning = "returns") {
   if (frozen_sealed(out_root))
     return(frozen_read(out_root, site, plot, rung, cx, cy, core_half, buffer))
+  thinning <- match.arg(thinning, FROZEN_THINNING)
   contract <- neon_clip_contract(ctg, site, plot, rung, cx, cy, core_half, buffer)
   seed <- seed_for(site, plot, rung, salt)
   rdir <- frozen_dir(out_root, site, plot, rung)
@@ -261,6 +322,9 @@ frozen_clip <- function(ctg, site, plot, rung, cx, cy, core_half, out_root,
     neon_verify_clip(mf, contract, unlist(fp[c("rawground", "normalized", "dtm")]))
     if (!identical(as.integer(mf$seed), seed))
       stop("Frozen clip seed differs from the requested realization; use a separate output root")
+    cached_thinning <- if (is.null(mf$thinning)) "returns" else mf$thinning
+    if (!is.na(rung) && !identical(cached_thinning, thinning))
+      stop("Frozen clip thinning differs from the request; use a separate output root")
     return(c(fp, list(pdens = mf$pdens, frdens = mf$frdens, seed = mf$seed)))
   }
   if (any(file.exists(unlist(fp)))) stop("Incomplete frozen cache; use a separate output root")
@@ -271,8 +335,12 @@ frozen_clip <- function(ctg, site, plot, rung, cx, cy, core_half, out_root,
   las  <- lidR::clip_rectangle(ctg, cx - half, cy - half, cx + half, cy + half)
   if (lidR::is.empty(las) || lidR::npoints(las) < 100) return(NULL)
   frozen_canonical(las)
+  pulses <- NULL
   if (!is.na(rung)) { set.seed(seed)
-    las <- lidR::decimate_points(las, lidR::homogenize(density = rung, res = 5)) }
+    if (thinning == "pulses") {
+      pulses <- frozen_thin_pulses(las, rung, res = 5)
+      las <- pulses$las
+    } else las <- lidR::decimate_points(las, lidR::homogenize(density = rung, res = 5)) }
   if (sum(las$Classification == 2L) < 10) return(NULL)   # need ground for DTM
   dir.create(rdir, showWarnings = FALSE, recursive = TRUE)
   dtm <- lidR::rasterize_terrain(las, res = 1, algorithm = lidR::tin())
@@ -285,18 +353,25 @@ frozen_clip <- function(ctg, site, plot, rung, cx, cy, core_half, out_root,
   lidR::writeLAS(nrm, fp$normalized)
   terra::writeRaster(dtm, fp$dtm, overwrite = TRUE)
   # Full-precision densities, so a cache hit returns exactly what the first
-  # call returned (a rounded frdens could cross the 8 pts/m2 gates).
-  jsonlite::write_json(list(site = site, plot = plot,
-                            rung = ifelse(is.na(rung), "native", rung),
-                            seed = seed, seed_salt = as.integer(salt),
-                            n_raw = lidR::npoints(las),
-                            n_norm = lidR::npoints(nrm),
-                            pdens = pdens, frdens = frdens,
-                            buffer = buffer, core_half = core_half,
-                            lidr_threads = FROZEN_LIDR_THREADS,
-                            point_order = FROZEN_POINT_ORDER,
-                            coordinate_contract = contract),
-                       fp$manifest, auto_unbox = TRUE, pretty = TRUE, digits = NA)
+  # call returned (a rounded frdens could cross the 8 pts/m2 gates). Pulse-
+  # thinned cells also record the scheme, the clip's returns per pulse, the
+  # pulse target per m2, the first returns point thinning keeps in expectation
+  # and the pulses kept; point-thinned cells keep the historical fields only.
+  mf <- list(site = site, plot = plot,
+             rung = ifelse(is.na(rung), "native", rung),
+             seed = seed, seed_salt = as.integer(salt),
+             n_raw = lidR::npoints(las),
+             n_norm = lidR::npoints(nrm),
+             pdens = pdens, frdens = frdens,
+             buffer = buffer, core_half = core_half,
+             lidr_threads = FROZEN_LIDR_THREADS,
+             point_order = FROZEN_POINT_ORDER,
+             coordinate_contract = contract)
+  if (!is.null(pulses))
+    mf <- c(mf, list(thinning = "pulses", points_per_pulse = pulses$points_per_pulse,
+                     pulse_target = pulses$pulse_target, expected_first = pulses$expected_first,
+                     pulses_kept = pulses$pulses_kept, merged_share = pulses$merged_share))
+  jsonlite::write_json(mf, fp$manifest, auto_unbox = TRUE, pretty = TRUE, digits = NA)
   c(fp, list(pdens = pdens, frdens = frdens, seed = seed))
 }
 

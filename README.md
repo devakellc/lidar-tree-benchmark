@@ -137,6 +137,8 @@ on the three-site population are described under
 | Compute cost | What does each detector cost per plot? | 9 plots on an i9-14900K and an RTX 5090 | Classical detectors take seconds; ForestFormer3D 64–104 s; SegmentAnyTree 251–445 s | [compute cost](results/compute-cost-results.md) |
 | Reproduction | Can every table be rebuilt from the archive? | 5.6 GB archive of clips, detections and provenance | One command rebuilds the NEON tables and figures on CPU, in about three hours on 8 cores. The archive staged for deposit on 18 November 2026 was rebuilt in the clean container with no network: of 1,503 files compared, 1,475 were byte-identical, 6 within declared tolerances and 22 intermediate (figure images, the native QL2 cross-check's detection rows, one tree-top cache), with none differing. Two runs of the baseline without its smoothing are re-scored from archived detections, not re-detected. The rebuild record keeps the earlier stagings: the clean-container rebuilds of 5 and 6 October 2026 (1,221 files, none differing) and the test rebuilds of 17 November, the first of which found six differing files that were put right | [archive guide](docs/reproduction-archive.md), [rebuild record](docs/reproduction-rebuilds.md) |
 | ForestMamba, added after the tables were fixed | Does a fourth learned detector fit the pattern of the tables? | ForestMamba's released checkpoint, zero-shot on the sealed clips of the five sites at every rung, the QL2 rung included; the native and sparsest rungs run twice; post hoc, outside the tables (Section S23 of the supplement) | F1 0.442 [0.421, 0.464] at native density, 0.056 below ForestFormer3D at 0.78 detections per stem; level with ForestFormer3D on every decimated rung and within 0.03 of CHM-VWF run without its smoothing (compared on the four decimated rungs other than the QL2 rung); loses 0.034 F1 from native density to 0.6 pulses/m² (0.022, level, in the repeat) and does not collapse | [ForestMamba benchmark](results/forestmamba-results.md) |
+| Thinning by whole pulses, added after the tables were fixed | Do the sparse-density findings depend on thinning single returns instead of whole pulses? | The three sparsest levels (1.8, 1.1 and 0.6 pulses/m²) thinned again by whole pulses at the same first-return density at SJER, WREF and ABBY (69 plots, 1,920 stems; the 2021 SOAP and TEAK tiles carry GPS times that do not separate pulses), all eight ladder detectors and CHM-VWF without its smoothing on both versions; nominal cores at 4 m; post hoc, outside the tables (Section S29 of the supplement) | The pulse-thinned clouds hold the same first returns and about 0.6 times the lines of sight; seven detectors and the unsmoothed baseline change by −0.015 to +0.025 F1; SegmentAnyTree gains 0.021 (narrow), 0.044 and 0.113 F1, because its grouping stage assigns more points when pulses are whole, and still collapses, from 0.484 at the QL2 level to 0.248 at 0.6 pulses/m² (not at SJER; to 0.156 at WREF) | [pulse-thinning study](results/pulse-thinning-results.md) |
+| Repeat runs of the learned detectors, added after the tables were fixed | How much do ForestFormer3D and TreeisoNet vary between two runs on the same clips? | A second run of both at native density and 0.6 pulses/m² on the 106 plots, with the paper's image, checkpoints and settings; post hoc, outside the tables (Section S30 of the supplement) | ForestFormer3D repeats the counts of 15–18% of its cells; its pooled F1 moves by 0.006 and 0.002, a single site's by up to 0.018, and no five-site contrast changes reading; TreeisoNet repeats every cell; the routing's pick at 8 pulses/m² and above stays SegmentAnyTree, its margin over ForestFormer3D 0.009 in the first run and 0.017 in the repeat | [repeat runs](results/learned-repeat-results.md) |
 | Density routing (guidance in the paper's discussion) | Which detector should run at each USGS quality level, with or without a GPU? | Every plot and density level routed by the first-return density of its plot core (≥ 8, 2–8 and < 2 pulses/m²); picks chosen on the 43 California plots and checked on the 63 Washington plots; post hoc | GPU route: SegmentAnyTree at 2 pulses/m² or more (QL2 density or denser), `multichm` below QL2; CPU route: `multichm` throughout. Between the QL2 and QL1 floors the GPU pick is a tie that depends on the density definition: SegmentAnyTree by 0.002 F1 over ForestFormer3D (0.433 against 0.431) with core-density bands, ForestFormer3D by 0.001 over `multichm` with whole-clip bands. In Washington every pick but the CPU pick at QL1 density or denser (0.035 F1 behind CHM-VWF, weakly) is level with its band's best in F1; below QL2 the route beats the native-only choice (SegmentAnyTree) by 0.080 [0.058, 0.103] F1 in Washington (corrected F1 +0.012 [−0.006, +0.031]), and ForestFormer3D run at every density is level with the route (+0.003 [−0.006, +0.012] F1, five sites) | [density routing](results/density-routing-results.md) |
 
 ## Methods and results
@@ -361,6 +363,20 @@ is also level with CHM-VWF run without its sparse-density smoothing, except at
 0.6 pulses/m², where it is weakly behind in one of two runs. Its censused F1 at
 native density (**0.564**) is the lowest point estimate of the five arms
 compared, level with CHM-VWF's.
+
+Two checks were added after the paper's tables were fixed, in answer to its
+pre-submission review, and are reported in Sections S29 and S30 of its
+[supplement](paper/supplement.md). The [pulse-thinning
+study](results/pulse-thinning-results.md) thins the three sparsest levels again
+by whole pulses instead of single returns, at SJER, WREF and ABBY, where GPS
+times separate pulses. Seven of the eight ladder detectors score within
+−0.015 to +0.025 F1 of their scores on thinned returns. SegmentAnyTree scores
+higher with whole pulses (by **0.021**, **0.044** and **0.113** at 1.8, 1.1 and
+0.6 pulses/m²) and still collapses below the QL2 level. The [repeat
+runs](results/learned-repeat-results.md) infer ForestFormer3D and TreeisoNet a
+second time at native density and 0.6 pulses/m²: ForestFormer3D's pooled F1
+moves by at most **0.006** and a single site's by up to 0.018, and TreeisoNet
+repeats every cell.
 
 The [gated multichm study](results/multichm-gated-results.md) adds a post hoc
 arm, `multichm_gated`, outside the paper's twelve. Its premise is that in
@@ -699,6 +715,8 @@ comparison and larger-area experiments.
 | NEON field-stem density ladder | [Density-ladder study](results/density-ladder-sweep-results.md) and [cross-model comparison](results/model-benchmark-results.md) |
 | ForestMamba arm, outside the paper's twelve | [ForestMamba benchmark](results/forestmamba-results.md) and its [Blackwell runtime](gpu/forestmamba-sm120/README.md) |
 | SegmentAnyTree grouping-radius check, outside the tables | [Radius check](results/segmentanytree-radius-results.md) |
+| Thinning by whole pulses, outside the tables | [Pulse-thinning study](results/pulse-thinning-results.md); it freezes its own roots with `freeze_clips.R THIN=pulses` |
+| Repeat runs of ForestFormer3D and TreeisoNet, outside the tables | [Repeat runs](results/learned-repeat-results.md) |
 | Gated multichm arm, outside the paper's twelve | [Gated multichm study](results/multichm-gated-results.md) and its [confirmation tests](results/multichm-gated-confirmation-results.md) under a [protocol written beforehand](docs/multichm-gated-confirmation-protocol.md) |
 | Gated multichm on fully callipered Alpine plots | [NEWFOR validation](results/newfor-multichm-results.md) and its [protocol](docs/newfor-validation-protocol.md) |
 | Depth-gated multichm arm, outside the paper's twelve | [Depth-gated multichm study](results/multichm-depth-results.md) under a [protocol fixed beforehand](docs/multichm-depth-protocol.md) |
@@ -763,6 +781,8 @@ scripts and configuration.
 | Point-cloud understory detection | [detect_pc_sweep.R](scripts/detect_pc_sweep.R), [detect_pc_ladder.R](scripts/detect_pc_ladder.R) |
 | Cross-model detection analysis | [analyze_model_benchmark.R](scripts/analyze_model_benchmark.R), [compare_model_sites.R](scripts/compare_model_sites.R) |
 | ForestMamba arm | [detect_forestmamba_sweep.R](scripts/detect_forestmamba_sweep.R), [analyze_forestmamba.R](scripts/analyze_forestmamba.R), [gpu/forestmamba-sm120](gpu/forestmamba-sm120/README.md) |
+| Thinning by whole pulses (pulse-thinned root and its comparison) | [freeze_clips.R](scripts/freeze_clips.R) `THIN=pulses`, [analyze_pulse_thinning.R](scripts/analyze_pulse_thinning.R) |
+| Repeat runs of the learned arms | [analyze_learned_repeats.R](scripts/analyze_learned_repeats.R) |
 | SegmentAnyTree grouping-radius check | [sat_radius_check.R](scripts/sat_radius_check.R), [run_sat_radius_check.sh](gpu/run_sat_radius_check.sh), the opt-in radius of [gpu/sat_compat](gpu/sat_compat/usercustomize.py) |
 | Gated multichm arm | [detect_multichm_gated_sweep.R](scripts/detect_multichm_gated_sweep.R), [calval_multichm_gated.R](scripts/calval_multichm_gated.R), [multichm_gated_lib.R](scripts/multichm_gated_lib.R) |
 | Gated multichm confirmation tests | [confirm_multichm_gated.R](scripts/confirm_multichm_gated.R), [multichm_gated_confirm_lib.R](scripts/multichm_gated_confirm_lib.R), [confirm_gated_3dep.R](scripts/confirm_gated_3dep.R), [confirm_gated_fgiemit.R](scripts/confirm_gated_fgiemit.R), [confirm_gated_scoring_variants.R](scripts/confirm_gated_scoring_variants.R), [confirm_gated_removed_peaks.R](scripts/confirm_gated_removed_peaks.R), [confirm_gated_routing.R](scripts/confirm_gated_routing.R) |

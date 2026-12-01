@@ -132,8 +132,8 @@ pdflatex main && bibtex main && pdflatex main && pdflatex main
 pdflatex supplement && bibtex supplement && pdflatex supplement && pdflatex supplement
 ```
 
-On 26 November 2026 the manuscript compiled to 37 pages and the supplement to
-30, with no overfull or badly underfull lines and no BibTeX warnings.
+On 1 December 2026 the manuscript compiled to 37 pages and the supplement to
+32, with no overfull or badly underfull lines and no BibTeX warnings.
 
 From the repository root, the converter's tests run the end-to-end checks
 when pandoc is on the path or named in the `PANDOC` environment variable. They

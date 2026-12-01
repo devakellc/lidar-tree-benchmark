@@ -28,10 +28,13 @@ source(.find("model_bench_lib.R"))
 # benchmark; an earlier epoch freezes into its own job directory and OUT=).
 # RUNGS= freezes other all-return targets (for example the QL2 rung, 3.2) into
 # their own OUT=, with the canonical root's population, seeds and provider;
-# the arms read a root's rungs from its freeze contract.
+# the arms read a root's rungs from its freeze contract. THIN=pulses thins
+# whole pulses instead of single returns (frozen_thin_pulses), to as many
+# pulses as point thinning keeps first returns, into its own OUT=; it needs
+# GPS times that separate pulses, which the 2021 SOAP and TEAK tiles lack.
 #   Rscript scripts/freeze_clips.R [SITES=SJER,SOAP,TEAK,WREF,ABBY] [CORES=8]
 #     [POPULATIONS=adopted,all_mapped,relaxed] [SEED_SALT=0] [YEAR=2021]
-#     [RUNGS=8,4,2,1] [OUT=...]
+#     [RUNGS=8,4,2,1] [THIN=returns|pulses] [OUT=...]
 args <- strsplit(commandArgs(TRUE), "=", fixed = TRUE)
 A <- setNames(lapply(args, function(x) paste(x[-1], collapse = "=")), sapply(args, `[`, 1))
 split_arg <- function(x, default) strsplit(if (is.null(x)) default else x, ",")[[1]]
@@ -50,6 +53,9 @@ if (!length(RUNGS) || anyNA(RUNGS) || any(RUNGS <= 0) || anyDuplicated(RUNGS))
   stop("RUNGS must be distinct positive all-return densities")
 if (!identical(RUNGS, FROZEN_RUNGS) && is.null(A$OUT))
   stop("RUNGS other than the canonical ladder need their own OUT=")
+THIN  <- if (is.null(A[["THIN"]])) "returns" else A[["THIN"]]
+if (!THIN %in% FROZEN_THINNING) stop("THIN must be one of ", paste(FROZEN_THINNING, collapse = ", "))
+if (THIN != "returns" && is.null(A$OUT)) stop("THIN=", THIN, " needs its own OUT=")
 if (frozen_sealed(OUT)) stop("Frozen root is sealed; use a separate OUT=: ", OUT)
 
 ## ---- population ----------------------------------------------------------
@@ -115,6 +121,9 @@ contract <- list(sites = SITES, populations = FROZEN_POPULATIONS[FROZEN_POPULATI
                                  terra = as.character(packageVersion("terra"))),
                  input_md5 = unname(tools::md5sum(inputs)),
                  code_md5 = unname(tools::md5sum(code)))
+# Only a pulse-thinned root records its scheme, so the contracts of the
+# point-thinned roots keep their historical form.
+if (THIN != "returns") contract$thinning <- THIN
 # Compare the contract as JSON reads it back (named vectors, row names, types).
 contract <- jsonlite::fromJSON(jsonlite::toJSON(contract, auto_unbox = TRUE, digits = NA))
 neon_check_manifest(file.path(OUT, "freeze_contract.json"), contract,
@@ -135,7 +144,7 @@ cell_row <- function(site, ci, rung, status, prep = NULL, native = NULL) {
 }
 freeze_plot <- function(site, ctg, ci) {
   clip <- function(rung) frozen_clip(ctg, site, ci$plotID, rung, ci$easting, ci$northing,
-                                     ci$core_half, OUT, BUF, SALT)
+                                     ci$core_half, OUT, BUF, SALT, thinning = THIN)
   native <- clip(NA)
   rows <- list(cell_row(site, ci, NA, if (is.null(native)) "unusable" else "ok", native, native))
   for (rung in RUNGS) {

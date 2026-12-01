@@ -39,22 +39,27 @@ definition of density, and ForestFormer3D run at every density does as well.
 Its method, results and table moved to Section S25 of the supplement, Figure 2
 lost its second row, and the example-plot figure moved to Section 6.2.
 
-The revision of 17 November 2026 followed a pre-submission review. It names
-the density levels by the density inside the scored plot cores, scores the
-chance null inside censused subplots as well, adds the QL2 level and the null
-to the baseline without its smoothing, re-bands the density routing by core
-density, removes noise-class and withheld points from the 3DEP clouds, audits
-the reference records and the fires at SOAP, tests the chance correction on
+The revision of 17 November 2026 followed a pre-submission review. It names the
+density levels by the density inside the scored plot cores, scores the chance
+null inside censused subplots as well, adds the QL2 level and the null to the
+baseline without its smoothing, re-bands the density routing by core density,
+removes noise-class and withheld points from the 3DEP clouds, audits the
+reference records and the fires at SOAP, tests the chance correction on
 simulated plots (which showed that it can err either way, so that corrected
 scores are no longer called conservative), and corrects citations and detector
 settings. On 18 November 2026 a count of split crowns in the benchmark's
 detections was added (Section S28): the segmenters split crowns at about half
-the simulated rate or less, enough for part of their corrected recall lead.
-With the routing moved to the supplement, the main text now has about 11,200
-words of prose (9,200 before the revision) and the IEEE version 20 pages, the
-body ending on page 18 (18 and 16 before); the IEEE supplement has 29 pages
-(19 before). The ISPRS Journal version, set in 12 pt on single-column A4 pages
-for review, has 37 pages and its supplement 30.
+the simulated rate or less, enough for part of their corrected recall lead. On 1
+December 2026 two checks that the review had asked for were added (Sections S29
+and S30): thinning by whole pulses instead of returns, which softens
+SegmentAnyTree's collapse without removing it and moves the other detectors'
+pooled F1 by −0.015 to +0.025, and second runs of ForestFormer3D and TreeisoNet,
+which put ForestFormer3D's run-to-run variation at 0.006 pooled F1. With the
+routing moved to the supplement, the main text now has about 11,600 words of
+prose (9,200 before the revision) and the IEEE version 20 pages, the body ending
+on page 18 (18 and 16 before); the IEEE supplement has 31 pages (19 before). The
+ISPRS Journal version, set in 12 pt on single-column A4 pages for review, has 37
+pages and its supplement 32.
 
 The [ISPRS Journal version](elsevier/README.md) uses Elsevier's elsarticle
 template. It keeps the highlights, the six keywords, the CRediT, competing
@@ -93,11 +98,11 @@ edit to the markdown made before the last step:
   `\author` line of its supplement.tex the same authors. Regenerating resets
   both, so do it after the markdown is final.
 
-Two analyses that the pre-submission review suggested were not run: a repeat run
-of ForestFormer3D at native density, which would measure the run-to-run spread
-that Table 7 of the manuscript lists as untested (about six GPU-hours), and
-thinning by whole pulses against the thinning by returns used here (Section
-3.3), at the two sparsest levels.
+Both analyses that the pre-submission review suggested have since been run,
+after the tables were fixed and outside the archive: second runs of
+ForestFormer3D and TreeisoNet at native density and 0.6 pulses/m² (Section
+S30), and thinning by whole pulses at the three sparsest levels at SJER, WREF
+and ABBY (Section S29).
 
 ## Where the numbers come from
 
@@ -117,6 +122,8 @@ generated tables that report documents. The archive rebuilds those tables with
 | 4.1, 5.2, 6.1, 6.4 Baseline smoothing sensitivity | [baseline smoothing sensitivity](../results/baseline-smoothing-sensitivity-results.md) |
 | 3.1, 4.1, 6.2 Stands, apex floor, instance assignment | [instance audit](../results/instance-audit-results.md) |
 | 6.2 Grouping radius check (Section S18) | [radius check](../results/segmentanytree-radius-results.md) |
+| 3.3, 5.2, 5.6, 6.2, 6.4, 7 Thinning by whole pulses (Section S29), added after the tables were fixed | [pulse-thinning study](../results/pulse-thinning-results.md) |
+| 4.4, 6.1, 6.4 Repeat runs of ForestFormer3D and TreeisoNet (Section S30), added after the tables were fixed | [repeat runs](../results/learned-repeat-results.md) |
 | 4.3, 5.5 Reference completeness | [censused subplots](../results/census-support-results.md), [coverage gap](../results/coverage-gap-results.md) |
 | 4.5, 5.3 Regions | [configuration provenance](../docs/configuration-provenance.md), [master tables](../results/master-tables-results.md), [density ladder](../results/density-ladder-sweep-results.md) |
 | 4.4, 5.1, 5.2, 5.4 Accuracy, density, rank stability, crown classes | [master tables](../results/master-tables-results.md), [model comparison](../results/model-benchmark-results.md) |
@@ -143,6 +150,8 @@ generated tables that report documents. The archive rebuilds those tables with
 | Supplement S26 | [core density](../results/core-density-results.md) |
 | Supplement S27 | [chance-correction simulation](../results/chance-correction-simulation-results.md) |
 | Supplement S28 | [split-crown diagnostic](../results/split-crown-diagnostic-results.md) |
+| Supplement S29 | [pulse-thinning study](../results/pulse-thinning-results.md) |
+| Supplement S30 | [repeat runs](../results/learned-repeat-results.md) |
 
 Table 1's crown-class counts and stem heights come from `figure_1.csv`, the data
 file of Figure 1; Figure 7's per-panel recall and precision come from

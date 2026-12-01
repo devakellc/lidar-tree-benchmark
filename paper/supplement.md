@@ -1264,8 +1264,8 @@ domain, yet its instance head keeps about one detection per stem at every
 decimated density level, unlike SegmentAnyTree's grouping stage (Section 6.2 of
 the manuscript). Its runs are not bit-repeatable: a second run at the native and
 sparsest density levels changed the counts of 79 to 86% of the cells, pooled F1
-by at most 0.007 and single sites by up to 0.023, a variation the main runs of
-ForestFormer3D and TreeisoNet did not measure. It takes a median 55 s per plot
+by at most 0.007 and single sites by up to 0.023; Section S30 gives the same
+measure for ForestFormer3D and TreeisoNet. It takes a median 55 s per plot
 on the nine plots of Table S22, against 92 s for ForestFormer3D re-timed in the
 same session.
 
@@ -1396,8 +1396,9 @@ seeing the density series. The single choice by the routes' own rule is
 corrected F1.
 
 Two limits bear on the table. The margins that decide the GPU picks above the
-floor, 0.002 and 0.009 F1, are of the size of the run-to-run variation measured
-for ForestMamba (0.007 F1; Section S23) and not measured for ForestFormer3D. And
+floor, 0.002 and 0.009 F1, are of the size of ForestFormer3D's run-to-run
+variation: a second run moved its F1 on the California cells of the densest
+band by 0.008 and left that pick in place (Table S30b). And
 every cell below native density is a thinned copy of a native cloud, pooled with
 equal weight per level, whereas a national archive has native sparse clouds and
 another mix of densities.
@@ -1955,3 +1956,182 @@ split rate: the range over the two canopy models at 1 m, the pit-free model at
 | `multichm` | 0.556 [0.534, 0.579] | 0.375; 0.615 | 0.100 [0.082, 0.118] | 0.157 [0.134, 0.183] | +0.087 [+0.068, +0.106]; 0.28–0.39 | 0.075 [0.051, 0.099] | 0.128 [0.099, 0.159] | +0.063 [+0.040, +0.085]; 0.20–0.32 |
 | CHM-VWF | 0.548 [0.472, 0.609] | 0.072; 0.193 | 0.013 [0.007, 0.020] | 0.036 [0.023, 0.051] | — | 0.012 [0.005, 0.020] | 0.027 [0.012, 0.042] | — |
 | Reference stems | 0.825 [0.787, 0.857] | — | — | — | — | — | — | — |
+
+## S29. Thinning by whole pulses
+
+The density levels thin single returns (Section 3.3 of the manuscript), so at
+one first-return density they hold returns of more distinct pulses, more lines
+of sight, than a sparse acquisition records. After the tables were fixed, in
+answer to an internal review, the three sparsest levels were thinned again by
+whole pulses at the three sites whose GPS times separate pulses: SJER, WREF and
+ABBY, with 69 of the 106 plots and 1,920 of the 2,525 stems, 97% of them in
+Washington. In the 2021 SOAP and TEAK tiles tens of returns of different
+pulses share each stored GPS time, and the times lie less than a nanosecond
+apart, so pulses cannot be recovered there. A pulse is a
+run of returns with one GPS time. Each pulse belongs to the 5 m cell of its
+first return, every cell keeps the same number of pulses, and every return of a
+kept pulse is kept; the number is set per clip so that the clip keeps as many
+pulses as thinning by returns keeps first returns in expectation. The
+pulse-thinned clips were cut with the population, geometry and seeds of the
+evaluation clips, from the same points: their native clips are byte-identical.
+The eight detectors run at every density and the baseline without its smoothing
+ran on them with the commands, images and checkpoints of the main runs. Scores
+are those of the nominal plot cores at 4 m, with one set of paired
+plot-bootstrap draws per level shared by both schemes; the chance null and the
+censused scoring were not recomputed, and each level is one seeded realisation.
+None of the result tables changes. Source: [pulse-thinning
+study](../results/pulse-thinning-results.md).
+
+**Table S29a.** The two versions of the three sparsest levels on the 69 plots:
+medians per m² inside the plot cores, and the median over plots of the ratio of
+the pulse-thinned to the thinned-by-returns clip. Lines of sight are the
+distinct pulses with a return in the core. The levels keep the names of the
+manuscript, the five-site medians.
+
+| Level (pulses/m²) | Thinning | First returns | Returns | Lines of sight | Ratio: first returns | Ratio: returns | Ratio: lines of sight |
+| --- | --- | ---: | ---: | ---: | --- | --- | --- |
+| 1.8 (QL2) | Returns | 1.69 | 3.20 | 2.87 | — | — | — |
+| 1.8 (QL2) | Pulses | 1.70 | 3.26 | 1.75 | 1.01 | 1.02 | 0.61 |
+| 1.1 | Returns | 1.05 | 2.00 | 1.87 | — | — | — |
+| 1.1 | Pulses | 1.06 | 2.04 | 1.09 | 1.00 | 1.02 | 0.59 |
+| 0.6 | Returns | 0.53 | 1.00 | 0.97 | — | — | — |
+| 0.6 | Pulses | 0.54 | 1.03 | 0.55 | 1.02 | 1.04 | 0.57 |
+
+The two versions hold the same first returns and returns and differ in the lines
+of sight: nearly every return that thinning by returns keeps comes from a
+different pulse, so its clouds hold 1.6 to 1.8 times the lines of sight of a
+pulse-thinned cloud. Over the whole clip the pulse-thinned clips hold 1.4% fewer
+first returns in the median (2% at WREF, at most 6% in one clip), because pulses
+whose first return falls outside the clip count toward the quota. Inside single
+cores they differ by up to a half, because thinning by returns keeps the same
+number of returns in every 5 m cell and thinning by pulses the same number of
+pulses: in SJER's open woodland the pulse-thinned cores hold 6 to 7% more first
+returns and about 22% more returns, in Washington 0 to 4% more.
+
+**Table S29b.** F1 with thinned returns and with whole pulses, three sites
+pooled, nominal plot cores at 4 m, and the paired difference, pulses minus
+returns, with its 95% interval.
+
+| Detector | 1.8: returns | 1.8: pulses | 1.8: difference | 1.1: returns | 1.1: pulses | 1.1: difference | 0.6: returns | 0.6: pulses | 0.6: difference |
+| --- | ---: | ---: | --- | ---: | ---: | --- | ---: | ---: | --- |
+| ForestFormer3D | 0.461 | 0.460 | −0.001 [−0.018, +0.014] | 0.446 | 0.458 | +0.011 [−0.003, +0.024] | 0.435 | 0.442 | +0.007 [−0.009, +0.022] |
+| SegmentAnyTree | 0.463 | 0.484 | +0.021 [+0.002, +0.040] | 0.389 | 0.434 | +0.044 [+0.025, +0.064] | 0.135 | 0.248 | +0.113 [+0.080, +0.143] |
+| TreeisoNet | 0.471 | 0.477 | +0.006 [−0.003, +0.016] | 0.463 | 0.467 | +0.003 [−0.009, +0.016] | 0.449 | 0.451 | +0.001 [−0.013, +0.016] |
+| `multichm` | 0.449 | 0.461 | +0.012 [+0.001, +0.025] | 0.441 | 0.447 | +0.006 [−0.008, +0.020] | 0.431 | 0.442 | +0.011 [−0.003, +0.025] |
+| CHM-VWF | 0.403 | 0.412 | +0.009 [−0.002, +0.021] | 0.392 | 0.395 | +0.003 [−0.014, +0.019] | 0.376 | 0.379 | +0.003 [−0.012, +0.020] |
+| CHM-VWF without smoothing | 0.465 | 0.467 | +0.002 [−0.010, +0.013] | 0.466 | 0.471 | +0.005 [−0.007, +0.019] | 0.446 | 0.456 | +0.010 [−0.004, +0.025] |
+| AMS3D | 0.410 | 0.398 | −0.012 [−0.025, −0.001] | 0.464 | 0.449 | −0.015 [−0.032, +0.004] | 0.451 | 0.462 | +0.011 [−0.012, +0.034] |
+| `ptrees` | 0.428 | 0.426 | −0.002 [−0.019, +0.018] | 0.380 | 0.381 | +0.002 [−0.016, +0.018] | 0.290 | 0.293 | +0.003 [−0.018, +0.024] |
+| `lmfauto` | 0.256 | 0.263 | +0.007 [−0.004, +0.026] | 0.243 | 0.253 | +0.010 [−0.002, +0.020] | 0.249 | 0.274 | +0.025 [+0.015, +0.034] |
+
+Seven of the eight detectors and the baseline without its smoothing depend
+little on the scheme: their 24 differences run from −0.015 to +0.025 F1, twenty
+are positive and three exclude zero, `multichm` and AMS3D at the QL2 level, both
+narrowly, and `lmfauto` at 0.6 pulses/m². Both schemes hold the same first
+returns, which the canopy models read; the extra lines of sight of thinning by
+returns are later returns from inside the canopy. ForestFormer3D's differences
+include its run-to-run variation (Section S30).
+
+SegmentAnyTree scores higher with whole pulses at every level, by 0.021 F1
+narrowly at the QL2 level, by 0.044 at 1.1 pulses/m² and by 0.113 at 0.6, with
+0.06 to 0.10 more recall. It still collapses: with whole pulses its F1 falls
+from 0.484 at the QL2 level to 0.248 at 0.6 pulses/m², where it stays 0.131
+[0.103, 0.159] below CHM-VWF and 0.207 [0.182, 0.232] below the baseline
+without its smoothing (0.240 and 0.311 with thinned returns). At 1.1 pulses/m²
+it leads CHM-VWF by 0.039 [0.010, 0.064] with whole pulses and is level with it
+with thinned returns (−0.003 [−0.029, +0.022]); against the baseline without
+its smoothing it is behind under both schemes, by 0.037 [0.018, 0.058] and
+0.076 [0.057, 0.096]. At the QL2 level no detector's lead over either baseline
+changes by more than 0.022. The Spearman correlation of the eight detectors' F1
+with their native-density F1 on these plots is 0.50 [0.38, 0.81] with thinned
+returns and 0.57 [0.43, 0.81] with whole pulses at the QL2 level, 0.02 [−0.19,
+0.33] and 0.31 [0.05, 0.62] at 1.1 pulses/m², and −0.19 under both at 0.6.
+
+**Table S29c.** SegmentAnyTree under the two schemes: F1 by site, and the
+instance assignment of Table S18a pooled over the 69 plots.
+
+| Level (pulses/m²) | Thinning | SJER | WREF | ABBY | Tree share | Assigned share of tree points | Core instances | Plots without a core detection |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1.8 (QL2) | Returns | 0.333 | 0.396 | 0.552 | 0.85 | 0.45 | 2384 | 1 |
+| 1.8 (QL2) | Pulses | 0.329 | 0.428 | 0.565 | 0.87 | 0.53 | 2732 | 0 |
+| 1.1 | Returns | 0.349 | 0.309 | 0.477 | 0.88 | 0.24 | 1394 | 1 |
+| 1.1 | Pulses | 0.340 | 0.356 | 0.528 | 0.90 | 0.36 | 1943 | 1 |
+| 0.6 | Returns | 0.179 | 0.105 | 0.170 | 0.94 | 0.06 | 296 | 10 |
+| 0.6 | Pulses | 0.387 | 0.156 | 0.331 | 0.96 | 0.14 | 653 | 5 |
+
+The gain comes from the grouping stage: the semantic head labels the same share
+of points as tree under both schemes, and the share of those points grouped into
+an instance is higher with whole pulses at every level. Why whole pulses help
+the grouping was not tested: the search radius acts on points shifted toward
+their predicted tree centres, which were not examined, and in the clouds
+themselves the returns of one pulse lie a median of about 2 m apart, almost
+never within the 0.3 m radius. The depth of the collapse depends on the site.
+With whole pulses SegmentAnyTree does not collapse in SJER's open woodland
+(0.387 at 0.6 pulses/m², +0.207 [+0.084, +0.342] over thinned returns, on 57
+stems and in cores that also hold more returns), falls from 0.565 to 0.331 at
+ABBY (+0.161 [+0.111, +0.198]) and collapses in WREF's old growth under both
+schemes (+0.051 [+0.021, +0.087]). For this detector thinning by returns is
+therefore pessimistic, and the scores of Table 4 of the manuscript below the QL2
+level understate it on whole-pulse clouds, by about 0.04 and 0.11 F1 at these
+sites, pooled; for the other detectors the scheme moves the three-site F1 by
+−0.015 to +0.025. The pulse-thinned clouds still lack the swath overlap,
+scan-angle variation and footprint of a sparse sensor, against which thinning
+was optimistic for SegmentAnyTree's recall (Section 5.6 of the manuscript).
+
+## S30. Repeat runs of ForestFormer3D and TreeisoNet
+
+The result tables hold one inference run per learned-detector cell. After the
+tables were fixed, in answer to an internal review, ForestFormer3D and
+TreeisoNet were run a second time at native density and at 0.6 pulses/m² on the
+106 plots, with the image, checkpoints, settings and evaluation clips of the
+main runs. The comparison replaces one detector's first run by its repeat,
+with the other detectors and the plot resamples fixed. Corrected, censused and
+stratum scores were not repeated, and two runs give a range, not a
+distribution. None of the result tables changes. Source: [repeat
+runs](../results/learned-repeat-results.md).
+
+**Table S30a.** The two runs, five sites pooled, nominal plot cores at 4 m, and
+the change of F1 by scope, repeat minus first run.
+
+| Detector | Pulses/m² | Cells with the first run's counts | F1, first run | F1, repeat | California | Washington | Largest change at a site |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| ForestFormer3D | 9.8 | 18% | 0.498 | 0.493 | −0.010 | −0.004 | −0.018 (SOAP) |
+| ForestFormer3D | 0.6 | 15% | 0.421 | 0.422 | +0.000 | +0.002 | −0.013 (SJER) |
+| TreeisoNet | 9.8 | 100% | 0.446 | 0.446 | +0.000 | +0.000 | +0.000 |
+| TreeisoNet | 0.6 | 100% | 0.440 | 0.440 | +0.000 | +0.000 | +0.000 |
+
+TreeisoNet repeats every cell, so its scores carry no run-to-run variation at
+these settings. ForestFormer3D's cells differ by a few detections (by none or
+one in 69 of the 106 cells at native density and in 67 at 0.6 pulses/m², by up
+to eight in a cell), which largely cancel over the plots: its pooled F1 moves by
+−0.006 at native density and +0.002 at 0.6 pulses/m², as ForestMamba's did
+(Section S23). Every five-site contrast with the other seven detectors run at
+every density keeps its reading at both levels, and its loss from native density
+to 0.6 pulses/m² is 0.070 [0.053, 0.089] against 0.078 [0.060, 0.097]. Over the
+eight scopes (five sites, two regions and each site) six of the 112 contrasts
+change reading, each between neighbouring readings and none across zero, so site
+and region contrasts of ForestFormer3D that end within about 0.02 of zero, and
+at SJER and SOAP within 0.03, are within its run-to-run variation.
+
+**Table S30b.** The GPU pick of the decision table's band of at least 8
+pulses/m² (Table S25a), whose 81 cells are all at native density, with
+ForestFormer3D's first run and with its repeat: pooled F1 and the margin over
+the runner-up with its 95% interval, on the plot resamples of Table S25a.
+
+| Cells | Run | Pick | F1 | Runner-up | F1 | Margin |
+| --- | --- | --- | ---: | --- | ---: | --- |
+| California, 35 | First | SegmentAnyTree | 0.456 | ForestFormer3D | 0.447 | +0.009 [−0.028, +0.043] |
+| California, 35 | Repeat | SegmentAnyTree | 0.456 | ForestFormer3D | 0.439 | +0.017 [−0.021, +0.051] |
+| Washington, 46 | First | SegmentAnyTree | 0.518 | ForestFormer3D | 0.512 | +0.006 [−0.020, +0.027] |
+| Washington, 46 | Repeat | SegmentAnyTree | 0.518 | ForestFormer3D | 0.508 | +0.010 [−0.017, +0.033] |
+
+The pick, made on the California cells, is SegmentAnyTree in both runs.
+ForestFormer3D's F1 on those cells moved by 0.008, as much as the first run's
+margin, so the margin is of the size of the run-to-run variation, as Section
+6.1 of the manuscript cautions. SegmentAnyTree's output is identical between
+serial and parallel workers. The band from the QL2 floor to 8 pulses/m², whose
+margin is 0.002, holds 25 native cells, which the repeat covers, and cells at
+4.4, 2.2 and 1.8 pulses/m², which were not repeated. With ForestFormer3D's
+repeat on the band's 8 native California cells (95 stems), its F1 on the band's
+115 California cells goes from 0.431 to 0.430 against SegmentAnyTree's 0.433,
+and the margin from 0.002 to 0.003.

@@ -645,8 +645,9 @@ The five-site contrasts of each run, on the same plot resamples:
   deficit to ForestFormer3D at WREF is level in the first run (−0.026) and
   clear in the repeat (−0.044). Site and region readings near zero are within
   this variation. Corrected, censused and stratum scores were not repeated.
-- The paper's ForestFormer3D and TreeisoNet runs were not repeated, so their
-  run-to-run variation is not measured.
+- The paper's ForestFormer3D and TreeisoNet runs were repeated later, in the
+  [repeat-run study](learned-repeat-results.md): ForestFormer3D's pooled F1
+  moves by up to 0.006 between two runs, and TreeisoNet repeats exactly.
 
 ## Compute
 
@@ -703,8 +704,8 @@ with the GPU otherwise idle. ForestFormer3D was re-timed in the same session:
 - Runs are not bit-repeatable: the sparse-convolution and voxel-hashing
   kernels are outside torch's deterministic control. One repeat of two rungs
   gives one measure of what this does (pooled F1 moves by up to 0.007, single
-  sites by up to 0.023); the paper did not measure it for ForestFormer3D or
-  TreeisoNet.
+  sites by up to 0.023); the [repeat-run study](learned-repeat-results.md)
+  gives the same measure for ForestFormer3D and TreeisoNet.
 - The reference is the field-stem population of the nominal plot core, with
   the incomplete-mapping limits of the
   [reference-support audit](neon-reference-support-results.md); censused

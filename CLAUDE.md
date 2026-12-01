@@ -130,6 +130,12 @@ Sweep invariants — get these wrong and the metrics are silently misleading:
 - **Two density units**: first-return/pulse density (`frdens`) gates CHM
   resolution and the <8 pts/m² smoothing branch; all-return density (`pdens`)
   is the decimation/no-upsampling guard. Don't conflate them.
+- **Pulse thinning needs pulse identity**: `freeze_clips.R THIN=pulses`
+  thins whole pulses (runs of equal GPS time) to point thinning's expected
+  first-return density, into its own `OUT=`. In the 2021 SOAP and TEAK tiles
+  tens of returns of different pulses share each stored GPS time (5 to 15
+  distinct times to the microsecond in a 30 m square), so the provider
+  refuses them; the pulse-thinned roots hold SJER, WREF and ABBY only.
 - **Matching** is global nearest-distance greedy 1:1 with a height-consistency
   gate (`greedy_match`), so a short understory stem can't steal a tall
   neighbour's apex. The matcher-robustness study (`matcher_robustness.R`) adds
