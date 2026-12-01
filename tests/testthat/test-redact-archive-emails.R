@@ -88,8 +88,97 @@ test_that("an address in a factor level or a name, or a partial match, stops the
   expect_error(re_redact_rds(d), "address is left")
   unlink(g)
   # The pattern stops at "!", so only hn@x.org would be replaced.
-  ra_save(data.frame(measuredBy = "jo!hn@x.org"), d, "h.rds")
+  h <- ra_save(data.frame(measuredBy = "jo!hn@x.org"), d, "h.rds")
   expect_error(re_redact_rds(d), "part of an address")
+  unlink(h)
+  # A non-ASCII letter before the part the pattern matches, or after the
+  # part of the domain it matches, leaves a residue beside the pseudonym.
+  h <- ra_save(data.frame(measuredBy = "andré.smith@x.org"), d, "h.rds")
+  expect_error(re_redact_rds(d), "part of an address")
+  unlink(h)
+  h <- ra_save(data.frame(measuredBy = "a@münchen.de"), d, "h.rds")
+  expect_error(re_redact_rds(d), "part of an address")
+  unlink(h)
+  # An address the pattern cannot match at all still has an "@" between
+  # non-space characters.
+  ra_save(data.frame(measuredBy = "josé@x.org"), d, "h.rds")
+  expect_error(re_redact_rds(d), "address is left")
+})
+
+test_that("an address in an attribute, an environment or a call is found", {
+  d <- ra_dir(); on.exit(unlink(d, recursive = TRUE))
+  # Attributes are not rewritten, so the run stops instead of leaving them.
+  f <- ra_save(structure(data.frame(m = "a@x.org"), contact = "b@x.org"), d, "f.rds")
+  expect_error(re_redact_rds(d), "address is left")
+  unlink(f)
+  f <- ra_save(data.frame(m = 1, row.names = "a@x.org"), d, "f.rds")
+  expect_error(re_redact_rds(d), "address is left")
+  unlink(f)
+  # The final check reads them too.
+  e <- new.env()
+  assign("who", "a@x.org", envir = e)
+  for (x in list(structure(list(1), label = "a@x.org"), list(env = e), list(call = quote(f("a@x.org"))),
+                 list(blob = charToRaw("a@x.org")))) {
+    f <- ra_save(x, d, "f.rds")
+    expect_equal(re_check(d)$left, normalizePath(f))
+    unlink(f)
+  }
+})
+
+test_that("a string that is not valid UTF-8 cannot hide an address", {
+  skip_if(!isTRUE(l10n_info()$`UTF-8`), "needs a UTF-8 locale")
+  d <- ra_dir(); on.exit(unlink(d, recursive = TRUE))
+  ra_save(data.frame(remarks = "caf\xe9 a@x.org"), d, "f.rds")
+  expect_error(suppressWarnings(re_redact_rds(d)), "address is left")
+  expect_length(suppressWarnings(re_check(d))$left, 1)
+})
+
+test_that("a run that stops leaves every table as it was", {
+  d <- ra_dir(); on.exit(unlink(d, recursive = TRUE))
+  a <- ra_save(data.frame(measuredBy = "b@x.org"), d, "a.rds")
+  ra_save(data.frame(measuredBy = factor("a@x.org"), recordedBy = "c@x.org"), d, "b.rds")
+  before <- unname(tools::md5sum(a))
+  expect_error(re_redact_rds(d), "factor's levels")
+  expect_identical(unname(tools::md5sum(a)), before)
+  expect_length(list.files(d, pattern = "redact-tmp", recursive = TRUE, all.files = TRUE), 0)
+
+  # Pseudonyms of an earlier run beside addresses: numbering again would
+  # give two people one pseudonym.
+  unlink(file.path(d, "b.rds"))
+  saveRDS(data.frame(measuredBy = "neon-staff-01"), a)
+  ra_save(data.frame(measuredBy = "c@x.org"), d, "b.rds")
+  expect_error(re_redact_rds(d), "earlier run")
+})
+
+test_that("classed objects keep their class and attributes", {
+  d <- ra_dir(); on.exit(unlink(d, recursive = TRUE))
+  t <- as.POSIXlt("2021-01-01", tz = "UTC")
+  v <- packageVersion("base")
+  f <- ra_save(list(who = "a@x.org", t = t, v = v), d, "f.rds")
+  dt <- data.table::data.table(measuredBy = c("b@x.org", "a@x.org"), n = 2:1)
+  data.table::setkey(dt, n)
+  g <- ra_save(dt, d, "g.rds")
+  # Upper-case extensions are read too.
+  h <- ra_save(data.frame(measuredBy = "c@x.org"), d, "h.RDS")
+
+  expect_equal(re_redact_rds(d), list(files = 3L, values = 4L, addresses = 3L))
+  y <- readRDS(f)
+  expect_identical(y$who, "neon-staff-01")
+  expect_identical(y$t, t)
+  expect_identical(y$v, v)
+  z <- readRDS(g)
+  expect_identical(class(z), class(dt))
+  expect_identical(data.table::key(z), "n")
+  expect_identical(z$measuredBy, c("neon-staff-01", "neon-staff-02"))
+  expect_identical(readRDS(h)$measuredBy, "neon-staff-03")
+})
+
+test_that("a directory without .rds files is checked too", {
+  d <- ra_dir(); on.exit(unlink(d, recursive = TRUE))
+  writeLines("plain text", file.path(d, "readme.txt"))
+  r <- redact_archive_emails(d)
+  expect_equal(r$files, 0L)
+  expect_equal(r$checked_text, 1L)
 })
 
 # A fire cache as reference_population_audit.R writes it.
@@ -153,6 +242,22 @@ test_that("a partial match in a cached response stops the run", {
   expect_error(re_redact_fire_cache(fx$cache), "part of an address")
 })
 
+test_that("every manifest row that lists the edited response is updated", {
+  d <- ra_dir(); on.exit(unlink(d, recursive = TRUE))
+  fx <- ra_cache(d)
+  mf <- file.path(fx$cache, "manifest.csv")
+  man <- read.csv(mf, stringsAsFactors = FALSE, colClasses = "character")
+  man <- rbind(man, transform(man[1, ], accessed_utc = "2026-11-18T09:00:00Z"))
+  write.csv(man, mf, row.names = FALSE)
+  expect_equal(re_redact_fire_cache(fx$cache), 1L)
+  man2 <- read.csv(mf, stringsAsFactors = FALSE, colClasses = "character")
+  g <- file.path(fx$cache, "calfire_frap_layer_4b04.json")
+  rows <- man2$file == "calfire_frap_layer_4b04.json"
+  expect_equal(sum(rows), 2L)
+  expect_true(all(man2$sha256[rows] == digest::digest(file = g, algo = "sha256")))
+  expect_true(all(man2$bytes[rows] == as.character(file.size(g))))
+})
+
 test_that("the check finds addresses left in text and .rds files and skips binary ones", {
   d <- ra_dir(); on.exit(unlink(d, recursive = TRUE))
   dir.create(file.path(d, "neon", "frozen_2021"), recursive = TRUE)
@@ -170,7 +275,15 @@ test_that("the check finds addresses left in text and .rds files and skips binar
   big <- file.path(d, "paper_runs", "big.csv")
   writeLines(c(strrep("x", 9000), "late@example.org"), big)
   expect_equal(re_check(d)$left, normalizePath(big))
+  # A NUL byte after the first 8000 bytes does not hide what follows it.
+  writeBin(c(charToRaw(strrep("x", 9000)), as.raw(0), charToRaw("late@example.org")), big)
+  expect_equal(re_check(d)$left, normalizePath(big))
   unlink(big)
+  # Markup around a pseudonym or the placeholder is not part of an address.
+  ok <- file.path(d, "paper_runs", "README.md")
+  writeLines("a pseudonym such as `neon-staff-07`, or `[e-mail address removed]`", ok)
+  expect_length(re_check(d)$left, 0)
+  unlink(ok)
   u <- ra_save(list(m = "x@y.org"), d, "u.rds")
   expect_equal(re_check(d)$left, normalizePath(u))
   unlink(u)
@@ -212,4 +325,10 @@ test_that("the script runs on a staged directory and reports what it changed", {
   expect_match(paste(out, collapse = "\n"),
                "7 addresses pseudonymized in 11 values of 1 .rds files; 1 cached fire responses redacted")
   expect_length(re_check(d)$left, 0)
+
+  # An address left fails the script, so the staging stops.
+  ra_save(data.frame(measuredBy = "josé@x.org"), d, "left.rds")
+  out <- suppressWarnings(system2(rscript, shQuote(c(script, d)), stdout = TRUE, stderr = TRUE))
+  expect_false(is.null(attr(out, "status")))
+  expect_match(paste(out, collapse = "\n"), "address is left")
 })
