@@ -94,6 +94,33 @@ Each job directory links `neon/frozen_2021` to the archive's sealed root;
 `paper_runs_ql2` and `paper_runs_nosmooth_ql2` link `neon/frozen_2021_ql2`
 instead.
 
+## Edits made at staging
+
+The archive copies the benchmark's working directory with two edits, neither
+of which changes a table that the rebuild compares:
+
+- Every `.rds` file is rewritten as plain R vectors. neonUtilities stores
+  NEON's tables through arrow, and arrow's string columns read back empty
+  where arrow is not installed.
+- E-mail addresses are removed. In the cached NEON woody-vegetation tables
+  (`vst/`), each address of NEON's field staff, in `measuredBy`,
+  `recordedBy`, `identifiedBy` and one remark, is replaced by a pseudonym
+  such as `neon-staff-07`, the same in every table; NEON's RELEASE-2026 of
+  the data product (DP1.10098.001) carries the addresses. In the reference
+  audit's cached response of the CAL FIRE perimeter layer, a contact address
+  in the layer's description is replaced by `[e-mail address removed]`, and
+  the cache manifest gives the edited file's size and SHA-256.
+
+The input contracts and completion records of the reference-support bundles
+(`reference_support_census_event/`, `reference_support_measurement_year/`)
+and the sparse epochs' `reference_manifest.json` record checksums of the NEON
+tables as downloaded, so they do not match the rewritten copies. The
+provenance files of the frozen clips and of the arm runs (`manifest.json`,
+`input_contract.json`, `completion.json` and `coordinate_manifest.json`) keep
+the absolute paths of the machine that froze the clips and ran the arms: the
+sealed roots' checksums cover those files, and no step of the rebuild needs
+the paths to exist.
+
 ## Not included
 
 - NEON RGB camera mosaics and raw LiDAR tiles: public NEON data under CC0,
