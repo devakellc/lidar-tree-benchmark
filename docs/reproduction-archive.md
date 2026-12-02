@@ -94,6 +94,56 @@ Each job directory links `neon/frozen_2021` to the archive's sealed root;
 `paper_runs_ql2` and `paper_runs_nosmooth_ql2` link `neon/frozen_2021_ql2`
 instead.
 
+## Edits made at staging
+
+The archive copies the benchmark's working directory with two edits, neither
+of which changes a table that the rebuild compares:
+
+- Every `.rds` file is rewritten as plain R vectors. neonUtilities stores
+  NEON's tables through arrow, and arrow's string columns read back empty
+  where arrow is not installed.
+- E-mail addresses are removed. In the cached NEON woody-vegetation tables
+  (`vst/`), each address of NEON's field staff in `measuredBy`,
+  `recordedBy`, `identifiedBy` and `remarks`, including four that remarks
+  give without their domain suffix, is replaced by a pseudonym such as
+  `neon-staff-07`, the same for the same spelling in every table: a handle
+  without its domain suffix, or an address in other letter case, has a
+  pseudonym of its own. NEON's RELEASE-2026 of the data product
+  (DP1.10098.001) carries the addresses. In the reference audit's cached
+  response of the CAL FIRE perimeter layer, a contact address in the layer's
+  description is replaced by `[e-mail address removed]`, and the cache
+  manifest gives the edited file's size and SHA-256.
+
+Of the ways NEON's tables name its staff, only e-mail addresses are edited.
+From 2019 on, and in six SJER records of 2016, NEON identifies its field staff
+in `measuredBy`, `recordedBy` and `identifiedBy` by ORCID iD instead of an
+e-mail address. The iDs are kept as NEON publishes them, in the `vst/` tables,
+in each non-empty `support_bundles.rds` and in the bundles'
+`reference_audit.csv`: the support identities that the census-support
+declarations admit are digests of bundles that hold them. A few remarks keep
+staff initials, most of them signing a correction or a taxon check; they are
+kept too, in the `vst/` tables and in the ABBY 2020 bundles and their audits.
+
+The input contracts of the reference-support bundles (`input_contract.json`,
+also held in each non-empty `support_bundles.rds`) and the sparse epochs'
+`reference_manifest.json` record the MD5 of the NEON tables as downloaded,
+so they do not match the rewritten copies. The bundles' completion records
+give the MD5 of each bundle's outputs. Rewriting the `.rds` files changed the
+`support_bundles.rds` of ABBY 2024, SJER 2022, TEAK 2022 and WREF 2020 in
+`paper_runs/reference_support_census_event/`,
+`paper_runs/reference_support_measurement_year/` and
+`paper_runs_ql2/reference_support_census_event/`, so those 12 records do not
+match either.
+
+Provenance records keep the absolute paths of the machine that wrote them:
+the frozen clips' `manifest.json`, which the sealed roots' `clip_manifest.csv`
+covers; the reference-support bundles' input contracts (also held in each
+non-empty `support_bundles.rds`) and completion records; the optical arms'
+`coordinate_manifest.json`; the tree-top export's
+`best_treetop_selection.csv` and `best_treetop_export_manifest.csv`; and the
+sparse comparison's `run_compare.sh` and `run_compare_2015.sh`. They are kept
+as written, and no step of the rebuild needs the paths to exist.
+
 ## Not included
 
 - NEON RGB camera mosaics and raw LiDAR tiles: public NEON data under CC0,
@@ -118,5 +168,8 @@ instead.
 
 The data in this archive are derived from NEON data products released under
 CC0 1.0 and from USGS 3DEP point clouds in the public domain, and are released
-under CC0 1.0. The code is MIT-licensed in the
-repository.
+under CC0 1.0. The exception is the reference audit's cached responses of the
+CAL FIRE and NIFC fire-perimeter services
+(`paper_runs/reference_audit/fire_cache/`): they are kept as the services
+returned them, but for the address removed above, and stay under their
+publishers' terms. The code is MIT-licensed in the repository.

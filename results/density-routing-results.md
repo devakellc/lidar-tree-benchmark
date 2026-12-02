@@ -107,8 +107,8 @@ which were rewritten on 17 November 2026 with the same rows in another order.
 In the paper rebuild (`scripts/reproduce_paper_tables.sh`) the
 analysis runs after the chance-agreement steps and after `core_density.R`,
 and its outputs are compared with the archived copies. The archive staged on
-5 October 2026 predates this analysis and holds none of its outputs, so it
-must be staged again before a rebuild can compare them. The selection,
+5 October 2026 predates this analysis and holds none of its outputs; the
+archives staged from 18 November 2026 on hold them. The selection,
 routing, banding and pooling helpers are in `scripts/density_routing_lib.R`,
 tested by `tests/testthat/test-density-routing.R`.
 

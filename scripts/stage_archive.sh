@@ -12,6 +12,16 @@
 # tables neonUtilities saves hold arrow string vectors, which read back empty
 # where arrow is not installed.
 #
+# E-mail addresses are then removed (redact_archive_emails.R): each address
+# of NEON's field staff in the cached NEON tables, including handles written
+# without their domain suffix, becomes a pseudonym, neon-staff-NN, the same
+# for the same spelling in every table, and a contact address in a cached
+# fire-perimeter response is removed, with the cache manifest's size and
+# SHA-256 updated. The step stops if an address, or a pseudonym beside part
+# of one, is left in any .rds or text file of the archive. The ORCID iDs by
+# which NEON names its staff from 2019 on are kept. The working directory
+# keeps the originals.
+#
 # Left out: the RGB mosaics and raw NEON tiles (public NEON data, about 16 GB;
 # a per-site rgb_tiles.csv keeps the tile extents the optical arms read), the
 # NeonTreeEvaluation coverage-check imagery, logs, scratch figures, the
@@ -117,6 +127,11 @@ Rscript "$REPO/scripts/portable_rds.R" "$OUT"
 cp "$REPO/docs/model-provenance.json" "$OUT/model-provenance.json"
 cp "$REPO/docs/reproduction-archive.md" "$OUT/README.md"
 git -C "$REPO" rev-parse HEAD > "$OUT/CODE_COMMIT"
+
+# After the copies, so that its final check reads every .rds and text file of
+# the archive.
+say "e-mail addresses (NEON staff pseudonymized, fire-cache contact removed)"
+Rscript "$REPO/scripts/redact_archive_emails.R" "$OUT"
 
 say "checksums"
 (cd "$OUT" && find . -type f ! -name SHA256SUMS -print0 | sort -z |
