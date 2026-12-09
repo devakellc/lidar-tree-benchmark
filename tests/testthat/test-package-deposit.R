@@ -88,6 +88,16 @@ test_that("the deposit holds the archive tar, the source snapshot and their chec
   in_head <- is.null(attr(pd_git("cat-file", "-e", "HEAD:scripts/package_deposit.sh"), "status"))
   want <- if (in_head) "package_deposit.sh" else "stage_archive.sh"
   expect_true(paste0("lidar-tree-benchmark-", short, "/scripts/", want) %in% snap)
+  # It leaves out the listed paths (the paper's manuscript and what serves it).
+  listed <- readLines(file.path(pd_root, "scripts", "snapshot_exclude.txt"))
+  listed <- listed[!grepl("^\\s*(#|$)", listed)]
+  expect_gt(length(listed), 0)
+  kept <- vapply(listed, function(p)
+    any(startsWith(snap, paste0("lidar-tree-benchmark-", short, "/", p))), logical(1))
+  expect_false(any(kept), info = paste(listed[kept], collapse = ", "))
+  # The list itself is public and stays in the snapshot.
+  if (is.null(attr(pd_git("cat-file", "-e", "HEAD:scripts/snapshot_exclude.txt"), "status")))
+    expect_true(paste0("lidar-tree-benchmark-", short, "/scripts/snapshot_exclude.txt") %in% snap)
 
   expect_identical(readLines(file.path(out, "README.md")), readLines(file.path(a, "README.md")))
   expect_identical(readLines(file.path(out, "reproduction_report.csv")), readLines(report))

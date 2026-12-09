@@ -170,10 +170,16 @@ the tree-top export it feeds.
 `645f781`, the rebuild's `reproduction_report.csv`, its console log and a
 checksum list. The package was deposited at Zenodo on 8 December 2026
 ([doi:10.5281/zenodo.24963430](https://doi.org/10.5281/zenodo.24963430)); a
-copy is kept under `work/zenodo/deposit-2026-12-02-645f781/deposit/`, and the
-record's six files have that copy's MD5 checksums. A change to any archived
-output now needs a new staging, a new rebuild and a new version of the Zenodo
-record.
+copy is kept under `work/zenodo/deposit-2026-12-02-645f781/deposit/`. On 9
+December 2026 the source snapshot in the record was replaced by one that
+leaves out the manuscript of the paper and the files that only serve it, with
+a note that lists them, and the checksum list by one that names the new
+snapshot; the DOI did not change. The two replacements are kept under
+`work/zenodo/deposit-2026-12-02-645f781/deposit-without-paper/`. The record's
+six files have the MD5 checksums of those two files and of the other four of
+the first copy: the archive, its README, the rebuild report and the console
+log are as deposited. A change to any archived output now needs a new
+staging, a new rebuild and a new version of the Zenodo record.
 
 The public repository was started anew on 9 December 2026, without its
 earlier history. The commits this record names, the archive's `CODE_COMMIT`

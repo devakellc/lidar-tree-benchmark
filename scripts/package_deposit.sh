@@ -14,7 +14,10 @@
 # directories' relative links stay symlinks, modification times are kept, and
 # owner and group are recorded as 0 with no names, so no local user name enters
 # it. The snapshot is `git archive` of CODE_COMMIT, which this checkout must
-# hold. Compresses with pigz when it is installed (its options, such as -p for
+# hold, without the paths listed in scripts/snapshot_exclude.txt: the
+# manuscript of the benchmark paper and the files that only serve it, which
+# are not public before the paper is. The rebuild reads none of them.
+# Compresses with pigz when it is installed (its options, such as -p for
 # threads, can be set in the PIGZ environment variable), gzip otherwise.
 #
 #   bash scripts/package_deposit.sh ARCHIVE=<staged dir> OUT=<new dir> \
@@ -82,8 +85,12 @@ tar --create --format=gnu --sort=name --owner=0 --group=0 --numeric-owner \
 mv "$OUT/$NAME.tar.gz.tmp" "$OUT/$NAME.tar.gz"
 
 say "source snapshot of $COMMIT"
-git -C "$REPO" archive --format=tar --prefix="lidar-tree-benchmark-$SHORT/" "$COMMIT" |
-  "${GZ[@]}" > "$OUT/$CODE.tmp"
+EXCLUDE=()
+while IFS= read -r p; do EXCLUDE+=(":(exclude)$p"); done \
+  < <(grep -v -E '^[[:space:]]*(#|$)' "$REPO/scripts/snapshot_exclude.txt")
+[ "${#EXCLUDE[@]}" -gt 0 ] || { echo "no path in scripts/snapshot_exclude.txt" >&2; exit 1; }
+git -C "$REPO" archive --format=tar --prefix="lidar-tree-benchmark-$SHORT/" "$COMMIT" \
+  -- . "${EXCLUDE[@]}" | "${GZ[@]}" > "$OUT/$CODE.tmp"
 mv "$OUT/$CODE.tmp" "$OUT/$CODE"
 
 cp -- "$ARCHIVE/README.md" "$OUT/README.md"

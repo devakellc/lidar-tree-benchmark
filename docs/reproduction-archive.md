@@ -65,6 +65,9 @@ in its strict CSV.
 
 The deposit carries, beside the archive, a source snapshot of the commit in
 `CODE_COMMIT` and the report of this archive's own clean-container rebuild.
+The snapshot leaves out the manuscript of the benchmark paper and the files
+that only serve it, which `scripts/snapshot_exclude.txt` lists; the rebuild
+reads none of them.
 The stagings and rebuilds of the archive, from the archive of 5 October 2026
 on, are recorded in `docs/reproduction-rebuilds.md` of the source snapshot.
 

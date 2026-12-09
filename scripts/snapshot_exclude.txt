@@ -1,0 +1,14 @@
+# Paths left out of the public tree and of a deposit's source snapshot: the
+# manuscript of the benchmark paper and the files that only serve it. One path
+# from the repository root per line; a folder stands for everything in it.
+paper/README.md
+paper/manuscript.md
+paper/supplement.md
+paper/elsevier
+paper/ieee
+docs/paper-proposal.md
+scripts/paper_to_elsevier.py
+scripts/paper_to_ieee.py
+tests/test_paper_to_elsevier.py
+tests/test_paper_to_ieee.py
+scripts/export_public_tree.sh

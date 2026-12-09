@@ -945,8 +945,8 @@ clean-container rebuild and a checksum list. One command rebuilds every table
 of the frozen-clip benchmark from it on CPU, without inference, downloads or
 a NEON token, and checks each rebuilt file against the archived copy. Run it
 from the source snapshot, which is the repository at the archive's
-`CODE_COMMIT`, with `/path/to/archive` the folder that
-`lidar-tree-benchmark-archive.tar.gz` unpacks to:
+`CODE_COMMIT` without the manuscript of the paper, with `/path/to/archive` the
+folder that `lidar-tree-benchmark-archive.tar.gz` unpacks to:
 
 ```sh
 docker build -t lidar-tree-benchmark-reproduce reproduce
