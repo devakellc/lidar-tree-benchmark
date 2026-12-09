@@ -1,0 +1,416 @@
+{
+ "schema_version": 1,
+ "study": "UC Santa Cruz Forest Ecology Research Plot: preflight",
+ "scope": "Score-blind: the published stem census, the 3DEP Entwine index, the USGS work-unit table and two public 3DEP point clouds over the plot and a 20 m buffer. No detector was run and no stem was matched or scored.",
+ "written_utc": "2026-12-07T17:53:34Z",
+ "protocol": "docs/ucsc-plot-preflight-protocol.md",
+ "dataset": {
+  "doi": "10.5061/dryad.6q573n64s",
+  "title": "Stem data from first three censuses on the University of California Santa Cruz Forest Ecology Research Plot",
+  "version": 3,
+  "dryad_version_id": "275998",
+  "published": "2024-01-29",
+  "licence": "CC0 1.0 (https://spdx.org/licenses/CC0-1.0.html)",
+  "api": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.6q573n64s",
+  "access_note": "Dryad's per-file download route answered HTTP 401 (bearer token required) and the website's file-stream route HTTP 403. The version archive route answered 200; it redirects to a signed, expiring address, which is not recorded. The archive is assembled on each request, so its size and digest differ between requests; the two files inside it match the SHA-256 digests the Dryad API gives."
+ },
+ "methods_papers": [
+  {
+   "citation": "Gilbert, G.S., Carvill, S.G., Krohn, A.R., Jones, A.S. (2024). Three censuses of a mapped plot in coastal California mixed-evergreen and redwood forest. Forests 15: 164.",
+   "doi": "10.3390/f15010164",
+   "url": "https://www.mdpi.com/1999-4907/15/1/164",
+   "how_read": "Through a page-reading tool that returns extracts of the publisher's page; the page itself was not stored. Quotations are as that tool returned them.",
+   "reads": [
+    {
+     "when_utc": "2026-12-07, between 16:57 and 17:04 (before the protocol commit at 17:04:24)",
+     "used_for": "plot layout and orientation, mapping method, corner, declination, census dates, absence of a stated accuracy, the species the text names as trees, shrubs or lianas; the six tree species named in the conclusions",
+     "quotations": [
+      "Corner posts and woody plants were mapped using laser rangefinders and sighting compasses",
+      "The plot extends 400 m east and north of that corner and is oriented to magnetic north.",
+      "By 2023, it had shifted to +12.84.",
+      "The FERP1 began on 8 December 2006 and ended on 13 September 2007.",
+      "The FERP2 census began on 29 September 2011 and ended on 17 June 2015.",
+      "The FERP3 census began on 5 August 2017 and ended on 29 November 2021.",
+      "We report here data from three censuses, called FERP1, FERP2, and FERP3.",
+      "Just six tree species account for 77% of all stems, 88% of all individuals, and 99% of all woody basal area on the FERP."
+     ]
+    },
+    {
+     "when_utc": "2026-12-07, between 17:30 and 17:47 (after the decision)",
+     "used_for": "exact wording of the corner and the declination; site elevation; Table 1 habits",
+     "quotations": [
+      "The original mapping of the 6 ha FERP was oriented to magnetic north in 2006,",
+      "at which time the declension was +14.667 east.",
+      "The southwest corner of the FERP is at 37.012416, −122.074833 (UTM 582305.3 east, 4096649.8 north, zone 10, WGS84).",
+      "(+14.667 east declension in 2006, at time of establishment).",
+      "the site ranges in elevation between 296 and 335 m above sea level (masl)."
+     ],
+     "table_1": "Woody species present on the UC Santa Cruz Forest Ecology Research Plot; columns Scientific Name, Family, Common Name, Origin, Habit, Code. Read from the later part of the page (https://www.mdpi.com/1999-4907/15/1/164/htm); habits as in UCSC_GROWTH_FORM of scripts/ucsc_preflight_lib.R: 13 Tree, 18 Shrub, 3 Liana."
+    }
+   ],
+   "status": 200
+  },
+  {
+   "citation": "Gilbert, G.S. and others (2010). Beyond the tropics: forest structure in a temperate forest mapped plot. Journal of Vegetation Science 21: 388-405.",
+   "doi": "10.1111/j.1654-1103.2009.01151.x",
+   "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1654-1103.2009.01151.x",
+   "read": "not read: the publisher refused the automated request",
+   "status": 403
+  }
+ ],
+ "files": [
+  {
+   "path": "clouds/CA_FEMA_Z4_B1_2018.laz",
+   "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_FEMA_Z4_B1_2018/ept.json",
+   "retrieved_utc": "2026-12-07T17:14:30Z",
+   "obtained": "pdal readers.ept (plot and 20 m buffer)",
+   "bytes": 15941562,
+   "sha256": "25cee6fb1540d03b81cd9074ba0598930e1ef88d02cb1fcea59efdf9d1abecb7",
+   "note": "Points inside the plot square buffered by 20 m, every class kept, reprojected from EPSG:3857 to EPSG:32610, LAZ in LAS point format 1, checked field by field against the uncompressed pull. The point order depends on the parallel Entwine read: a second pull on the same day gave the same points in another order, with every measurement identical, so this digest identifies this run's file only."
+  },
+  {
+   "path": "clouds/CA_SantaCruzCounty_2020.laz",
+   "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SantaCruzCounty_2020/ept.json",
+   "retrieved_utc": "2026-12-07T17:13:26Z",
+   "obtained": "pdal readers.ept (plot and 20 m buffer)",
+   "bytes": 60267537,
+   "sha256": "fadd4870b8135f9bf3aae4c3cb55215c37a70b1c205d8b09d0385f8d2285b8e7",
+   "note": "Points inside the plot square buffered by 20 m, every class kept, reprojected from EPSG:3857 to EPSG:32610, LAZ in LAS point format 1, checked field by field against the uncompressed pull. The point order depends on the parallel Entwine read: a second pull on the same day gave the same points in another order, with every measurement identical, so this digest identifies this run's file only."
+  },
+  {
+   "path": "sources/declination/igrf14coeffs.txt",
+   "url": "https://www.ngdc.noaa.gov/IAGA/vmod/coeffs/igrf14coeffs.txt",
+   "retrieved_utc": "2026-12-07T17:53:34Z",
+   "obtained": "download",
+   "bytes": 42411,
+   "sha256": "8f8d88403028fc4ee92c4f38d97b46e0a87e2cfc496045b43c9e26c1d6b0903c",
+   "note": "IGRF-14 coefficients, used after the decision for the non-decisive model-declination check"
+  },
+  {
+   "path": "sources/dryad/dataset.json",
+   "url": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.6q573n64s",
+   "retrieved_utc": "2026-12-07T17:12:33Z",
+   "obtained": "download",
+   "bytes": 6185,
+   "sha256": "9d3c648e05853fddddadcfb92e516ff5a48c890b834f1fb006e2f24728050a7b"
+  },
+  {
+   "path": "sources/dryad/files-275998.json",
+   "url": "https://datadryad.org/api/v2/versions/275998/files",
+   "retrieved_utc": "2026-12-07T17:12:34Z",
+   "obtained": "download",
+   "bytes": 1465,
+   "sha256": "abf451bc4e26d92778a3648e540284aad873340e52add78a34d317e3b764da97"
+  },
+  {
+   "path": "sources/dryad/v3/FERP123merged_20231029.csv",
+   "url": "10.5061/dryad.6q573n64s (version 3)",
+   "retrieved_utc": "2026-12-07T17:12:40Z",
+   "obtained": "archive",
+   "bytes": 6601557,
+   "sha256": "fea91777a85b55387ee0fddb744b771b2ecb8a74b5429544a44c37ce5f323e40",
+   "dryad_api_sha256": "fea91777a85b55387ee0fddb744b771b2ecb8a74b5429544a44c37ce5f323e40",
+   "matches_dryad_api": true
+  },
+  {
+   "path": "sources/dryad/v3/README.md",
+   "url": "10.5061/dryad.6q573n64s (version 3)",
+   "retrieved_utc": "2026-12-07T17:12:40Z",
+   "obtained": "archive",
+   "bytes": 13055,
+   "sha256": "82094b54c9951e40629f4399be8e7bf077f18ca23907062a76d054cd903f8b93",
+   "dryad_api_sha256": "82094b54c9951e40629f4399be8e7bf077f18ca23907062a76d054cd903f8b93",
+   "matches_dryad_api": true
+  },
+  {
+   "path": "sources/dryad/version-275998.json",
+   "url": "https://datadryad.org/api/v2/versions/275998",
+   "retrieved_utc": "2026-12-07T17:12:34Z",
+   "obtained": "download",
+   "bytes": 6091,
+   "sha256": "e094f02f513a628076ee8530e4ab5bb4979fe1c6a689305926fcfd202153d550"
+  },
+  {
+   "path": "sources/dryad/version-275998.zip",
+   "url": "https://datadryad.org/api/v2/versions/275998/download",
+   "retrieved_utc": "2026-12-07T17:12:40Z",
+   "obtained": "download",
+   "bytes": 6615944,
+   "sha256": "8dc81b687c2736ee7bb574f3d9ac0f1693dd06d5266e2d01922f7e89328d74e0",
+   "note": "redirected to a signed, expiring archive address"
+  },
+  {
+   "path": "sources/dryad/versions.json",
+   "url": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.6q573n64s/versions",
+   "retrieved_utc": "2026-12-07T17:12:34Z",
+   "obtained": "download",
+   "bytes": 5501,
+   "sha256": "2a0c1cbff2769476cf70df84790e1ff5ebdcbace02e7ff1fff78ee6887b91e6f"
+  },
+  {
+   "path": "sources/lidar-index/WESM.csv",
+   "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/metadata/WESM.csv",
+   "retrieved_utc": "2026-12-07T17:12:55Z",
+   "obtained": "download",
+   "bytes": 2269716,
+   "sha256": "5c8876f6b150e76473d5853ecd0fc9a8c47ded61d2c1f23b019e2a36b71cb4a4"
+  },
+  {
+   "path": "sources/lidar-index/ept/CA_FEMA_Z4_B1_2018.json",
+   "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_FEMA_Z4_B1_2018/ept.json",
+   "retrieved_utc": "2026-12-07T17:12:56Z",
+   "obtained": "download",
+   "bytes": 2518,
+   "sha256": "59a7874362ea4a2348551f8e2874234b838246a1dc2e25ef78097b15904c6e62"
+  },
+  {
+   "path": "sources/lidar-index/ept/CA_SantaCruzCounty_2020.json",
+   "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SantaCruzCounty_2020/ept.json",
+   "retrieved_utc": "2026-12-07T17:12:56Z",
+   "obtained": "download",
+   "bytes": 2598,
+   "sha256": "0d3b64efb7f46ef92b1d557ce3487fb3e9641589f79a8a5bbef6107faf287890"
+  },
+  {
+   "path": "sources/lidar-index/resources.geojson",
+   "url": "https://raw.githubusercontent.com/hobuinc/usgs-lidar/master/boundaries/resources.geojson",
+   "retrieved_utc": "2026-12-07T17:12:41Z",
+   "obtained": "download",
+   "bytes": 8788864,
+   "sha256": "4e715a4679a9e3e7a8798bffac1b4315ff5357ed65b4a20a43c34f27f0a99f43"
+  }
+ ],
+ "requests": [
+  {
+   "url": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.6q573n64s",
+   "requested_utc": "2026-12-07T17:12:33Z",
+   "status": 200,
+   "final_host": "https://datadryad.org",
+   "bytes": 6185,
+   "sha256": "9d3c648e05853fddddadcfb92e516ff5a48c890b834f1fb006e2f24728050a7b"
+  },
+  {
+   "url": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.6q573n64s/versions",
+   "requested_utc": "2026-12-07T17:12:34Z",
+   "status": 200,
+   "final_host": "https://datadryad.org",
+   "bytes": 5501,
+   "sha256": "2a0c1cbff2769476cf70df84790e1ff5ebdcbace02e7ff1fff78ee6887b91e6f"
+  },
+  {
+   "url": "https://datadryad.org/api/v2/versions/275998",
+   "requested_utc": "2026-12-07T17:12:34Z",
+   "status": 200,
+   "final_host": "https://datadryad.org",
+   "bytes": 6091,
+   "sha256": "e094f02f513a628076ee8530e4ab5bb4979fe1c6a689305926fcfd202153d550"
+  },
+  {
+   "url": "https://datadryad.org/api/v2/versions/275998/files",
+   "requested_utc": "2026-12-07T17:12:34Z",
+   "status": 200,
+   "final_host": "https://datadryad.org",
+   "bytes": 1465,
+   "sha256": "abf451bc4e26d92778a3648e540284aad873340e52add78a34d317e3b764da97"
+  },
+  {
+   "url": "https://datadryad.org/api/v2/files/2875196/download",
+   "requested_utc": "2026-12-07T17:12:34Z",
+   "status": 401,
+   "final_host": "https://datadryad.org",
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "url": "https://datadryad.org/api/v2/files/2875294/download",
+   "requested_utc": "2026-12-07T17:12:35Z",
+   "status": 401,
+   "final_host": "https://datadryad.org",
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "url": "https://datadryad.org/api/v2/versions/275998/download",
+   "requested_utc": "2026-12-07T17:12:40Z",
+   "status": 200,
+   "final_host": "https://w27i4vubmmwkssdf6xpszafmhq0rffog.lambda-url.us-west-2.on.aws",
+   "bytes": 6615944,
+   "sha256": "8dc81b687c2736ee7bb574f3d9ac0f1693dd06d5266e2d01922f7e89328d74e0"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/hobuinc/usgs-lidar/master/boundaries/resources.geojson",
+   "requested_utc": "2026-12-07T17:12:41Z",
+   "status": 200,
+   "final_host": "https://raw.githubusercontent.com",
+   "bytes": 8788864,
+   "sha256": "4e715a4679a9e3e7a8798bffac1b4315ff5357ed65b4a20a43c34f27f0a99f43"
+  },
+  {
+   "url": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/metadata/WESM.csv",
+   "requested_utc": "2026-12-07T17:12:55Z",
+   "status": 200,
+   "final_host": "https://rockyweb.usgs.gov",
+   "bytes": 2269716,
+   "sha256": "5c8876f6b150e76473d5853ecd0fc9a8c47ded61d2c1f23b019e2a36b71cb4a4"
+  },
+  {
+   "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SantaCruzCounty_2020/ept.json",
+   "requested_utc": "2026-12-07T17:12:56Z",
+   "status": 200,
+   "final_host": "https://s3-us-west-2.amazonaws.com",
+   "bytes": 2598,
+   "sha256": "0d3b64efb7f46ef92b1d557ce3487fb3e9641589f79a8a5bbef6107faf287890"
+  },
+  {
+   "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_FEMA_Z4_B1_2018/ept.json",
+   "requested_utc": "2026-12-07T17:12:56Z",
+   "status": 200,
+   "final_host": "https://s3-us-west-2.amazonaws.com",
+   "bytes": 2518,
+   "sha256": "59a7874362ea4a2348551f8e2874234b838246a1dc2e25ef78097b15904c6e62"
+  },
+  {
+   "url": "https://www.ngdc.noaa.gov/IAGA/vmod/coeffs/igrf14coeffs.txt",
+   "requested_utc": "2026-12-07T17:53:34Z",
+   "status": 200,
+   "final_host": "https://www.ngdc.noaa.gov",
+   "bytes": 42411,
+   "sha256": "8f8d88403028fc4ee92c4f38d97b46e0a87e2cfc496045b43c9e26c1d6b0903c"
+  }
+ ],
+ "manual_requests": {
+  "note": "Requests made by hand on 7 December 2026, outside the script; the Dryad and paper requests were made before the protocol was declared, the declination requests after the decision. Times are UTC.",
+  "requests": [
+   {
+    "requested_utc": "2026-12-07T16:56:26Z",
+    "url": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.6q573n64s",
+    "status": 200,
+    "bytes": 6185
+   },
+   {
+    "requested_utc": "2026-12-07T16:56:35Z",
+    "url": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.6q573n64s/versions",
+    "status": 200,
+    "bytes": 5501
+   },
+   {
+    "requested_utc": "2026-12-07T16:56:35Z",
+    "url": "https://datadryad.org/api/v2/versions/275998",
+    "status": 200,
+    "bytes": 6091
+   },
+   {
+    "requested_utc": "2026-12-07T16:56:36Z",
+    "url": "https://datadryad.org/api/v2/versions/275998/files",
+    "status": 200,
+    "bytes": 1465
+   },
+   {
+    "requested_utc": "2026-12-07T16:56:43Z",
+    "url": "https://datadryad.org/api/v2/files/2875294/download",
+    "status": 401,
+    "body": "Unauthorized, must have current bearer token"
+   },
+   {
+    "requested_utc": "2026-12-07T16:56:44Z",
+    "url": "https://datadryad.org/api/v2/files/2875196/download",
+    "status": 401,
+    "body": "Unauthorized, must have current bearer token"
+   },
+   {
+    "requested_utc": "2026-12-07T16:56:54Z",
+    "url": "https://datadryad.org/api/v2/versions/275998/download",
+    "status": 200,
+    "bytes": 6615894,
+    "note": "redirected to a signed, expiring archive address"
+   },
+   {
+    "requested_utc": "2026-12-07T16:56:59Z",
+    "url": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.6q573n64s/download",
+    "status": 401
+   },
+   {
+    "requested_utc": "2026-12-07T16:57:00Z",
+    "url": "https://datadryad.org/dataset/doi:10.5061/dryad.6q573n64s",
+    "status": 200,
+    "note": "landing page"
+   },
+   {
+    "requested_utc": "2026-12-07T16:57:01Z",
+    "url": "https://datadryad.org/stash/dataset/doi:10.5061/dryad.6q573n64s",
+    "status": 200,
+    "note": "redirects to the landing page"
+   },
+   {
+    "requested_utc": "2026-12-07T16:57:03Z",
+    "url": "https://datadryad.org/downloads/file_stream/2875294",
+    "status": 403
+   },
+   {
+    "requested_utc": "2026-12-07T16:57:03Z",
+    "url": "https://datadryad.org/stash/downloads/file_stream/2875294",
+    "status": 403
+   },
+   {
+    "requested_utc": "2026-12-07T16:57:04Z",
+    "url": "https://doi.org/10.5061/dryad.6q573n64s",
+    "status": 200,
+    "note": "resolves to the landing page"
+   },
+   {
+    "requested_utc": "2026-12-07",
+    "url": "https://www.mdpi.com/1999-4907/15/1/164",
+    "status": 200,
+    "note": "methods paper, read online through a page-reading tool; not stored"
+   },
+   {
+    "requested_utc": "2026-12-07",
+    "url": "https://doi.org/10.1111/j.1654-1103.2009.01151.x",
+    "status": 302,
+    "note": "redirects to the publisher"
+   },
+   {
+    "requested_utc": "2026-12-07",
+    "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1654-1103.2009.01151.x",
+    "status": 403,
+    "note": "second methods paper not readable"
+   },
+   {
+    "requested_utc": "2026-12-07T17:46:43Z",
+    "url": "https://www.ngdc.noaa.gov/geomag-web/calculators/calculateDeclination?lat1=37.012416&lon1=-122.074833&model=IGRF&startYear=2006&startMonth=7&startDay=1&resultFormat=json",
+    "status": 400,
+    "body": "Bad request. Either the key parameter is missing or it is wrong. To get the API key, register at https://www.ngdc.noaa.gov/geomag/calculators/magcalc.shtml",
+    "note": "not pursued: a key needs registration with an e-mail address"
+   },
+   {
+    "requested_utc": "2026-12-07T17:46:43Z",
+    "url": "https://www.ngdc.noaa.gov/geomag-web/calculators/calculateDeclination?lat1=37.012416&lon1=-122.074833&model=WMM&startYear=2006&startMonth=7&startDay=1&resultFormat=json",
+    "status": 400,
+    "note": "as above"
+   },
+   {
+    "requested_utc": "2026-12-07T17:47:37Z",
+    "url": "https://www.ngdc.noaa.gov/IAGA/vmod/coeffs/igrf14coeffs.txt",
+    "status": 200,
+    "bytes": 42411,
+    "sha256": "8f8d88403028fc4ee92c4f38d97b46e0a87e2cfc496045b43c9e26c1d6b0903c",
+    "note": "by hand, to test the code; the script fetched the same file again at 17:53:34"
+   },
+   {
+    "requested_utc": "2026-12-07T17:47:38Z",
+    "url": "https://www.ngdc.noaa.gov/IAGA/vmod/coeffs/igrf13coeffs.txt",
+    "status": 200,
+    "bytes": 40639,
+    "sha256": "460b8d8beb9b4df84febe4f0b639f0dd54dccfe8ff0970616287b015fa721425",
+    "note": "by hand; not used"
+   }
+  ]
+ },
+ "lidar_licence": "USGS 3DEP point clouds are public domain.",
+ "declination_check": {
+  "added": "after the decision; not decisive",
+  "model": "IGRF-14",
+  "coefficients": "https://www.ngdc.noaa.gov/IAGA/vmod/coeffs/igrf14coeffs.txt",
+  "noaa_calculator": "refused without a registered key (HTTP 400); not used"
+ }
+}

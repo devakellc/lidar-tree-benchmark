@@ -1,0 +1,3748 @@
+{
+  "schema_version": 1,
+  "study": "HJ Andrews Experimental Forest: preflight",
+  "scope": "Score-blind: catalogue pages, metadata, access routes, public LiDAR footprints and small-box pulls of public point clouds. No detector was run, no stem was matched or scored, no stem table was downloaded.",
+  "protocol": "docs/hj-andrews-preflight-protocol.md",
+  "client": "lidar-benchmark-preflight/1.0 (R curl)",
+  "written_utc": "2026-12-07T18:42:15Z",
+  "files": [
+    {
+      "path": "catalogue/index.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog",
+      "retrieved_utc": "2026-12-07T17:20:01Z",
+      "status": 200,
+      "bytes": 351749,
+      "sha256": "9d03f5fc040bc2b0cbe066ff08c88a88c3449c608f4acf4415a6f87eda1a2e5d"
+    },
+    {
+      "path": "catalogue/legacy_index.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/",
+      "retrieved_utc": "2026-12-07T17:20:04Z",
+      "status": 200,
+      "bytes": 44408,
+      "sha256": "802c806a514a62f9d8edf1a7e87d1f54ab3350c83cc892fa78edb754d00a4924"
+    },
+    {
+      "path": "catalogue/legacy/AD021.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=AD021",
+      "retrieved_utc": "2026-12-07T17:20:07Z",
+      "status": 200,
+      "bytes": 27132,
+      "sha256": "f9dac063efe03525181f8d8e163c36e9b14d6d232a2f081d01a2bd79a7c7a98b"
+    },
+    {
+      "path": "catalogue/legacy/CF023.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=CF023",
+      "retrieved_utc": "2026-12-07T17:20:09Z",
+      "status": 200,
+      "bytes": 24571,
+      "sha256": "3a37f574265345781e6068a512170f5d276e51628ef0c5821a7e1a3fbc2e310a"
+    },
+    {
+      "path": "catalogue/legacy/GI013.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=GI013",
+      "retrieved_utc": "2026-12-07T17:20:11Z",
+      "status": 200,
+      "bytes": 25231,
+      "sha256": "30c4bbf2a25bcb77916a244c3e609def8e24d80b9b9d15c5c02609e6e24d7b19"
+    },
+    {
+      "path": "catalogue/legacy/HF007.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=HF007",
+      "retrieved_utc": "2026-12-07T17:20:13Z",
+      "status": 200,
+      "bytes": 26436,
+      "sha256": "55a1a7a8e4f6910d63e64b8f56190f8125a087cfb4339311f5cc1b7b27381566"
+    },
+    {
+      "path": "catalogue/legacy/HF030.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=HF030",
+      "retrieved_utc": "2026-12-07T17:20:15Z",
+      "status": 200,
+      "bytes": 31413,
+      "sha256": "aa0bf95d7715b5c3a2ff30731bad32f4e8239d560dba2fcc295cd7acce7b5338"
+    },
+    {
+      "path": "catalogue/legacy/MV001.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=MV001",
+      "retrieved_utc": "2026-12-07T17:20:17Z",
+      "status": 200,
+      "bytes": 32562,
+      "sha256": "f816ad5bc520dfbbb31f419ea9351bb24171c6d5af35d4d141cf6b43aa17d097"
+    },
+    {
+      "path": "catalogue/legacy/MV010.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=MV010",
+      "retrieved_utc": "2026-12-07T17:20:19Z",
+      "status": 200,
+      "bytes": 26516,
+      "sha256": "77f5d195d2cba6049a36af0cbb330c7a74c218a88f02a1c31e1af142e2294a11"
+    },
+    {
+      "path": "catalogue/legacy/SA037.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=SA037",
+      "retrieved_utc": "2026-12-07T17:20:21Z",
+      "status": 200,
+      "bytes": 28031,
+      "sha256": "9735d13af550e1198cc36c25d91b33cbc2f7d9ce860357bc6a1db0dd440f182b"
+    },
+    {
+      "path": "catalogue/legacy/SS003.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=SS003",
+      "retrieved_utc": "2026-12-07T17:20:24Z",
+      "status": 200,
+      "bytes": 28651,
+      "sha256": "331e5fd3d82945455e84c6050de3048b3bc0f3a39cd8773560c46fbef43a3b8b"
+    },
+    {
+      "path": "catalogue/legacy/SS005.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=SS005",
+      "retrieved_utc": "2026-12-07T17:20:26Z",
+      "status": 200,
+      "bytes": 32715,
+      "sha256": "729bf095c453f1b0a6f64edb9dd0c27adc779a31d5b5bff5145c9880c071f3e9"
+    },
+    {
+      "path": "catalogue/legacy/SS006.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=SS006",
+      "retrieved_utc": "2026-12-07T17:20:28Z",
+      "status": 200,
+      "bytes": 31265,
+      "sha256": "691ec96815a92500aeb2186c83042a89769e527e5c0ad8e08dfef64960b21735"
+    },
+    {
+      "path": "catalogue/legacy/TP001.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=TP001",
+      "retrieved_utc": "2026-12-07T17:20:30Z",
+      "status": 200,
+      "bytes": 40224,
+      "sha256": "eb5f44b5e833b38c87429e6af3c57fb0cf8cc3fdbdfafd81c063542937549005"
+    },
+    {
+      "path": "catalogue/legacy/TP091.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=TP091",
+      "retrieved_utc": "2026-12-07T17:20:32Z",
+      "status": 200,
+      "bytes": 34795,
+      "sha256": "3923c0ffc1dc77d32e67f6439de8ccb3b92a054abae98347cdedf5375e6df811"
+    },
+    {
+      "path": "catalogue/legacy/TP110.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=TP110",
+      "retrieved_utc": "2026-12-07T17:20:34Z",
+      "status": 200,
+      "bytes": 30703,
+      "sha256": "a6cb74339d6c4d07160030707fe1b1d8c787c63831bd27b7adcb591485986f6f"
+    },
+    {
+      "path": "catalogue/legacy/TV025.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=TV025",
+      "retrieved_utc": "2026-12-07T17:20:36Z",
+      "status": 200,
+      "bytes": 35857,
+      "sha256": "cf7c6bf9b0fbb7f784dd30ac75a7b8044c5b12d3dcb292b8c01bbabf5277b0eb"
+    },
+    {
+      "path": "catalogue/legacy/TV033.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=TV033",
+      "retrieved_utc": "2026-12-07T17:20:38Z",
+      "status": 200,
+      "bytes": 29170,
+      "sha256": "c93f0dab27fffaf7ee629a5627bf22ccbd829e8cf6f972347bb8b473714196b2"
+    },
+    {
+      "path": "catalogue/legacy/UI001.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=UI001",
+      "retrieved_utc": "2026-12-07T17:20:40Z",
+      "status": 200,
+      "bytes": 29334,
+      "sha256": "188cd60f397f982d66dceb7173b375d0341fae054aa1d4ac80651a60fa167ad2"
+    },
+    {
+      "path": "catalogue/legacy/UL001.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=UL001",
+      "retrieved_utc": "2026-12-07T17:20:42Z",
+      "status": 200,
+      "bytes": 27225,
+      "sha256": "5cd2a03fd24292403201389bebdab608d65c4f437bb75062e68fd66f951f2c13"
+    },
+    {
+      "path": "catalogue/edi_identifiers.html",
+      "url": "https://portal.edirepository.org/nis/identifierbrowse?scope=knb-lter-and",
+      "retrieved_utc": "2026-12-07T17:20:44Z",
+      "status": 200,
+      "bytes": 34724,
+      "sha256": "580db3d1c43c104b0e5c6132954b44c5089a71ca0b4159729cd88d1bfeb059df"
+    },
+    {
+      "path": "catalogue/metadata/TV010.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TV010/metadata-document",
+      "retrieved_utc": "2026-12-07T17:20:47Z",
+      "status": 200,
+      "bytes": 210106,
+      "sha256": "1ec51beb5569a91d613b5a2e162f8098739baa6b917dd8ac3549cb0460f4487a",
+      "record_version": 29,
+      "package_id": "knb-lter-and.2742.29",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/TV010.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TV010",
+      "retrieved_utc": "2026-12-07T17:20:49Z",
+      "status": 200,
+      "bytes": 982118,
+      "sha256": "d4980616336448ddc65f8b74398b74bf45f0b2c6850bb0218237a857745bdad9",
+      "record_version": 29,
+      "package_id": "knb-lter-and.2742.29",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/MS005.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/MS005/metadata-document",
+      "retrieved_utc": "2026-12-07T17:20:53Z",
+      "status": 200,
+      "bytes": 224350,
+      "sha256": "52f499ea545c7395ce6fb64b6262931f2016f193d8e1105f20010524038dc9f6",
+      "record_version": 23,
+      "package_id": "knb-lter-and.3980.23",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/MS005.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/MS005",
+      "retrieved_utc": "2026-12-07T17:20:54Z",
+      "status": 200,
+      "bytes": 672107,
+      "sha256": "243ef9d5ab66004a74edc1a927cf6498e990c4211ee83075b7b09e9912bbf351",
+      "record_version": 23,
+      "package_id": "knb-lter-and.3980.23",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/AS015.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/AS015/metadata-document",
+      "retrieved_utc": "2026-12-07T17:20:57Z",
+      "status": 200,
+      "bytes": 6644,
+      "sha256": "9ab5c716ddc948366e3d2cc1787e845ad265ee3b1652e40be356ad5e3561d222",
+      "record_version": 2,
+      "package_id": "knb-lter-and.12548.2",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/AS015.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/AS015",
+      "retrieved_utc": "2026-12-07T17:20:59Z",
+      "status": 200,
+      "bytes": 142220,
+      "sha256": "762e1ff93e6186969ae9a78a62dc0420110977aa6b685426cea184ecd7071864",
+      "record_version": 2,
+      "package_id": "knb-lter-and.12548.2",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/SA024.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SA024/metadata-document",
+      "retrieved_utc": "2026-12-07T17:21:02Z",
+      "status": 200,
+      "bytes": 53921,
+      "sha256": "b9be90fc6415a8d99b58f36381af97ae999ab37d9a1e1550a9f9f6ce04cbb4b6",
+      "record_version": 7,
+      "package_id": "knb-lter-and.4781.7",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/SA024.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SA024",
+      "retrieved_utc": "2026-12-07T17:21:04Z",
+      "status": 200,
+      "bytes": 386350,
+      "sha256": "9107d6d6589e9c565e933ea025461f34058d2629a851ac9fd242dc151c19a0d2",
+      "record_version": 7,
+      "package_id": "knb-lter-and.4781.7",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/MV008.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/MV008/metadata-document",
+      "retrieved_utc": "2026-12-07T17:21:07Z",
+      "status": 200,
+      "bytes": 47074,
+      "sha256": "d47f9055cab168ae4ee607cf9ed9dbe25d49dfc2b57c8b94f24d1b36b5662a29",
+      "record_version": 3,
+      "package_id": "knb-lter-and.5524.3",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/MV008.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/MV008",
+      "retrieved_utc": "2026-12-07T17:21:09Z",
+      "status": 200,
+      "bytes": 236527,
+      "sha256": "2ad815cbb0497983e74c1900b269664ff2e8c66c57d1c7e2c78ca0b3893cf8e5",
+      "record_version": 3,
+      "package_id": "knb-lter-and.5524.3",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/MV009.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/MV009/metadata-document",
+      "retrieved_utc": "2026-12-07T17:21:11Z",
+      "status": 200,
+      "bytes": 7383,
+      "sha256": "dbfc8aee12ae23ce52dd12699a9307602d4a139b004f2b533a337806d5e7fe35",
+      "record_version": 2,
+      "package_id": "knb-lter-and.12043.2",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/MV009.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/MV009",
+      "retrieved_utc": "2026-12-07T17:21:13Z",
+      "status": 200,
+      "bytes": 147875,
+      "sha256": "c9beb2dc7b6ea5b588592f7938bddf01dff2c83b2fb4bfca3a1d09203d03f0f0",
+      "record_version": 2,
+      "package_id": "knb-lter-and.12043.2",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/MV005.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/MV005/metadata-document",
+      "retrieved_utc": "2026-12-07T17:21:17Z",
+      "status": 200,
+      "bytes": 47429,
+      "sha256": "7e53971e7876a82a843fc05071a0f9704f899a6c91113498dc4a351670494d4e",
+      "record_version": 3,
+      "package_id": "knb-lter-and.5476.3",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/MV005.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/MV005",
+      "retrieved_utc": "2026-12-07T17:21:18Z",
+      "status": 200,
+      "bytes": 303382,
+      "sha256": "ac79e8746198d10d35fa2ea1b7996e1af1700bce27b6fba4ea6ade7695d64c93",
+      "record_version": 3,
+      "package_id": "knb-lter-and.5476.3",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/TV019.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TV019/metadata-document",
+      "retrieved_utc": "2026-12-07T17:21:21Z",
+      "status": 200,
+      "bytes": 21825,
+      "sha256": "f07dea5b917232112fb0c75be4682da60cb75d574e80b5c4b498e7de276f6a4a",
+      "record_version": 16,
+      "package_id": "knb-lter-and.3254.16",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/TV019.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TV019",
+      "retrieved_utc": "2026-12-07T17:21:23Z",
+      "status": 200,
+      "bytes": 226700,
+      "sha256": "f9d3b60f926b747722586f490e48389fb533cdf695c9364c311b6ed8d101211b",
+      "record_version": 16,
+      "package_id": "knb-lter-and.3254.16",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/TP114.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TP114/metadata-document",
+      "retrieved_utc": "2026-12-07T17:21:27Z",
+      "status": 200,
+      "bytes": 224242,
+      "sha256": "dbfa022891708345feb77358f57d1273a9440aba7cb787474098361474341ea6",
+      "record_version": 8,
+      "package_id": "knb-lter-and.4054.8",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/TP114.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TP114",
+      "retrieved_utc": "2026-12-07T17:21:30Z",
+      "status": 200,
+      "bytes": 1126883,
+      "sha256": "de450dd8a863c58a1d8ece7b4e3eed194d7dab542dcebad9b172f467e5d44add",
+      "record_version": 8,
+      "package_id": "knb-lter-and.4054.8",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/TP073.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TP073/metadata-document",
+      "retrieved_utc": "2026-12-07T17:21:33Z",
+      "status": 200,
+      "bytes": 198694,
+      "sha256": "bb38f85701406d61736289e5fde42e8512840b504f665dd7b5bf55f7b182bb9c",
+      "record_version": 19,
+      "package_id": "knb-lter-and.3217.19",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/TP073.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TP073",
+      "retrieved_utc": "2026-12-07T17:21:35Z",
+      "status": 200,
+      "bytes": 917853,
+      "sha256": "702fe46b5fe81520e47cd2c987619db8ae1f15214dc65f796f43e695720e2d79",
+      "record_version": 19,
+      "package_id": "knb-lter-and.3217.19",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/TP041.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TP041/metadata-document",
+      "retrieved_utc": "2026-12-07T17:21:38Z",
+      "status": 200,
+      "bytes": 106142,
+      "sha256": "22f2afc310cfe0d4d3bef401c085a97805596170048c2440f6cf95a23c1d157b",
+      "record_version": 11,
+      "package_id": "knb-lter-and.3213.11",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/TP041.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TP041",
+      "retrieved_utc": "2026-12-07T17:21:40Z",
+      "status": 200,
+      "bytes": 659022,
+      "sha256": "65eb539d2970c99f582ab24d9cbf1ca5da8569afd54dc2345f43a4a4b10ff460",
+      "record_version": 11,
+      "package_id": "knb-lter-and.3213.11",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/SP028.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SP028/metadata-document",
+      "retrieved_utc": "2026-12-07T17:21:43Z",
+      "status": 200,
+      "bytes": 806,
+      "sha256": "371d710eb5c985aee0ca094532afe54a36fede2a16bb89d25efb95622c64074b",
+      "record_version": 4,
+      "package_id": "knb-lter-and.4004.4",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/SP028.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SP028",
+      "retrieved_utc": "2026-12-07T17:21:45Z",
+      "status": 200,
+      "bytes": 108047,
+      "sha256": "878e97d4ab55fde9650d0c8b8117219046f138959f4bd55bc818a8f2ebf902a7",
+      "record_version": 4,
+      "package_id": "knb-lter-and.4004.4",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/TD017.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TD017/metadata-document",
+      "retrieved_utc": "2026-12-07T17:21:48Z",
+      "status": 200,
+      "bytes": 18386,
+      "sha256": "9f9d16c45efb63cb562c2e0b02536fe6451eea6f55555849cbb85b20bbd47ebb",
+      "record_version": 10,
+      "package_id": "knb-lter-and.4057.10",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/TD017.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TD017",
+      "retrieved_utc": "2026-12-07T17:21:50Z",
+      "status": 200,
+      "bytes": 223740,
+      "sha256": "0bacc92f508b98c57ec04ee3ad14c07d04c0afe9319a1bdbd5089812b7c463df",
+      "record_version": 10,
+      "package_id": "knb-lter-and.4057.10",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/TP104.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TP104/metadata-document",
+      "retrieved_utc": "2026-12-07T17:21:56Z",
+      "status": 200,
+      "bytes": 4196953,
+      "sha256": "f2c4527d9420c8c3ebf75a3e5feab5e3cd56ee49a40fe8f9fe7b8333a5301341",
+      "record_version": 6,
+      "package_id": "knb-lter-and.4526.6",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/TP104.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TP104",
+      "retrieved_utc": "2026-12-07T17:22:06Z",
+      "status": 200,
+      "bytes": 13273964,
+      "sha256": "be7afbbb70be11a68270972c480b58dfa26352e10b7316dbb81c1b49c8fe761d",
+      "record_version": 6,
+      "package_id": "knb-lter-and.4526.6",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/FS123.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/FS123/metadata-document",
+      "retrieved_utc": "2026-12-07T17:22:11Z",
+      "status": 200,
+      "bytes": 138979,
+      "sha256": "610a844e3f6b41fcd0cf616a539d2277accddf121ec95daef8f9cced5f95c282",
+      "record_version": 2,
+      "package_id": "knb-lter-and.5169.2",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/FS123.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/FS123",
+      "retrieved_utc": "2026-12-07T17:22:14Z",
+      "status": 200,
+      "bytes": 847737,
+      "sha256": "1954c9cb6f26a90697dd4fb9de86001332d31c39cb5b4b432fdd76126a0829b7",
+      "record_version": 2,
+      "package_id": "knb-lter-and.5169.2",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/TV020.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TV020/metadata-document",
+      "retrieved_utc": "2026-12-07T17:22:17Z",
+      "status": 200,
+      "bytes": 70480,
+      "sha256": "f3bffa821c3ffa67e10a5c659c5e018ee1933f093808829190afef2e4a08a481",
+      "record_version": 2,
+      "package_id": "knb-lter-and.5390.2",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/TV020.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TV020",
+      "retrieved_utc": "2026-12-07T17:22:19Z",
+      "status": 200,
+      "bytes": 516825,
+      "sha256": "b8d17fe66d35a806bd87707c6a318574201568a7c256b47b78004df21755f00d",
+      "record_version": 2,
+      "package_id": "knb-lter-and.5390.2",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/HT006.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/HT006/metadata-document",
+      "retrieved_utc": "2026-12-07T17:22:21Z",
+      "status": 200,
+      "bytes": 9209,
+      "sha256": "54bf2a58ea7917d9bfe5c06326cde66eab8f05a60e99b32d83ddd42b48a573c9",
+      "record_version": 3,
+      "package_id": "knb-lter-and.4792.3",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/HT006.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/HT006",
+      "retrieved_utc": "2026-12-07T17:22:23Z",
+      "status": 200,
+      "bytes": 159703,
+      "sha256": "a372b45d557855dcbf14117b6c2c4088abcdef75a504364d5119b9aeb0276014",
+      "record_version": 3,
+      "package_id": "knb-lter-and.4792.3",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/MV007.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/MV007/metadata-document",
+      "retrieved_utc": "2026-12-07T17:22:26Z",
+      "status": 200,
+      "bytes": 5328,
+      "sha256": "d77e71ae9db79e048eb2cbfa98ebffe0e77390db521f33d90e680697a61c9d8c",
+      "record_version": 2,
+      "package_id": "knb-lter-and.5513.2",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/MV007.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/MV007",
+      "retrieved_utc": "2026-12-07T17:22:27Z",
+      "status": 200,
+      "bytes": 141936,
+      "sha256": "2d4cba7563fc1031dbedd01a150fee6fde23306ebf4d5423c69955c2e0089999",
+      "record_version": 2,
+      "package_id": "knb-lter-and.5513.2",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/TP122.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TP122/metadata-document",
+      "retrieved_utc": "2026-12-07T17:22:31Z",
+      "status": 200,
+      "bytes": 214251,
+      "sha256": "65e2a80fb2529b7a8ae44cd340af24751ac09f275662d9fd01bd08b89f545e13",
+      "record_version": 3,
+      "package_id": "knb-lter-and.5288.3",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/TP122.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TP122",
+      "retrieved_utc": "2026-12-07T17:22:32Z",
+      "status": 200,
+      "bytes": 566855,
+      "sha256": "fd7e0d2a4199a3983e8fe8981d4ba1f07d3e9ba79287b6e7494c6fc5336e6dbf",
+      "record_version": 3,
+      "package_id": "knb-lter-and.5288.3",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/TD030.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TD030/metadata-document",
+      "retrieved_utc": "2026-12-07T17:22:36Z",
+      "status": 200,
+      "bytes": 30964,
+      "sha256": "4c629fc5f1f9294de286b49f9a49d0c80ac2294bade329d3c37d3c22d77f579c",
+      "record_version": 7,
+      "package_id": "knb-lter-and.3125.7",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/TD030.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TD030",
+      "retrieved_utc": "2026-12-07T17:22:38Z",
+      "status": 200,
+      "bytes": 236092,
+      "sha256": "4dbfe23337b81eba7bac4a8c03c6ab24249a6d57f17f8f914adcaf76b4a02fca",
+      "record_version": 7,
+      "package_id": "knb-lter-and.3125.7",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/SP012.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SP012/metadata-document",
+      "retrieved_utc": "2026-12-07T17:22:41Z",
+      "status": 200,
+      "bytes": 7079,
+      "sha256": "f8702222de9664bc182ccb6f7720ddf9b1c95116d143d3692aace633ee1814ec",
+      "record_version": 7,
+      "package_id": "knb-lter-and.3113.7",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/SP012.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SP012",
+      "retrieved_utc": "2026-12-07T17:22:43Z",
+      "status": 200,
+      "bytes": 151551,
+      "sha256": "9d71a8d33833a6ee923e7aab7b55e610c2d00305720fb355c211609c542802ea",
+      "record_version": 7,
+      "package_id": "knb-lter-and.3113.7",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/TD012.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TD012/metadata-document",
+      "retrieved_utc": "2026-12-07T17:22:46Z",
+      "status": 200,
+      "bytes": 97470,
+      "sha256": "07e7c0bdc973c684e3b64038d7fbc0eefe510cfabb288eecf9679b25b8ed7301",
+      "record_version": 10,
+      "package_id": "knb-lter-and.4032.10",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/TD012.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TD012",
+      "retrieved_utc": "2026-12-07T17:22:48Z",
+      "status": 200,
+      "bytes": 554826,
+      "sha256": "b7b59b9de0040d79fa60905c90e6a261173a30e7e210a35c7da61981e2181903",
+      "record_version": 10,
+      "package_id": "knb-lter-and.4032.10",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/DF007.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/DF007/metadata-document",
+      "retrieved_utc": "2026-12-07T17:22:51Z",
+      "status": 200,
+      "bytes": 57262,
+      "sha256": "859263f752cd004a36af42e3a832df63f5430bfed6fc8e83beb03b9fd4edc7d9",
+      "record_version": 10,
+      "package_id": "knb-lter-and.3178.10",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/DF007.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/DF007",
+      "retrieved_utc": "2026-12-07T17:22:54Z",
+      "status": 200,
+      "bytes": 434904,
+      "sha256": "3afb3955b1f19da20e7dcd9e9764f1a9892c9965a644ec8cde4290aeb8da6a27",
+      "record_version": 10,
+      "package_id": "knb-lter-and.3178.10",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/GI010.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/GI010/metadata-document",
+      "retrieved_utc": "2026-12-07T17:22:56Z",
+      "status": 200,
+      "bytes": 1919,
+      "sha256": "bf6c37cfd3a26116097334644e1d47f8826ec01080b04171c45ad4d668d5f379",
+      "record_version": 7,
+      "package_id": "knb-lter-and.5030.7",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/GI010.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/GI010",
+      "retrieved_utc": "2026-12-07T17:22:58Z",
+      "status": 200,
+      "bytes": 136812,
+      "sha256": "3dba6262237ab3a922b75ed3ecea8ac7d606e494aad078c4701b5d360bde19a3",
+      "record_version": 7,
+      "package_id": "knb-lter-and.5030.7",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/GI011.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/GI011/metadata-document",
+      "retrieved_utc": "2026-12-07T17:23:01Z",
+      "status": 200,
+      "bytes": 1199,
+      "sha256": "44388f5c2ef2638696568182cda2db17c8d159de817ccd97904ee8d65c5d77be",
+      "record_version": 3,
+      "package_id": "knb-lter-and.5345.3",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/GI011.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/GI011",
+      "retrieved_utc": "2026-12-07T17:23:02Z",
+      "status": 200,
+      "bytes": 132693,
+      "sha256": "48ebdcadba7efb3c5d024192e70cdabeac4bac5a803752d496b92e619a2b0854",
+      "record_version": 3,
+      "package_id": "knb-lter-and.5345.3",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/TV045.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TV045/metadata-document",
+      "retrieved_utc": "2026-12-07T17:23:06Z",
+      "status": 200,
+      "bytes": 44771,
+      "sha256": "2e1a67ca58423b158f20cdafcc23cf68ef1bc316f98b1825f1366bf882847a94",
+      "record_version": 7,
+      "package_id": "knb-lter-and.4066.7",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/TV045.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TV045",
+      "retrieved_utc": "2026-12-07T17:23:08Z",
+      "status": 200,
+      "bytes": 393236,
+      "sha256": "a2e003c69e88b6d4b2460f69929e63282660c9868520adb6cb27a62bab2de08e",
+      "record_version": 7,
+      "package_id": "knb-lter-and.4066.7",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/TW006.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TW006/metadata-document",
+      "retrieved_utc": "2026-12-07T17:23:11Z",
+      "status": 200,
+      "bytes": 100455,
+      "sha256": "33675a9ffc66f0513d7d6a1c2378c499472b377b5da1418d88042dee05b53e16",
+      "record_version": 10,
+      "package_id": "knb-lter-and.4528.10",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/TW006.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TW006",
+      "retrieved_utc": "2026-12-07T17:23:13Z",
+      "status": 200,
+      "bytes": 443419,
+      "sha256": "2fdf028578b2b0169f8bd5a9f420fd74a10b1a4f3dfff741f8479d5df203d95a",
+      "record_version": 10,
+      "package_id": "knb-lter-and.4528.10",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/DF028.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/DF028/metadata-document",
+      "retrieved_utc": "2026-12-07T17:23:17Z",
+      "status": 200,
+      "bytes": 97106,
+      "sha256": "2120096be85c127603af9354669fe2d9c20717cc12165c2d2fcee27a69be36c0",
+      "record_version": 4,
+      "package_id": "knb-lter-and.5034.4",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/DF028.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/DF028",
+      "retrieved_utc": "2026-12-07T17:23:19Z",
+      "status": 200,
+      "bytes": 588799,
+      "sha256": "b8acbb4932117e9e18d084ff73ecdab0130e82f6e0265aba8ef4605d262d658f",
+      "record_version": 4,
+      "package_id": "knb-lter-and.5034.4",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/HF013.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/HF013/metadata-document",
+      "retrieved_utc": "2026-12-07T17:23:22Z",
+      "status": 200,
+      "bytes": 828,
+      "sha256": "32a192847c4b13bc84b27249656c408997c729943f88b31ff71bdaadd5ba0168",
+      "record_version": 6,
+      "package_id": "knb-lter-and.3238.6",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/HF013.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/HF013",
+      "retrieved_utc": "2026-12-07T17:23:24Z",
+      "status": 200,
+      "bytes": 111428,
+      "sha256": "62de32f2ac0722b44e9193027a6485c500268a63879932bf7682d79f72aefd1c",
+      "record_version": 6,
+      "package_id": "knb-lter-and.3238.6",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/TV009.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TV009/metadata-document",
+      "retrieved_utc": "2026-12-07T17:23:27Z",
+      "status": 200,
+      "bytes": 124326,
+      "sha256": "6f28cb6f3abc72015b9a7d0d30f8c1fea68f20c1ef984084b3c715a0fc1cb8ae",
+      "record_version": 9,
+      "package_id": "knb-lter-and.3143.9",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/TV009.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TV009",
+      "retrieved_utc": "2026-12-07T17:23:30Z",
+      "status": 200,
+      "bytes": 683686,
+      "sha256": "4d9cce10e996f0e2b16a2b4ea7c22efb1c92679a35aa3957078e32e107b31574",
+      "record_version": 9,
+      "package_id": "knb-lter-and.3143.9",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/TD035.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TD035/metadata-document",
+      "retrieved_utc": "2026-12-07T17:23:33Z",
+      "status": 200,
+      "bytes": 43958,
+      "sha256": "062ead415d791b84646900a87f21d3ab4bb3064819aaa2c377155a8c5c19f853",
+      "record_version": 9,
+      "package_id": "knb-lter-and.3124.9",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/TD035.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TD035",
+      "retrieved_utc": "2026-12-07T17:23:35Z",
+      "status": 200,
+      "bytes": 289542,
+      "sha256": "d59c229a94a34f8a09be443e935fc1180981ec8f3f7f62bc2329a9baecc091f9",
+      "record_version": 9,
+      "package_id": "knb-lter-and.3124.9",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/TD028.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TD028/metadata-document",
+      "retrieved_utc": "2026-12-07T17:23:38Z",
+      "status": 200,
+      "bytes": 37605,
+      "sha256": "7918d9d9362cad1d6e9f6d326f1abf129b06f02d27e12a92547989f72c1f10d1",
+      "record_version": 7,
+      "package_id": "knb-lter-and.4046.7",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/TD028.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TD028",
+      "retrieved_utc": "2026-12-07T17:23:40Z",
+      "status": 200,
+      "bytes": 285933,
+      "sha256": "8c6bb2386cc13be789a58ed043b5e9c7f63b392310aba69ef3341f30781236e1",
+      "record_version": 7,
+      "package_id": "knb-lter-and.4046.7",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/TP072.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TP072/metadata-document",
+      "retrieved_utc": "2026-12-07T17:23:43Z",
+      "status": 200,
+      "bytes": 41788,
+      "sha256": "42f6736025e8f9de84948c78816bddf08daaf64f22b03b4865a9a3b0fbc49cd8",
+      "record_version": 7,
+      "package_id": "knb-lter-and.3252.7",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/TP072.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TP072",
+      "retrieved_utc": "2026-12-07T17:23:45Z",
+      "status": 200,
+      "bytes": 295498,
+      "sha256": "f3b28493d7dbffed8b8f17e66aae77612830ae44075f6dd50ba9930e5c665fe1",
+      "record_version": 7,
+      "package_id": "knb-lter-and.3252.7",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/TV080.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TV080/metadata-document",
+      "retrieved_utc": "2026-12-07T17:23:48Z",
+      "status": 200,
+      "bytes": 979,
+      "sha256": "5323cc167ebe871f9fbe32c755337523216e6423d8e34e2f9949d5ed62327c6e",
+      "record_version": 6,
+      "package_id": "knb-lter-and.5277.6",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/TV080.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TV080",
+      "retrieved_utc": "2026-12-07T17:23:49Z",
+      "status": 200,
+      "bytes": 107946,
+      "sha256": "ca9ede0d91a067e017c28a82c72292e078e4f6cdf7044adaaad603f627c1064a",
+      "record_version": 6,
+      "package_id": "knb-lter-and.5277.6",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/TS018.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TS018/metadata-document",
+      "retrieved_utc": "2026-12-07T17:23:53Z",
+      "status": 200,
+      "bytes": 34175,
+      "sha256": "d2f188f513812b29eab4c8bdf2ec4b393b4151860aa12980f6723fded53b4a3a",
+      "record_version": 2,
+      "package_id": "knb-lter-and.4335.2",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/TS018.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TS018",
+      "retrieved_utc": "2026-12-07T17:23:55Z",
+      "status": 200,
+      "bytes": 301879,
+      "sha256": "102f1bf35bfbd017284f219ea46ca6401b093e41edd4a26cb318347c9abba0a7",
+      "record_version": 2,
+      "package_id": "knb-lter-and.4335.2",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/TV081.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TV081/metadata-document",
+      "retrieved_utc": "2026-12-07T17:23:58Z",
+      "status": 200,
+      "bytes": 2160,
+      "sha256": "0422cc0e4c1b4e31cfe0e1dcacf6e4aa8b0a7979e122b2bf4d9a463bc0efdaeb",
+      "record_version": 4,
+      "package_id": "knb-lter-and.5316.4",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/TV081.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TV081",
+      "retrieved_utc": "2026-12-07T17:24:00Z",
+      "status": 200,
+      "bytes": 138534,
+      "sha256": "e5e61463656b7afc2aeb7380772f295905487b220a80be1951cbee82ba5b9c5c",
+      "record_version": 4,
+      "package_id": "knb-lter-and.5316.4",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/TV062.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TV062/metadata-document",
+      "retrieved_utc": "2026-12-07T17:24:03Z",
+      "status": 200,
+      "bytes": 1246,
+      "sha256": "cc44329b2c85debe27553e02e148501182a6632969bf7ef1db53fe3ee562cca9",
+      "record_version": 5,
+      "package_id": "knb-lter-and.4009.5",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/TV062.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TV062",
+      "retrieved_utc": "2026-12-07T17:24:04Z",
+      "status": 200,
+      "bytes": 108662,
+      "sha256": "2fce56572a715ea3d2637db5ebae53af92e7403a90903730a209553c89a167d7",
+      "record_version": 5,
+      "package_id": "knb-lter-and.4009.5",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/SP009.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SP009/metadata-document",
+      "retrieved_utc": "2026-12-07T17:24:07Z",
+      "status": 200,
+      "bytes": 4629,
+      "sha256": "e3092a2701075b0121cf20db96d18e0ab39d6825de23f2a39fcd6f05597d451b",
+      "record_version": 7,
+      "package_id": "knb-lter-and.3185.7",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/SP009.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SP009",
+      "retrieved_utc": "2026-12-07T17:24:09Z",
+      "status": 200,
+      "bytes": 139661,
+      "sha256": "42fc5dc9076860c620f584332484c1ad8e544793aa581f9fab206e6a0de561ae",
+      "record_version": 7,
+      "package_id": "knb-lter-and.3185.7",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/SA021.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SA021/metadata-document",
+      "retrieved_utc": "2026-12-07T17:24:12Z",
+      "status": 200,
+      "bytes": 61901,
+      "sha256": "7a683dfb28924d744ac45e7c500c63c1c66970c20baf35432d311056d073cd91",
+      "record_version": 5,
+      "package_id": "knb-lter-and.4547.5",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/SA021.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SA021",
+      "retrieved_utc": "2026-12-07T17:24:14Z",
+      "status": 200,
+      "bytes": 415344,
+      "sha256": "f238deb2884738610827e9125d288a89d22faf03136f650a67af40ad4b92c2b4",
+      "record_version": 5,
+      "package_id": "knb-lter-and.4547.5",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/SA014.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SA014/metadata-document",
+      "retrieved_utc": "2026-12-07T17:24:17Z",
+      "status": 200,
+      "bytes": 12283,
+      "sha256": "9670e5ecf048c4f092e9615803cb34585ae99731a0342a146538071e035eef23",
+      "record_version": 7,
+      "package_id": "knb-lter-and.2732.7",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/SA014.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SA014",
+      "retrieved_utc": "2026-12-07T17:24:19Z",
+      "status": 200,
+      "bytes": 163023,
+      "sha256": "857cb5f7adcf8c7b3aab184462eddac7dc95bf42ffd1526a182e2c87099cfdbc",
+      "record_version": 7,
+      "package_id": "knb-lter-and.2732.7",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/SA010.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SA010/metadata-document",
+      "retrieved_utc": "2026-12-07T17:24:22Z",
+      "status": 200,
+      "bytes": 19673,
+      "sha256": "37a16803759afc5f335c9b3895a29e7a987e7225cca5ed519f6c90ec7457f68b",
+      "record_version": 7,
+      "package_id": "knb-lter-and.2728.7",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/SA010.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SA010",
+      "retrieved_utc": "2026-12-07T17:24:24Z",
+      "status": 200,
+      "bytes": 178549,
+      "sha256": "337a6067a46a61310b16dbc07f7f64e6d1e7649e3d8b0da825bfcb54aaba1e42",
+      "record_version": 7,
+      "package_id": "knb-lter-and.2728.7",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/SA011.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SA011/metadata-document",
+      "retrieved_utc": "2026-12-07T17:24:27Z",
+      "status": 200,
+      "bytes": 12495,
+      "sha256": "98295a2996b95e6bc374d0ca770b6956289f236ce77ec6afd28b96d9e0cdefc7",
+      "record_version": 7,
+      "package_id": "knb-lter-and.2733.7",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/SA011.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SA011",
+      "retrieved_utc": "2026-12-07T17:24:29Z",
+      "status": 200,
+      "bytes": 149814,
+      "sha256": "17619c231137b1acead31f471095b26c326d34b1063adbbca612cb910f9c884a",
+      "record_version": 7,
+      "package_id": "knb-lter-and.2733.7",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/SP007.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SP007/metadata-document",
+      "retrieved_utc": "2026-12-07T17:24:31Z",
+      "status": 200,
+      "bytes": 5719,
+      "sha256": "211a8b8611a439a8663ff6b78e2b8a374747c1186064df1e6914e0176882ef55",
+      "record_version": 7,
+      "package_id": "knb-lter-and.3184.7",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/SP007.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SP007",
+      "retrieved_utc": "2026-12-07T17:24:33Z",
+      "status": 200,
+      "bytes": 147748,
+      "sha256": "7973001f518bbeedd6f13bea354d931526787bb67953c33e4e84958c061a27a3",
+      "record_version": 7,
+      "package_id": "knb-lter-and.3184.7",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/SP008.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SP008/metadata-document",
+      "retrieved_utc": "2026-12-07T17:24:36Z",
+      "status": 200,
+      "bytes": 6316,
+      "sha256": "93e9e617b9e3cd85b052067a0d951c369aae7670884b7f4b51973072caac8231",
+      "record_version": 7,
+      "package_id": "knb-lter-and.3142.7",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/SP008.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SP008",
+      "retrieved_utc": "2026-12-07T17:24:38Z",
+      "status": 200,
+      "bytes": 143440,
+      "sha256": "e09e7df6256bb717ea584b30fcd3d39f5f27c7bb26857b7e992819c3366d5c15",
+      "record_version": 7,
+      "package_id": "knb-lter-and.3142.7",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/SA015.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SA015/metadata-document",
+      "retrieved_utc": "2026-12-07T17:24:41Z",
+      "status": 200,
+      "bytes": 124795,
+      "sha256": "8f4991372200aa67eff9bf5c564b4dc620cae142ababab723e83a34a856e2b62",
+      "record_version": 7,
+      "package_id": "knb-lter-and.2739.7",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/SA015.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SA015",
+      "retrieved_utc": "2026-12-07T17:24:44Z",
+      "status": 200,
+      "bytes": 640554,
+      "sha256": "244cf757b1b67bcc1680d26d980bae8bddc70665710c970ec04d2e05830d0b19",
+      "record_version": 7,
+      "package_id": "knb-lter-and.2739.7",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/SP002.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SP002/metadata-document",
+      "retrieved_utc": "2026-12-07T17:24:47Z",
+      "status": 200,
+      "bytes": 19741,
+      "sha256": "cf78ff32562571ae331544f2e840d5c11d2bc864f8ef9dceb03c2533cd5ca83b",
+      "record_version": 7,
+      "package_id": "knb-lter-and.3190.7",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/SP002.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SP002",
+      "retrieved_utc": "2026-12-07T17:24:49Z",
+      "status": 200,
+      "bytes": 243014,
+      "sha256": "15771e4ab2004ef67ea8d23f31e191da603eac833862501d836b069bcc5010d0",
+      "record_version": 7,
+      "package_id": "knb-lter-and.3190.7",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/SP004.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SP004/metadata-document",
+      "retrieved_utc": "2026-12-07T17:24:52Z",
+      "status": 200,
+      "bytes": 16494,
+      "sha256": "1598d54823c77b38fdd03ddd01856d3fefa22da857be77438cdc4446357bc5b8",
+      "record_version": 6,
+      "package_id": "knb-lter-and.3167.6",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/SP004.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SP004",
+      "retrieved_utc": "2026-12-07T17:24:54Z",
+      "status": 200,
+      "bytes": 217161,
+      "sha256": "861ee3632c0296751118052972a9f95447f726cc6597200fa9c9e625fafc346d",
+      "record_version": 6,
+      "package_id": "knb-lter-and.3167.6",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/DF020.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/DF020/metadata-document",
+      "retrieved_utc": "2026-12-07T17:24:57Z",
+      "status": 200,
+      "bytes": 1132,
+      "sha256": "72fde2313bcc0341516e30f2e7d62f1dba5053f5ef3a585f89990352f4a55da6",
+      "record_version": 6,
+      "package_id": "knb-lter-and.4035.6",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/DF020.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/DF020",
+      "retrieved_utc": "2026-12-07T17:24:59Z",
+      "status": 200,
+      "bytes": 157332,
+      "sha256": "f40efb0b023a2bea1b4b502ef190b30e9a0bcd0d75382693e36a831dbfc179b5",
+      "record_version": 6,
+      "package_id": "knb-lter-and.4035.6",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/DF005.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/DF005/metadata-document",
+      "retrieved_utc": "2026-12-07T17:25:02Z",
+      "status": 200,
+      "bytes": 209569,
+      "sha256": "77e462c1fd8df77f7ebbf3a70ab324db48064caa24f270c1ef4f039294b87574",
+      "record_version": 9,
+      "package_id": "knb-lter-and.3192.9",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/DF005.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/DF005",
+      "retrieved_utc": "2026-12-07T17:25:05Z",
+      "status": 200,
+      "bytes": 984048,
+      "sha256": "e94cce39a186f9a2ed0f5b8beb85c4b17b37b78628c394a992a601129060e760",
+      "record_version": 9,
+      "package_id": "knb-lter-and.3192.9",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/TD024.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TD024/metadata-document",
+      "retrieved_utc": "2026-12-07T17:25:08Z",
+      "status": 200,
+      "bytes": 21801,
+      "sha256": "f813ee2b729816aa793cba0558ea34493659f21bc0c10a684cfecf8d4b8e0fa4",
+      "record_version": 7,
+      "package_id": "knb-lter-and.4052.7",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/TD024.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TD024",
+      "retrieved_utc": "2026-12-07T17:25:10Z",
+      "status": 200,
+      "bytes": 179011,
+      "sha256": "1b347d53e40c85302f0aca482e33825902102f76c0d7f95a9cde5da31a75e7f5",
+      "record_version": 7,
+      "package_id": "knb-lter-and.4052.7",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/HF020.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/HF020/metadata-document",
+      "retrieved_utc": "2026-12-07T17:25:13Z",
+      "status": 200,
+      "bytes": 10654,
+      "sha256": "53e4e60f2a8b74f5e492aa856dffec34ed7ef88fe8bd3e5dd397a5692f8aab5b",
+      "record_version": 3,
+      "package_id": "knb-lter-and.4541.3",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/HF020.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/HF020",
+      "retrieved_utc": "2026-12-07T17:25:15Z",
+      "status": 200,
+      "bytes": 161093,
+      "sha256": "ff1b0efb5f135dfb6568ee4ddb2b206ef1d6a9eb9310f2043be62133a67a4a12",
+      "record_version": 3,
+      "package_id": "knb-lter-and.4541.3",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/SP033.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SP033/metadata-document",
+      "retrieved_utc": "2026-12-07T17:25:17Z",
+      "status": 200,
+      "bytes": 12387,
+      "sha256": "b8775e29e7f6c261092d778794d77d94a9ce3bb215890872c7cb533f426eb42b",
+      "record_version": 3,
+      "package_id": "knb-lter-and.4791.3",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/SP033.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SP033",
+      "retrieved_utc": "2026-12-07T17:25:19Z",
+      "status": 200,
+      "bytes": 187446,
+      "sha256": "0981104d0357d6d81aace6ad17fe6f9c2eeaa6ca389a6382ad1a052a2a1d1d3c",
+      "record_version": 3,
+      "package_id": "knb-lter-and.4791.3",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/TP120.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TP120/metadata-document",
+      "retrieved_utc": "2026-12-07T17:25:22Z",
+      "status": 200,
+      "bytes": 10595,
+      "sha256": "da8d28f833526892800f58c8f35b60f1e1cd806c95f2004d6b8c1d03ad2a8edc",
+      "record_version": 4,
+      "package_id": "knb-lter-and.4544.4",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/TP120.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TP120",
+      "retrieved_utc": "2026-12-07T17:25:23Z",
+      "status": 200,
+      "bytes": 168623,
+      "sha256": "80a6699fae61cb2c004db5a46a867a2e1c71d74a469e00cf689ae885d180e28b",
+      "record_version": 4,
+      "package_id": "knb-lter-and.4544.4",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/DF014.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/DF014/metadata-document",
+      "retrieved_utc": "2026-12-07T17:25:27Z",
+      "status": 200,
+      "bytes": 169467,
+      "sha256": "479b5f96a281dc63573497dcef75eb19e433fc048c0a31015c83d5058ab13fbd",
+      "record_version": 9,
+      "package_id": "knb-lter-and.4047.9",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/DF014.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/DF014",
+      "retrieved_utc": "2026-12-07T17:25:29Z",
+      "status": 200,
+      "bytes": 792513,
+      "sha256": "030d2f6448a19be9af64e4f56ab9c5cf1d6713e4a1acd4d3967d68b7b344f77e",
+      "record_version": 9,
+      "package_id": "knb-lter-and.4047.9",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/FS111.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/FS111/metadata-document",
+      "retrieved_utc": "2026-12-07T17:25:32Z",
+      "status": 200,
+      "bytes": 9771,
+      "sha256": "3ba058861003518bc9850167f3d92ff0d6186692fdeb987d573c7e19c6e28afa",
+      "record_version": 7,
+      "package_id": "knb-lter-and.3126.7",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/FS111.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/FS111",
+      "retrieved_utc": "2026-12-07T17:25:34Z",
+      "status": 200,
+      "bytes": 145145,
+      "sha256": "565bee89c70edb38e0b86fa13e321174c1e0639e3c4c289c41fa53da28f44e23",
+      "record_version": 7,
+      "package_id": "knb-lter-and.3126.7",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/TN021.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TN021/metadata-document",
+      "retrieved_utc": "2026-12-07T17:25:37Z",
+      "status": 200,
+      "bytes": 15715,
+      "sha256": "fbbd244231fcca4320b52db5913ae97808527f0352351855a6cfd714f19ab99e",
+      "record_version": 2,
+      "package_id": "knb-lter-and.5195.2",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/TN021.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TN021",
+      "retrieved_utc": "2026-12-07T17:25:39Z",
+      "status": 200,
+      "bytes": 211418,
+      "sha256": "02e7b42b1c25f684210157554eb34f0530191b2154b9177676ddd835cfcfd9af",
+      "record_version": 2,
+      "package_id": "knb-lter-and.5195.2",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/TV030.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TV030/metadata-document",
+      "retrieved_utc": "2026-12-07T17:25:42Z",
+      "status": 200,
+      "bytes": 23567,
+      "sha256": "b8edb61bb5816475566c3427c0dd96a422ee5b68dc9ce370a4ea662053eeb50c",
+      "record_version": 6,
+      "package_id": "knb-lter-and.3146.6",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/TV030.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TV030",
+      "retrieved_utc": "2026-12-07T17:25:44Z",
+      "status": 200,
+      "bytes": 194359,
+      "sha256": "992e58e5b95b503df590b083f85f86c7ed03f27e0126b5ff1f424d4b2defd5d1",
+      "record_version": 6,
+      "package_id": "knb-lter-and.3146.6",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/TD027.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TD027/metadata-document",
+      "retrieved_utc": "2026-12-07T17:25:47Z",
+      "status": 200,
+      "bytes": 22586,
+      "sha256": "27f00ba4e2d593400da97eeacf495813476de7421d655ba8f3f672050f4532d0",
+      "record_version": 5,
+      "package_id": "knb-lter-and.3123.5",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/TD027.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TD027",
+      "retrieved_utc": "2026-12-07T17:25:49Z",
+      "status": 200,
+      "bytes": 223252,
+      "sha256": "e0ffcc0413b1c34a1f0ce1b6b4f5a7f266d9be68e9e2065d65a689c17afbc8f8",
+      "record_version": 5,
+      "package_id": "knb-lter-and.3123.5",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/TS015.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TS015/metadata-document",
+      "retrieved_utc": "2026-12-07T17:25:51Z",
+      "status": 200,
+      "bytes": 9435,
+      "sha256": "15ff40529e57c8c2bc01f1f8fc959de843c47ac10794585bc3c44e3917cb0447",
+      "record_version": 7,
+      "package_id": "knb-lter-and.3255.7",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/TS015.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TS015",
+      "retrieved_utc": "2026-12-07T17:25:53Z",
+      "status": 200,
+      "bytes": 169024,
+      "sha256": "5070ad1a02465abca41e375f18712d657614b8a518398c2385c77b05c6376fe6",
+      "record_version": 7,
+      "package_id": "knb-lter-and.3255.7",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/WE008.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/WE008/metadata-document",
+      "retrieved_utc": "2026-12-07T17:25:57Z",
+      "status": 200,
+      "bytes": 70763,
+      "sha256": "4dd34fb08cde2ebee43bd11a2aaef6bd6513c30bb797e5756154b2c84a44050e",
+      "record_version": 9,
+      "package_id": "knb-lter-and.3191.9",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/WE008.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/WE008",
+      "retrieved_utc": "2026-12-07T17:25:59Z",
+      "status": 200,
+      "bytes": 462523,
+      "sha256": "98a26f07c93d96cb4d0725489cb20bc06e13d7c72824a854b78a4ee393e09d02",
+      "record_version": 9,
+      "package_id": "knb-lter-and.3191.9",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/DF006.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/DF006/metadata-document",
+      "retrieved_utc": "2026-12-07T17:26:02Z",
+      "status": 200,
+      "bytes": 11099,
+      "sha256": "33e10922d77e20406cfabc52e1e73493d6da929828fc16391c7985763332396b",
+      "record_version": 6,
+      "package_id": "knb-lter-and.3177.6",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/DF006.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/DF006",
+      "retrieved_utc": "2026-12-07T17:26:04Z",
+      "status": 200,
+      "bytes": 160864,
+      "sha256": "d8561c0b9feac920bb616fa8045d382a05a3a7c64627ceacda140188d3d1c9de",
+      "record_version": 6,
+      "package_id": "knb-lter-and.3177.6",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/GV002.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/GV002/metadata-document",
+      "retrieved_utc": "2026-12-07T17:26:07Z",
+      "status": 200,
+      "bytes": 18870,
+      "sha256": "9c1c50afa3abff4e80d0c8cb7fcab4a9b630d54054e60909e1ba085d60a95a46",
+      "record_version": 6,
+      "package_id": "knb-lter-and.4060.6",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/GV002.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/GV002",
+      "retrieved_utc": "2026-12-07T17:26:09Z",
+      "status": 200,
+      "bytes": 199966,
+      "sha256": "a1109106049631a4d8299a2f84c0d311c3ea4c4dea3aec4fcf475261d87f3221",
+      "record_version": 6,
+      "package_id": "knb-lter-and.4060.6",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/GV003.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/GV003/metadata-document",
+      "retrieved_utc": "2026-12-07T17:26:12Z",
+      "status": 200,
+      "bytes": 38798,
+      "sha256": "047bd8556fffd2bad78e1f9f9d95e3edfdfe636a7521dcb39987f08754205b87",
+      "record_version": 5,
+      "package_id": "knb-lter-and.4061.5",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/GV003.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/GV003",
+      "retrieved_utc": "2026-12-07T17:26:14Z",
+      "status": 200,
+      "bytes": 339154,
+      "sha256": "73349bea4890e0e52a349121e9f6d465fe9aa372a6aaeb9cb2b2e92345265e9b",
+      "record_version": 5,
+      "package_id": "knb-lter-and.4061.5",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/HS009.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/HS009/metadata-document",
+      "retrieved_utc": "2026-12-07T17:26:17Z",
+      "status": 200,
+      "bytes": 7852,
+      "sha256": "af3a4d03e5bc5c236f43c13061f56a74b5f4c163eb869457a63855906b4d3456",
+      "record_version": 3,
+      "package_id": "knb-lter-and.4337.3",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/HS009.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/HS009",
+      "retrieved_utc": "2026-12-07T17:26:18Z",
+      "status": 200,
+      "bytes": 143366,
+      "sha256": "82f432dc86a1b650e4668e875cec3ff0c1b097d0fdb73acb63c0fb7e308349c1",
+      "record_version": 3,
+      "package_id": "knb-lter-and.4337.3",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/SP016.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SP016/metadata-document",
+      "retrieved_utc": "2026-12-07T17:26:21Z",
+      "status": 200,
+      "bytes": 6448,
+      "sha256": "4114853e7f42b7b12df35ac34aa4111278ff6ceecf6121a151fb6fff79f27c79",
+      "record_version": 7,
+      "package_id": "knb-lter-and.3114.7",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/SP016.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SP016",
+      "retrieved_utc": "2026-12-07T17:26:23Z",
+      "status": 200,
+      "bytes": 146391,
+      "sha256": "b14fe28a339fc64c08dc25d56b374c2e1636e918cb56b2592007c4476afa0198",
+      "record_version": 7,
+      "package_id": "knb-lter-and.3114.7",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/SP017.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SP017/metadata-document",
+      "retrieved_utc": "2026-12-07T17:26:26Z",
+      "status": 200,
+      "bytes": 4148,
+      "sha256": "24744e4656da26719d831eb7407097f01b71d2ecea34355fc05c0c6e56182c2a",
+      "record_version": 6,
+      "package_id": "knb-lter-and.3115.6",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/SP017.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SP017",
+      "retrieved_utc": "2026-12-07T17:26:28Z",
+      "status": 200,
+      "bytes": 131832,
+      "sha256": "ca59543bf88613e5a14af22fc0340481e152f19b865990107847016832166c6a",
+      "record_version": 6,
+      "package_id": "knb-lter-and.3115.6",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/SP018.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SP018/metadata-document",
+      "retrieved_utc": "2026-12-07T17:26:30Z",
+      "status": 200,
+      "bytes": 5669,
+      "sha256": "5dfb6afc13a4a34acb0a8cc7365f158191f033ad244fa1bdd12996ec29fdc613",
+      "record_version": 6,
+      "package_id": "knb-lter-and.3116.6",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/SP018.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SP018",
+      "retrieved_utc": "2026-12-07T17:26:32Z",
+      "status": 200,
+      "bytes": 141027,
+      "sha256": "fce8871b8b20a6580a657671f66eb6de3c6d8ca97789e173b658f7bf34c6c151",
+      "record_version": 6,
+      "package_id": "knb-lter-and.3116.6",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/SP019.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SP019/metadata-document",
+      "retrieved_utc": "2026-12-07T17:26:35Z",
+      "status": 200,
+      "bytes": 6021,
+      "sha256": "7cd98fa6545c5fb3639aa513ef53a4717637076dfa69b1eadd1df5e998b0146f",
+      "record_version": 6,
+      "package_id": "knb-lter-and.3117.6",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/SP019.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SP019",
+      "retrieved_utc": "2026-12-07T17:26:38Z",
+      "status": 200,
+      "bytes": 142826,
+      "sha256": "fd490c449b2d2282246910b5e080b25e325fbddc45abeacbbb40faf6c9a7d0c3",
+      "record_version": 6,
+      "package_id": "knb-lter-and.3117.6",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/SP021.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SP021/metadata-document",
+      "retrieved_utc": "2026-12-07T17:26:40Z",
+      "status": 200,
+      "bytes": 6503,
+      "sha256": "6a3a720f5755acf7836d4ffa1eef3917f0cff032f74b25217587358c63f17c37",
+      "record_version": 6,
+      "package_id": "knb-lter-and.3119.6",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/SP021.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SP021",
+      "retrieved_utc": "2026-12-07T17:26:42Z",
+      "status": 200,
+      "bytes": 146994,
+      "sha256": "2fc2b56cc5175aceed16b85298e138ac3437354c7c379bc5edfc435ef73b6833",
+      "record_version": 6,
+      "package_id": "knb-lter-and.3119.6",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/SP022.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SP022/metadata-document",
+      "retrieved_utc": "2026-12-07T17:26:45Z",
+      "status": 200,
+      "bytes": 4087,
+      "sha256": "70c70b1712f7e630d6bcb2ef6798728b2f21fc229286c1e1a2e9314a30d45755",
+      "record_version": 5,
+      "package_id": "knb-lter-and.3120.5",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/SP022.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SP022",
+      "retrieved_utc": "2026-12-07T17:26:47Z",
+      "status": 200,
+      "bytes": 128996,
+      "sha256": "bc6badc20c2394064a9f539e3209d1b57cbcbd8ef738c9ca5a64e4ff851eeeee",
+      "record_version": 5,
+      "package_id": "knb-lter-and.3120.5",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/TD010.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TD010/metadata-document",
+      "retrieved_utc": "2026-12-07T17:26:50Z",
+      "status": 200,
+      "bytes": 15836,
+      "sha256": "dea60bb5a8a978a7087a24b9a5005a68b5d80ed7c8831eb26382093501c7d712",
+      "record_version": 5,
+      "package_id": "knb-lter-and.3128.5",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/TD010.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TD010",
+      "retrieved_utc": "2026-12-07T17:26:52Z",
+      "status": 200,
+      "bytes": 161582,
+      "sha256": "c50d7c2a0d59b00e367244f6b5eab7bd54664ab9d0328822779cb8c985e0c897",
+      "record_version": 5,
+      "package_id": "knb-lter-and.3128.5",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/TD025.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TD025/metadata-document",
+      "retrieved_utc": "2026-12-07T17:26:55Z",
+      "status": 200,
+      "bytes": 15470,
+      "sha256": "ecc57ec1c8ad7f340738087926c5b8a541f4390f73ad2f7316f056cb1485621d",
+      "record_version": 6,
+      "package_id": "knb-lter-and.3129.6",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/TD025.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TD025",
+      "retrieved_utc": "2026-12-07T17:26:57Z",
+      "status": 200,
+      "bytes": 206971,
+      "sha256": "a84efd4dec1852e8a5cbd9718cb5dc5c7ad359d3361cd54a9ec71b0035ba8a17",
+      "record_version": 6,
+      "package_id": "knb-lter-and.3129.6",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/TD042.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TD042/metadata-document",
+      "retrieved_utc": "2026-12-07T17:27:00Z",
+      "status": 200,
+      "bytes": 10730,
+      "sha256": "14ca71e13150cc64ca1ac28db39bbc6839c52f12712053219b66817ff6e67c0c",
+      "record_version": 6,
+      "package_id": "knb-lter-and.3977.6",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/TD042.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TD042",
+      "retrieved_utc": "2026-12-07T17:27:02Z",
+      "status": 200,
+      "bytes": 164177,
+      "sha256": "f510a0d18a3010754e235d1fc6e749b247b6270d827deda326082f6868cd0af7",
+      "record_version": 6,
+      "package_id": "knb-lter-and.3977.6",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/TL001.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TL001/metadata-document",
+      "retrieved_utc": "2026-12-07T17:27:05Z",
+      "status": 200,
+      "bytes": 5250,
+      "sha256": "e9211b6de9f325bb4323d0166f778cc74881702b9c2dd751213521d3cfd85754",
+      "record_version": 6,
+      "package_id": "knb-lter-and.3186.6",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/TL001.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TL001",
+      "retrieved_utc": "2026-12-07T17:27:07Z",
+      "status": 200,
+      "bytes": 128657,
+      "sha256": "5bdb95a69798ae176603687086ec4108e7a06636deedabb86b09ddfaeb21a164",
+      "record_version": 6,
+      "package_id": "knb-lter-and.3186.6",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/TP088.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TP088/metadata-document",
+      "retrieved_utc": "2026-12-07T17:27:10Z",
+      "status": 200,
+      "bytes": 20963,
+      "sha256": "e5c599a65a20fe07ab11193afc4405e03986ff8f9250a4770d63bd920a27f517",
+      "record_version": 6,
+      "package_id": "knb-lter-and.3256.6",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/TP088.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TP088",
+      "retrieved_utc": "2026-12-07T17:27:12Z",
+      "status": 200,
+      "bytes": 251063,
+      "sha256": "36d216b404527e7f96e0c765f59fdbd59a6a8f8072bad32f51fa3844f2ab5225",
+      "record_version": 6,
+      "package_id": "knb-lter-and.3256.6",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/TP115.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TP115/metadata-document",
+      "retrieved_utc": "2026-12-07T17:27:15Z",
+      "status": 200,
+      "bytes": 21751,
+      "sha256": "da221f68c51a06fa746309d461f96ad5debdb75df9323f9a7292a133ef91973f",
+      "record_version": 5,
+      "package_id": "knb-lter-and.4065.5",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/TP115.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TP115",
+      "retrieved_utc": "2026-12-07T17:27:16Z",
+      "status": 200,
+      "bytes": 253836,
+      "sha256": "e7d3b70fc30ff961de8743cc4f9dd4d7fa41c9e1150eb1374bf9526e572b03aa",
+      "record_version": 5,
+      "package_id": "knb-lter-and.4065.5",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/TV052.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TV052/metadata-document",
+      "retrieved_utc": "2026-12-07T17:27:20Z",
+      "status": 200,
+      "bytes": 87732,
+      "sha256": "987033f11426c0e4ae5eccf75c0e1c57274497238ab55172374849f7b10e6d62",
+      "record_version": 6,
+      "package_id": "knb-lter-and.4058.6",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/TV052.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TV052",
+      "retrieved_utc": "2026-12-07T17:27:21Z",
+      "status": 200,
+      "bytes": 625040,
+      "sha256": "a55156083bf476289e656911a3bfffa4dc9e833a9e10d136e8129ca9b429622d",
+      "record_version": 6,
+      "package_id": "knb-lter-and.4058.6",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/TV069.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TV069/metadata-document",
+      "retrieved_utc": "2026-12-07T17:27:24Z",
+      "status": 200,
+      "bytes": 32047,
+      "sha256": "4b00c55d5b6af308cbaefb8e8c0880d5de41df1725a1732e8e76911cb071403b",
+      "record_version": 6,
+      "package_id": "knb-lter-and.4033.6",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/TV069.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TV069",
+      "retrieved_utc": "2026-12-07T17:27:26Z",
+      "status": 200,
+      "bytes": 266790,
+      "sha256": "eeec3ebcf32044646d1241a850d941f21bbc8acea39f7df06b278658265f699c",
+      "record_version": 6,
+      "package_id": "knb-lter-and.4033.6",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/TV070.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TV070/metadata-document",
+      "retrieved_utc": "2026-12-07T17:27:29Z",
+      "status": 200,
+      "bytes": 11059,
+      "sha256": "4ef3020072a9ab654b6571ebe76b63fa88969cfb903fbb9a685a4d13f4041597",
+      "record_version": 3,
+      "package_id": "knb-lter-and.4277.3",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/TV070.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TV070",
+      "retrieved_utc": "2026-12-07T17:27:30Z",
+      "status": 200,
+      "bytes": 144542,
+      "sha256": "ac90597cb1aa032667b7dc5893984e054cc39be43bb732470fa5d6ddc81f6eb1",
+      "record_version": 3,
+      "package_id": "knb-lter-and.4277.3",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/TV071.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TV071/metadata-document",
+      "retrieved_utc": "2026-12-07T17:27:33Z",
+      "status": 200,
+      "bytes": 30924,
+      "sha256": "fa71d8fd0d630f503c11e4e2732e761f2c451411b45be7e165edb56131bbd186",
+      "record_version": 3,
+      "package_id": "knb-lter-and.4333.3",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/TV071.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TV071",
+      "retrieved_utc": "2026-12-07T17:27:35Z",
+      "status": 200,
+      "bytes": 224759,
+      "sha256": "2c69ccdd6b23d4827f28b3ed50a2b3bc09ef8ccba90ad5aa858eeb19df681d24",
+      "record_version": 3,
+      "package_id": "knb-lter-and.4333.3",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/TW003.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TW003/metadata-document",
+      "retrieved_utc": "2026-12-07T17:27:38Z",
+      "status": 200,
+      "bytes": 40751,
+      "sha256": "a8c09ddee046dd9d1ca8cfea7966d42562fc14c5b05b9636974936b8d70412ab",
+      "record_version": 7,
+      "package_id": "knb-lter-and.3187.7",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/TW003.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TW003",
+      "retrieved_utc": "2026-12-07T17:27:40Z",
+      "status": 200,
+      "bytes": 276036,
+      "sha256": "3d7286200f21e8dc56285c4aeef4d3cff2c827f19cd90cd61c7a242854fd9cd8",
+      "record_version": 7,
+      "package_id": "knb-lter-and.3187.7",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/SP001.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SP001/metadata-document",
+      "retrieved_utc": "2026-12-07T17:27:43Z",
+      "status": 200,
+      "bytes": 38191,
+      "sha256": "53c5941cee29a5b306c008068bd60d70634d7ae92656acb6b619db69ced96e67",
+      "record_version": 4,
+      "package_id": "knb-lter-and.2745.4",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/SP001.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SP001",
+      "retrieved_utc": "2026-12-07T17:27:45Z",
+      "status": 200,
+      "bytes": 235987,
+      "sha256": "b7007669445d6a84418171bec3df0d700d1d6fa843b27380af403ed3a2b81c61",
+      "record_version": 4,
+      "package_id": "knb-lter-and.2745.4",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/metadata/DH001.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/DH001/metadata-document",
+      "retrieved_utc": "2026-12-07T17:27:47Z",
+      "status": 200,
+      "bytes": 726,
+      "sha256": "a4bb402a22efb99188d3d7374911917eec18204db778692d5df20257f140956a",
+      "record_version": 4,
+      "package_id": "knb-lter-and.3228.4",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/DH001.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/DH001",
+      "retrieved_utc": "2026-12-07T17:27:49Z",
+      "status": 200,
+      "bytes": 105377,
+      "sha256": "82d27a6e0da0c322ceec895825b5a63054a0563bb3dd12a5b677460daaa0b7cc",
+      "record_version": 4,
+      "package_id": "knb-lter-and.3228.4",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/SP030.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SP030/metadata-document",
+      "retrieved_utc": "2026-12-07T17:27:52Z",
+      "status": 200,
+      "bytes": 2019,
+      "sha256": "019d5b2eec7def9986005dc550c76da104a68f9b5b06edbfb39c36c3fe9a3bc3",
+      "record_version": 3,
+      "package_id": "knb-lter-and.4006.3",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/SP030.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SP030",
+      "retrieved_utc": "2026-12-07T17:27:54Z",
+      "status": 200,
+      "bytes": 205454,
+      "sha256": "56ba9570d7ef202ea3fb01507961903004b275c8e64cfb71b3efe09b2cbb8765",
+      "record_version": 3,
+      "package_id": "knb-lter-and.4006.3",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/SP029.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SP029/metadata-document",
+      "retrieved_utc": "2026-12-07T17:27:56Z",
+      "status": 200,
+      "bytes": 1160,
+      "sha256": "6f03f84a0abcd3afceb9fc64eb9f21258980437a8cbe5ca9f87933170677c0ae",
+      "record_version": 3,
+      "package_id": "knb-lter-and.4005.3",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/pages/SP029.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/SP029",
+      "retrieved_utc": "2026-12-07T17:27:58Z",
+      "status": 200,
+      "bytes": 120769,
+      "sha256": "02b4fe815e5a3c4e028c46e5ae7c6996288e25f5b9da8a3c431e9bce30570598",
+      "record_version": 3,
+      "package_id": "knb-lter-and.4005.3",
+      "record_licence": "Creative Commons Attribution 4.0 International Public License"
+    },
+    {
+      "path": "catalogue/metadata/TV056.md",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TV056/metadata-document",
+      "retrieved_utc": "2026-12-07T17:28:02Z",
+      "status": 200,
+      "bytes": 59384,
+      "sha256": "9906860a886e8ba80da00d90ce3f029b786ba70654a50f72472a01efe667a9c5",
+      "record_version": 1,
+      "package_id": "knb-lter-and.3976.1",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/pages/TV056.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TV056",
+      "retrieved_utc": "2026-12-07T17:28:03Z",
+      "status": 200,
+      "bytes": 290756,
+      "sha256": "0850a03ef7ff2a570053914caf2aba0e93c509b1ca49b5a610c68e665c7e5e90",
+      "record_version": 1,
+      "package_id": "knb-lter-and.3976.1",
+      "record_licence": "N/A"
+    },
+    {
+      "path": "catalogue/legacy/MV010_entity01.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=MV010&entnum=1",
+      "retrieved_utc": "2026-12-07T17:28:08Z",
+      "status": 200,
+      "bytes": 27797,
+      "sha256": "52d9ce36ea7ad0c27a608dfa3fecae907e28c49548b4337a94d94ed540060047"
+    },
+    {
+      "path": "catalogue/legacy/MV010_entity02.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=MV010&entnum=2",
+      "retrieved_utc": "2026-12-07T17:28:09Z",
+      "status": 200,
+      "bytes": 28996,
+      "sha256": "281bef394ba943e016ff7ce3d8f7688f92154a6400a5136f13f98144c329e435"
+    },
+    {
+      "path": "catalogue/legacy/MV010_entity03.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=MV010&entnum=3",
+      "retrieved_utc": "2026-12-07T17:28:10Z",
+      "status": 200,
+      "bytes": 30928,
+      "sha256": "5c2b66fe286dc941fc9402ba035254a3a4a6abd948db92876ae9665b137c96da"
+    },
+    {
+      "path": "catalogue/legacy/SA037_entity01.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=SA037&entnum=1",
+      "retrieved_utc": "2026-12-07T17:28:12Z",
+      "status": 200,
+      "bytes": 36064,
+      "sha256": "113ce9c0029f85faf063591362c3430e739566dc8f65815b49e8861be9377ea3"
+    },
+    {
+      "path": "catalogue/legacy/SA037_entity02.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=SA037&entnum=2",
+      "retrieved_utc": "2026-12-07T17:28:13Z",
+      "status": 200,
+      "bytes": 35093,
+      "sha256": "87df825a5e55e20b8d0f615362ec48dbbeaa22b05348dbaa98acde75e155e5fa"
+    },
+    {
+      "path": "catalogue/legacy/TP001_entity01.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TP001&entnum=1",
+      "retrieved_utc": "2026-12-07T17:28:14Z",
+      "status": 200,
+      "bytes": 28835,
+      "sha256": "05aa8e2a50bfa16de4ba621bed348694b56362b6857ee832e173d3ea4f0f849a"
+    },
+    {
+      "path": "catalogue/legacy/TP001_entity02.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TP001&entnum=2",
+      "retrieved_utc": "2026-12-07T17:28:15Z",
+      "status": 200,
+      "bytes": 36974,
+      "sha256": "464dcfda7fadc29bf25468393968bf1814f620d1e495a8476888f2268bd9c390"
+    },
+    {
+      "path": "catalogue/legacy/TP001_entity03.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TP001&entnum=3",
+      "retrieved_utc": "2026-12-07T17:28:17Z",
+      "status": 200,
+      "bytes": 41204,
+      "sha256": "957bb10e774bdae1b0c3eabfbf0d8ec82832ade78cf28810d7bb751bb9084848"
+    },
+    {
+      "path": "catalogue/legacy/TP001_entity04.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TP001&entnum=4",
+      "retrieved_utc": "2026-12-07T17:28:18Z",
+      "status": 200,
+      "bytes": 30892,
+      "sha256": "186d4cf778a7cfca7bdf9f59b3a5bbba2c1d18ec21d94df4a4ae413742171e44"
+    },
+    {
+      "path": "catalogue/legacy/TP001_entity05.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TP001&entnum=5",
+      "retrieved_utc": "2026-12-07T17:28:20Z",
+      "status": 200,
+      "bytes": 56272,
+      "sha256": "3400138221a4dec670bc2b0fbb15b5cc96009b46e90b563143c5c75fe4ee4847"
+    },
+    {
+      "path": "catalogue/legacy/TP001_entity06.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TP001&entnum=6",
+      "retrieved_utc": "2026-12-07T17:28:21Z",
+      "status": 200,
+      "bytes": 30494,
+      "sha256": "a5fe5dfd7a7de4495c751e53c80146bd03e333443d163f42097fd35fbe1830ce"
+    },
+    {
+      "path": "catalogue/legacy/TP001_entity07.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TP001&entnum=7",
+      "retrieved_utc": "2026-12-07T17:28:22Z",
+      "status": 200,
+      "bytes": 37269,
+      "sha256": "453c50230dde774e3e69c9b07247f86084e392a360345ef892c7c47181c744eb"
+    },
+    {
+      "path": "catalogue/legacy/TP001_entity08.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TP001&entnum=8",
+      "retrieved_utc": "2026-12-07T17:28:24Z",
+      "status": 200,
+      "bytes": 29206,
+      "sha256": "24a1f65858fdd039789c7850e3dd253f817d324e7856feb8668978ec12702170"
+    },
+    {
+      "path": "catalogue/legacy/TP001_entity09.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TP001&entnum=9",
+      "retrieved_utc": "2026-12-07T17:28:25Z",
+      "status": 200,
+      "bytes": 35975,
+      "sha256": "404d43c59d1cef6755dfdd067d16ee31183304d41fb458e7ce4543ff7084c016"
+    },
+    {
+      "path": "catalogue/legacy/TP001_entity10.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TP001&entnum=10",
+      "retrieved_utc": "2026-12-07T17:28:26Z",
+      "status": 200,
+      "bytes": 37656,
+      "sha256": "f3bfb4e43a62eaae3356a88670a3cc39b6c4f52e9a9350cce77224fb2cac6cde"
+    },
+    {
+      "path": "catalogue/legacy/TP001_entity11.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TP001&entnum=11",
+      "retrieved_utc": "2026-12-07T17:28:28Z",
+      "status": 200,
+      "bytes": 30011,
+      "sha256": "ac5c960347a7a5d7440fc8eee1d2a8dcbb34a9b89fdc4bc37ee76552b2c71d10"
+    },
+    {
+      "path": "catalogue/legacy/TP001_entity12.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TP001&entnum=12",
+      "retrieved_utc": "2026-12-07T17:28:29Z",
+      "status": 200,
+      "bytes": 26559,
+      "sha256": "817663ce5d70a2a88ef06e71e2d9c0f66a1b88e085bb42a0b53483ac06d9efbb"
+    },
+    {
+      "path": "catalogue/legacy/TP001_entity13.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TP001&entnum=13",
+      "retrieved_utc": "2026-12-07T17:28:30Z",
+      "status": 200,
+      "bytes": 34470,
+      "sha256": "c2022aafa36655db12c81a27b205a86bd6763974322fcb37141526861e689b2e"
+    },
+    {
+      "path": "catalogue/legacy/TP001_entity14.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TP001&entnum=14",
+      "retrieved_utc": "2026-12-07T17:28:31Z",
+      "status": 200,
+      "bytes": 28372,
+      "sha256": "1bee512b0cf815d18e2bb6af0c736fc69041a1a351dccd3c4b1cfed7d8e92141"
+    },
+    {
+      "path": "catalogue/legacy/TP091_entity01.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TP091&entnum=1",
+      "retrieved_utc": "2026-12-07T17:28:33Z",
+      "status": 200,
+      "bytes": 30221,
+      "sha256": "fc73b1861b8738335d1aa63eb00f85fa100cbed33ff10d9b3c0613651b760418"
+    },
+    {
+      "path": "catalogue/legacy/TP091_entity02.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TP091&entnum=2",
+      "retrieved_utc": "2026-12-07T17:28:34Z",
+      "status": 200,
+      "bytes": 28533,
+      "sha256": "a9f30d13bd37a86283de5c4a179d862125d0fd6c847e2212a340cc06530661e4"
+    },
+    {
+      "path": "catalogue/legacy/TP091_entity03.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TP091&entnum=3",
+      "retrieved_utc": "2026-12-07T17:28:35Z",
+      "status": 200,
+      "bytes": 29932,
+      "sha256": "ae9db240876faebd8d23521755df357bf65935894a39d67df815d9b9ff2d8b9f"
+    },
+    {
+      "path": "catalogue/legacy/TP091_entity04.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TP091&entnum=4",
+      "retrieved_utc": "2026-12-07T17:28:37Z",
+      "status": 200,
+      "bytes": 30303,
+      "sha256": "81d435fa800b8840626042877080313624f217922bbe31376698a075df2dc1e8"
+    },
+    {
+      "path": "catalogue/legacy/TP091_entity05.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TP091&entnum=5",
+      "retrieved_utc": "2026-12-07T17:28:38Z",
+      "status": 200,
+      "bytes": 30317,
+      "sha256": "60d7af2fc515e2c430a6a0c6090494a7bd1416c4ccc63cc8272990a54bb878cb"
+    },
+    {
+      "path": "catalogue/legacy/TP091_entity06.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TP091&entnum=6",
+      "retrieved_utc": "2026-12-07T17:28:39Z",
+      "status": 200,
+      "bytes": 30297,
+      "sha256": "883895be121a6b9a3d61b0dac784d32e8ed80894d0749c6acf4cb88ca3fe7b7d"
+    },
+    {
+      "path": "catalogue/legacy/TP091_entity07.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TP091&entnum=7",
+      "retrieved_utc": "2026-12-07T17:28:40Z",
+      "status": 200,
+      "bytes": 40406,
+      "sha256": "36386be229dc4a17e0852cfee47cb5308b0babda391267c9f4b6f3f5f264a4ab"
+    },
+    {
+      "path": "catalogue/legacy/TP091_entity08.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TP091&entnum=8",
+      "retrieved_utc": "2026-12-07T17:28:42Z",
+      "status": 200,
+      "bytes": 34918,
+      "sha256": "16a38683dd088e1df8dfd8dc43400d8e60a41e08ae0afc77d310a9a4355358d6"
+    },
+    {
+      "path": "catalogue/legacy/TP091_entity09.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TP091&entnum=9",
+      "retrieved_utc": "2026-12-07T17:28:43Z",
+      "status": 200,
+      "bytes": 29884,
+      "sha256": "88243188bfc9e7eb9cda3e8404880f719d9d974b1b86c1c7036f748eeb2d50a5"
+    },
+    {
+      "path": "catalogue/legacy/TP091_entity10.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TP091&entnum=10",
+      "retrieved_utc": "2026-12-07T17:28:44Z",
+      "status": 200,
+      "bytes": 32035,
+      "sha256": "74ca7ab1752a6c9173051a228f1061471f095e62c488ac4e3be6ac408afef21b"
+    },
+    {
+      "path": "catalogue/legacy/TP091_entity11.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TP091&entnum=11",
+      "retrieved_utc": "2026-12-07T17:28:46Z",
+      "status": 200,
+      "bytes": 29080,
+      "sha256": "0363ba615dba1416af9ffcdf0f98c096508db285980f9fd8bdb2798f52440b75"
+    },
+    {
+      "path": "catalogue/legacy/TP091_entity12.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TP091&entnum=12",
+      "retrieved_utc": "2026-12-07T17:28:47Z",
+      "status": 200,
+      "bytes": 35878,
+      "sha256": "3755f6fdc3c90e2abd475d07d39a1a74b8bd0bab729140f040b8133423fe8957"
+    },
+    {
+      "path": "catalogue/legacy/TP091_entity13.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TP091&entnum=13",
+      "retrieved_utc": "2026-12-07T17:28:48Z",
+      "status": 200,
+      "bytes": 42918,
+      "sha256": "5c7006856b339aa6405fd93d4835eae1f167d4520cf8756ce607c95463aa02f0"
+    },
+    {
+      "path": "catalogue/legacy/TP110_entity01.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TP110&entnum=1",
+      "retrieved_utc": "2026-12-07T17:28:49Z",
+      "status": 200,
+      "bytes": 33216,
+      "sha256": "19886ac8058470c4d87a3d947c3b90a2d04101fd68965e065b52ab8c577754a0"
+    },
+    {
+      "path": "catalogue/legacy/TP110_entity02.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TP110&entnum=2",
+      "retrieved_utc": "2026-12-07T17:28:51Z",
+      "status": 200,
+      "bytes": 32928,
+      "sha256": "8909ca6a4750b47e7d7779075cf00b7a06d60153a34d1ac3b2c68cbe30968509"
+    },
+    {
+      "path": "catalogue/legacy/TP110_entity03.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TP110&entnum=3",
+      "retrieved_utc": "2026-12-07T17:28:52Z",
+      "status": 200,
+      "bytes": 34384,
+      "sha256": "5b9a0ff58a787fca3ced8bba9cf839afcd545269888989392e142503439ef766"
+    },
+    {
+      "path": "catalogue/legacy/TP110_entity04.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TP110&entnum=4",
+      "retrieved_utc": "2026-12-07T17:28:53Z",
+      "status": 200,
+      "bytes": 31843,
+      "sha256": "153cf3db478cd8023c1e19c21cff25c37d6fba51eb233361b37c7792cf537c0f"
+    },
+    {
+      "path": "catalogue/legacy/TP110_entity05.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TP110&entnum=5",
+      "retrieved_utc": "2026-12-07T17:28:55Z",
+      "status": 200,
+      "bytes": 31808,
+      "sha256": "e95362301fa55f38615d7704ec94f6b9777f8d404055dfcadef559e25b3e29aa"
+    },
+    {
+      "path": "catalogue/legacy/TP110_entity06.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TP110&entnum=6",
+      "retrieved_utc": "2026-12-07T17:28:56Z",
+      "status": 200,
+      "bytes": 35533,
+      "sha256": "ec96c231cc7c46adf86204647f6be95df55eec3d04e304997bb19a6af1d646fd"
+    },
+    {
+      "path": "catalogue/legacy/TV025_entity01.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TV025&entnum=1",
+      "retrieved_utc": "2026-12-07T17:28:57Z",
+      "status": 200,
+      "bytes": 28903,
+      "sha256": "8c1762502f740e71ca370e692c23f84917b528ab0b69fb6e6b9d7dc954c23dad"
+    },
+    {
+      "path": "catalogue/legacy/TV025_entity02.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TV025&entnum=2",
+      "retrieved_utc": "2026-12-07T17:28:59Z",
+      "status": 200,
+      "bytes": 31291,
+      "sha256": "7ec6310d566ec9d7ff376b5428b6cebf8f5167038e05df00bbdd0c973f3f43b0"
+    },
+    {
+      "path": "catalogue/legacy/TV025_entity03.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TV025&entnum=3",
+      "retrieved_utc": "2026-12-07T17:29:00Z",
+      "status": 200,
+      "bytes": 23366,
+      "sha256": "e14a85c0e51b6834910e75e2f298a1ebbb711e6e918224fd9b46f70858ff7e2d"
+    },
+    {
+      "path": "catalogue/legacy/TV025_entity04.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TV025&entnum=4",
+      "retrieved_utc": "2026-12-07T17:29:01Z",
+      "status": 200,
+      "bytes": 27902,
+      "sha256": "5c23bf53ff3aae1b3c889c350e89fd305d1c6ae86d548efc0873d9e2eeb1529a"
+    },
+    {
+      "path": "catalogue/legacy/TV025_entity05.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TV025&entnum=5",
+      "retrieved_utc": "2026-12-07T17:29:02Z",
+      "status": 200,
+      "bytes": 31948,
+      "sha256": "76932d4f0b4e1edc2a6bdd12bb03ba50a4a9bb5e932f1e74c01d7bcdecdf3394"
+    },
+    {
+      "path": "catalogue/legacy/TV025_entity06.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TV025&entnum=6",
+      "retrieved_utc": "2026-12-07T17:29:04Z",
+      "status": 200,
+      "bytes": 25949,
+      "sha256": "033656e7a8dc478e01d95ebaaff113d190b4d2f0b082236b8bcac8637539307a"
+    },
+    {
+      "path": "catalogue/legacy/TV025_entity07.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TV025&entnum=7",
+      "retrieved_utc": "2026-12-07T17:29:05Z",
+      "status": 200,
+      "bytes": 34930,
+      "sha256": "cf02c513252820981e5983797283637eefecc53d8d1041480b309a82563c1df9"
+    },
+    {
+      "path": "catalogue/legacy/TV025_entity08.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TV025&entnum=8",
+      "retrieved_utc": "2026-12-07T17:29:06Z",
+      "status": 200,
+      "bytes": 38033,
+      "sha256": "2f7ecfbe4adc415a2b83e43cc31fe354ac6b435fdf7199c3d0dfbea8465e7843"
+    },
+    {
+      "path": "catalogue/legacy/TV025_entity09.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TV025&entnum=9",
+      "retrieved_utc": "2026-12-07T17:29:08Z",
+      "status": 200,
+      "bytes": 33980,
+      "sha256": "e23ee4f1f80332884c952d88dbda350980c8b9c4fb34c107413b2fcda21f359f"
+    },
+    {
+      "path": "catalogue/legacy/TV025_entity10.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TV025&entnum=10",
+      "retrieved_utc": "2026-12-07T17:29:09Z",
+      "status": 200,
+      "bytes": 24677,
+      "sha256": "1dd309049954dc2742cc2f1e28c6a90d34a5029ee82fd96f01425281b6abb547"
+    },
+    {
+      "path": "catalogue/legacy/TV033_entity01.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TV033&entnum=1",
+      "retrieved_utc": "2026-12-07T17:29:10Z",
+      "status": 200,
+      "bytes": 31985,
+      "sha256": "01adb7e178446ce645523a4aaca7328cda82ab17354a56bcec758f4ba4cdb290"
+    },
+    {
+      "path": "catalogue/legacy/TV033_entity02.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TV033&entnum=2",
+      "retrieved_utc": "2026-12-07T17:29:12Z",
+      "status": 200,
+      "bytes": 28330,
+      "sha256": "0a56452d8a3192881da651a1f4e434b4108901d35d393b18bb4ea7cad6e1b50e"
+    },
+    {
+      "path": "catalogue/legacy/TV033_entity03.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TV033&entnum=3",
+      "retrieved_utc": "2026-12-07T17:29:13Z",
+      "status": 200,
+      "bytes": 55064,
+      "sha256": "ba00f29eb8aaddf7db682806c0cc557b09c3fbd85cc76803665a2cdd3732b3b4"
+    },
+    {
+      "path": "catalogue/legacy/TV033_entity04.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TV033&entnum=4",
+      "retrieved_utc": "2026-12-07T17:29:14Z",
+      "status": 200,
+      "bytes": 47272,
+      "sha256": "81df299c9308c35cd2702909ebce724a1ad840cf00ea0320342df2362054b445"
+    },
+    {
+      "path": "catalogue/legacy/TV033_entity05.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TV033&entnum=5",
+      "retrieved_utc": "2026-12-07T17:29:16Z",
+      "status": 200,
+      "bytes": 36045,
+      "sha256": "3baa73f66e9eef631ee8ce8ff411457bcd512d95c655969c3ef43aca92ccad49"
+    },
+    {
+      "path": "catalogue/legacy/TV033_entity06.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TV033&entnum=6",
+      "retrieved_utc": "2026-12-07T17:29:17Z",
+      "status": 200,
+      "bytes": 27400,
+      "sha256": "50b5edad57176250a3c88d13052f596aebde72115dc86c6fd83be7e24b5015e0"
+    },
+    {
+      "path": "catalogue/legacy/TV033_entity07.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TV033&entnum=7",
+      "retrieved_utc": "2026-12-07T17:29:18Z",
+      "status": 200,
+      "bytes": 31985,
+      "sha256": "6375119c35738f85ac8d711af277eb26da79cd0fc0bcb15c7c1bebb5efab44ba"
+    },
+    {
+      "path": "catalogue/legacy/TV033_entity08.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TV033&entnum=8",
+      "retrieved_utc": "2026-12-07T17:29:19Z",
+      "status": 200,
+      "bytes": 24234,
+      "sha256": "a135aa5737347a4246b2f3fc2aafb62e48913c49d29d72f3ed8e8b4c34862cf7"
+    },
+    {
+      "path": "catalogue/edi_mapbrowse_knb-lter-and.2742.29.html",
+      "url": "https://portal.edirepository.org/nis/mapbrowse?packageid=knb-lter-and.2742.29",
+      "retrieved_utc": "2026-12-07T17:29:21Z",
+      "status": 200,
+      "bytes": 16650,
+      "sha256": "0a5ded88d16f852595d6b588c2d42697e862110271a0def0f6d0009e36ba9415"
+    },
+    {
+      "path": "catalogue/edi_api_metadata.txt",
+      "url": "https://pasta.lternet.edu/package/metadata/eml/knb-lter-and/2742/29",
+      "retrieved_utc": "2026-12-07T17:29:23Z",
+      "status": 403,
+      "bytes": 153,
+      "sha256": "90a0f133bbec63c2d7eb49d6c94ff8cd37d3f29ae363a3d68a47b76a424bbfe9"
+    },
+    {
+      "path": "catalogue/edi_api_entity_names.txt",
+      "url": "https://pasta.lternet.edu/package/name/eml/knb-lter-and/2742/29",
+      "retrieved_utc": "2026-12-07T17:29:25Z",
+      "status": 403,
+      "bytes": 160,
+      "sha256": "5938d52a4f8fa701b76dc1b5b5692e549b26dd6a3f54fd21a0b6496f33a0fec2"
+    },
+    {
+      "path": "catalogue/edi_api_search.txt",
+      "url": "https://pasta.lternet.edu/package/search/eml?defType=edismax&q=*&fq=scope:knb-lter-and&fl=packageid,title&rows=10",
+      "retrieved_utc": "2026-12-07T17:29:26Z",
+      "status": 403,
+      "bytes": 159,
+      "sha256": "dbf422028d7928d90f953d433ef367a054e58181d08deb96602589b65b2c171f"
+    },
+    {
+      "path": "lidar/resources.geojson",
+      "url": "https://raw.githubusercontent.com/hobuinc/usgs-lidar/master/boundaries/resources.geojson",
+      "retrieved_utc": "2026-12-07T17:32:58Z",
+      "status": 200,
+      "bytes": 8788864,
+      "sha256": "4e715a4679a9e3e7a8798bffac1b4315ff5357ed65b4a20a43c34f27f0a99f43"
+    },
+    {
+      "path": "lidar/wesm_workunits.geojson",
+      "url": "https://index.nationalmap.gov/arcgis/rest/services/3DEPElevationIndex/MapServer/8/query?where=1%3D1&geometry=-122.260544%2C44.197854%2C-122.099675%2C44.282118&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&geometryPrecision=7&f=geojson",
+      "retrieved_utc": "2026-12-07T17:33:20Z",
+      "status": 200,
+      "bytes": 43621,
+      "sha256": "1e302fc41109dbb9a19e3d0a3c1c72198dd52db21880af07d5e135f03cc4c8bf"
+    },
+    {
+      "path": "lidar/dogami_layer0.geojson",
+      "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DOGAMI_Lidar_Project_Status/MapServer/0/query?where=1%3D1&geometry=-122.260544%2C44.197854%2C-122.099675%2C44.282118&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&geometryPrecision=7&f=geojson",
+      "retrieved_utc": "2026-12-07T17:33:22Z",
+      "status": 200,
+      "bytes": 42,
+      "sha256": "ed778c73ea51338d6576fb5992b189f2b94d9f3d5e199f46c1af520d6b0b3e6c"
+    },
+    {
+      "path": "lidar/dogami_layer1.geojson",
+      "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DOGAMI_Lidar_Project_Status/MapServer/1/query?where=1%3D1&geometry=-122.260544%2C44.197854%2C-122.099675%2C44.282118&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&geometryPrecision=7&f=geojson",
+      "retrieved_utc": "2026-12-07T17:33:26Z",
+      "status": 200,
+      "bytes": 1441441,
+      "sha256": "ee535b54de2e3f781cda0fe29d5345d062664104785529987dba39337314afa3"
+    },
+    {
+      "path": "lidar/dogami_layer2.geojson",
+      "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DOGAMI_Lidar_Project_Status/MapServer/2/query?where=1%3D1&geometry=-122.260544%2C44.197854%2C-122.099675%2C44.282118&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&geometryPrecision=7&f=geojson",
+      "retrieved_utc": "2026-12-07T17:33:29Z",
+      "status": 200,
+      "bytes": 1145589,
+      "sha256": "022017e57846c3e91f74ac67d03456a72f9b519fe6bb955076e102960eafcf7c"
+    },
+    {
+      "path": "lidar/dogami_layer3.geojson",
+      "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DOGAMI_Lidar_Project_Status/MapServer/3/query?where=1%3D1&geometry=-122.260544%2C44.197854%2C-122.099675%2C44.282118&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&geometryPrecision=7&f=geojson",
+      "retrieved_utc": "2026-12-07T17:33:42Z",
+      "status": 200,
+      "bytes": 9147649,
+      "sha256": "981a3d4b24108ba1c6860167691d7f275fd589d468988935f28042df5140c187"
+    },
+    {
+      "path": "lidar/noaa_dav.geojson",
+      "url": "https://coast.noaa.gov/arcgis/rest/services/DAV/DAV_footprints/MapServer/0/query?where=data_type%3D%27Lidar%27&geometry=-122.260544%2C44.197854%2C-122.099675%2C44.282118&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&geometryPrecision=7&f=geojson",
+      "retrieved_utc": "2026-12-07T17:33:45Z",
+      "status": 200,
+      "bytes": 108393,
+      "sha256": "16ae2ecd71a32ce5ad06467f8228dd75beb47899f75b16b41a1a19e858856882"
+    },
+    {
+      "path": "lidar/noaa_1078_tileindex_listing.xml",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com?list-type=2&prefix=laz/geoid18/1078/tileindex",
+      "retrieved_utc": "2026-12-07T17:33:47Z",
+      "status": 200,
+      "bytes": 967,
+      "sha256": "9e6fd250adeafe209505f4ce8d3f249d5f8f3c8f03bb7c079abd92b364fc5195"
+    },
+    {
+      "path": null,
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/1078/tileindex_2009_OR_Willamette_m1078.gpkg",
+      "retrieved_utc": "2026-12-07T18:24:40Z",
+      "method": "GDAL vsicurl window read of the box",
+      "n_tiles": 0
+    },
+    {
+      "path": "lidar/noaa_inport_1078.xml",
+      "url": "https://www.fisheries.noaa.gov/inport/item/49908/inport-xml",
+      "retrieved_utc": "2026-12-07T17:33:52Z",
+      "status": 200,
+      "bytes": 24229,
+      "sha256": "1473aa968a00efeab37147da86e983dc6bfc0783022f00fda725cdd7a01f639c"
+    },
+    {
+      "path": "lidar/noaa_6317_tileindex_listing.xml",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com?list-type=2&prefix=laz/geoid18/6317/tileindex",
+      "retrieved_utc": "2026-12-07T17:33:54Z",
+      "status": 200,
+      "bytes": 959,
+      "sha256": "061aa5f60a055c25d53a083691d8395c69aa0fb9bff6c5ebf7db897e395381d9"
+    },
+    {
+      "path": null,
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/6317/tileindex_or2016_mckenzie_m6317.gpkg",
+      "retrieved_utc": "2026-12-07T18:24:44Z",
+      "method": "GDAL vsicurl window read of the box",
+      "n_tiles": 1
+    },
+    {
+      "path": "lidar/noaa_inport_6317.xml",
+      "url": "https://www.fisheries.noaa.gov/inport/item/49949/inport-xml",
+      "retrieved_utc": "2026-12-07T17:33:59Z",
+      "status": 200,
+      "bytes": 17970,
+      "sha256": "64c7df69e03d8839fdff2494fc4aa04029e079865a22998df5758602406a401f"
+    },
+    {
+      "path": "lidar/noaa_8788_tileindex_listing.xml",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com?list-type=2&prefix=laz/geoid18/8788/tileindex",
+      "retrieved_utc": "2026-12-07T17:34:01Z",
+      "status": 200,
+      "bytes": 963,
+      "sha256": "6d9bac00d5d2447e4087fd8772b9d90f9c45963fbccb1d12fbad052c54f0dbd5"
+    },
+    {
+      "path": null,
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8788/tileindex_or2011_blue_river_m8788.gpkg",
+      "retrieved_utc": "2026-12-07T18:24:47Z",
+      "method": "GDAL vsicurl window read of the box",
+      "n_tiles": 1
+    },
+    {
+      "path": "lidar/noaa_inport_8788.xml",
+      "url": "https://www.fisheries.noaa.gov/inport/item/57800/inport-xml",
+      "retrieved_utc": "2026-12-07T17:34:06Z",
+      "status": 200,
+      "bytes": 30101,
+      "sha256": "e0b6ae5fff8dee8e1891415a499838893af662bd99f08e725753ffb9a290ba34"
+    },
+    {
+      "path": "lidar/noaa_8866_tileindex_listing.xml",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com?list-type=2&prefix=laz/geoid18/8866/tileindex",
+      "retrieved_utc": "2026-12-07T17:34:08Z",
+      "status": 200,
+      "bytes": 963,
+      "sha256": "7fdccd4a0f8f00c24907d171dec01d08ec1ae7e22549240537d6c3192f03a710"
+    },
+    {
+      "path": null,
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8866/tileindex_or2015_lane_cnty_m8866.gpkg",
+      "retrieved_utc": "2026-12-07T18:24:51Z",
+      "method": "GDAL vsicurl window read of the box",
+      "n_tiles": 1
+    },
+    {
+      "path": "lidar/noaa_inport_8866.xml",
+      "url": "https://www.fisheries.noaa.gov/inport/item/57407/inport-xml",
+      "retrieved_utc": "2026-12-07T17:34:13Z",
+      "status": 200,
+      "bytes": 21724,
+      "sha256": "43284351b514cc383d3ebdd07cd2f5854a83e108187133e0529c0b266a54bb9b"
+    },
+    {
+      "path": "lidar/noaa_8941_tileindex_listing.xml",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com?list-type=2&prefix=laz/geoid18/8941/tileindex",
+      "retrieved_utc": "2026-12-07T17:34:15Z",
+      "status": 200,
+      "bytes": 961,
+      "sha256": "d24aa6577f886c5fa0f764e69bfd61b45c8c8324212056d6eea538ab783b0664"
+    },
+    {
+      "path": null,
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8941/tileindex_or2016_sweethome_m8941.gpkg",
+      "retrieved_utc": "2026-12-07T18:24:55Z",
+      "method": "GDAL vsicurl window read of the box",
+      "n_tiles": 0
+    },
+    {
+      "path": "lidar/noaa_inport_8941.xml",
+      "url": "https://www.fisheries.noaa.gov/inport/item/58272/inport-xml",
+      "retrieved_utc": "2026-12-07T17:34:20Z",
+      "status": 200,
+      "bytes": 24257,
+      "sha256": "bf9a25d885273855be28dd2af36870f6f94f00f2cdf13c0cd261c7246eea6f74"
+    },
+    {
+      "path": "lidar/noaa_9535_tileindex_listing.xml",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com?list-type=2&prefix=laz/geoid18/9535/tileindex",
+      "retrieved_utc": "2026-12-07T17:34:21Z",
+      "status": 200,
+      "bytes": 283,
+      "sha256": "f5f70fd83cdb2a916eb50fef961bbefe4f357532923fad35f09b4ea300312b9c"
+    },
+    {
+      "path": "lidar/noaa_inport_9535.xml",
+      "url": "https://www.fisheries.noaa.gov/inport/item/67399/inport-xml",
+      "retrieved_utc": "2026-12-07T17:34:23Z",
+      "status": 200,
+      "bytes": 34096,
+      "sha256": "35132393bb37fe0d5ada7edda62f344c45475c66018b271daa02d7d2882f56bd"
+    },
+    {
+      "path": "lidar/noaa_9716_tileindex_listing.xml",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com?list-type=2&prefix=laz/geoid18/9716/tileindex",
+      "retrieved_utc": "2026-12-07T17:34:24Z",
+      "status": 200,
+      "bytes": 981,
+      "sha256": "523a51b9e3acc879b285bfbe4a97814643fe694a0d9fdcf34f6ce9d396eaac8d"
+    },
+    {
+      "path": null,
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9716/tileindex_2020_wallowa-whitman_lidar_m9716.gpkg",
+      "retrieved_utc": "2026-12-07T18:24:59Z",
+      "method": "GDAL vsicurl window read of the box",
+      "n_tiles": 1
+    },
+    {
+      "path": "lidar/noaa_inport_9716.xml",
+      "url": "https://www.fisheries.noaa.gov/inport/item/69262/inport-xml",
+      "retrieved_utc": "2026-12-07T17:34:30Z",
+      "status": 200,
+      "bytes": 29563,
+      "sha256": "02a25f4db1c7626a1d677a9fba95a8b422f0859045e3a27ca0c321e6f856156d"
+    },
+    {
+      "path": "lidar/ept_OR_McKenzieRiver_1_2021.json",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/OR_McKenzieRiver_1_2021/ept.json",
+      "retrieved_utc": "2026-12-07T17:34:31Z",
+      "status": 200,
+      "bytes": 2530,
+      "sha256": "e5feccbfc7f4f5017306084cdd2a1cbc9a2f7580316955a3f2034e368f98b9f6"
+    }
+  ],
+  "access_terms": {
+    "andrews_catalogue": "Public catalogue pages and metadata documents. Each record's data carry the licence on its page (CC BY 4.0, or 'N/A'); every data table is downloaded through a registration form, not used here.",
+    "andrews_older_site": "Public pages; no licence is stated on them.",
+    "edi": "Package pages behind a human verification check; the PASTA interface refused public calls (HTTP 403).",
+    "usgs_3dep": "No access constraint was met. The repository README states that USGS 3DEP point clouds are public domain; not re-checked here.",
+    "noaa_digital_coast": "InPort records of the pulled datasets: data access constraints 'None'; use constraints warn that 'temporal changes may have occurred' and against 'critical applications'; no licence is named.",
+    "map_services": "USGS work-unit layer, DOGAMI project layers and NOAA footprints are public map services; their terms were not checked."
+  },
+  "point_cloud_pulls": [
+    {
+      "key": "ept_OR_McKenzieRiver_1_2021",
+      "reader": "readers.ept",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/OR_McKenzieRiver_1_2021/ept.json",
+      "retrieved_utc": "2026-12-07T17:45:22Z",
+      "status": "ok",
+      "n_points_pulled": 1079785,
+      "max_return_number": 7,
+      "stored": "lidar/clouds/ept_OR_McKenzieRiver_1_2021.laz",
+      "stored_point_format": 1,
+      "stored_compressed": true,
+      "stored_sha256": "56defb273a4c6cd2d62a92680929e41f7e0d69f1b0a02b1687aa7dac53a4baab",
+      "gps_time": "adjusted standard",
+      "reused_utc": "2026-12-07T18:42:05Z",
+      "source_crs": "Entwine copy in EPSG:3857; delivered in EPSG:6557 with vertical EPSG:8228"
+    },
+    {
+      "key": "noaa_6317_44122B3220",
+      "reader": "readers.copc",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/6317/44122B3/44122B3220.copc.laz",
+      "retrieved_utc": "2026-12-07T17:45:38Z",
+      "status": "ok",
+      "n_points_pulled": 516834,
+      "max_return_number": 5,
+      "stored": "lidar/clouds/noaa_6317_44122B3220.laz",
+      "stored_point_format": 1,
+      "stored_compressed": true,
+      "stored_sha256": "4794fd84b4a50733829187e9c19f07f48b198efc8286860a526172736469510c",
+      "gps_time": "week or mixed",
+      "source_point_format": 7,
+      "source_global_encoding": 16,
+      "reused_utc": "2026-12-07T18:42:08Z",
+      "source_crs": "EPSG:6339 (tile index)"
+    },
+    {
+      "key": "noaa_8788_BR_010",
+      "reader": "readers.copc",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8788/BR_010.copc.laz",
+      "retrieved_utc": "2026-12-07T17:45:53Z",
+      "status": "ok",
+      "n_points_pulled": 240891,
+      "max_return_number": 4,
+      "stored": "lidar/clouds/noaa_8788_BR_010.laz",
+      "stored_point_format": 1,
+      "stored_compressed": true,
+      "stored_sha256": "7e4738c19e3ea7cc88c09c08b9cbaa53a0c412a786e387c28ed3c20e91c9446a",
+      "gps_time": "week or mixed",
+      "source_point_format": 6,
+      "source_global_encoding": 16,
+      "reused_utc": "2026-12-07T18:42:10Z",
+      "source_crs": "EPSG:6339 (tile index)"
+    },
+    {
+      "key": "noaa_8866_44122B3220",
+      "reader": "readers.copc",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/8866/44122B3220.copc.laz",
+      "retrieved_utc": "2026-12-07T17:46:06Z",
+      "status": "ok",
+      "n_points_pulled": 259254,
+      "max_return_number": 4,
+      "stored": "lidar/clouds/noaa_8866_44122B3220.laz",
+      "stored_point_format": 1,
+      "stored_compressed": true,
+      "stored_sha256": "8ea831ac261e56757a605c3183719f010faa3d9ace19288cfd8b59c1fc5babef",
+      "gps_time": "week or mixed",
+      "source_point_format": 7,
+      "source_global_encoding": 16,
+      "reused_utc": "2026-12-07T18:42:10Z",
+      "source_crs": "EPSG:6339 (tile index)"
+    },
+    {
+      "key": "noaa_9716_WAWHJA_419000_1129000_20200713",
+      "reader": "readers.copc",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9716/WAWHJA_419000_1129000_20200713.copc.laz",
+      "retrieved_utc": "2026-12-07T17:46:19Z",
+      "status": "ok",
+      "n_points_pulled": 1193240,
+      "max_return_number": 9,
+      "stored": "lidar/clouds/noaa_9716_WAWHJA_419000_1129000_20200713.las",
+      "stored_point_format": 6,
+      "stored_compressed": false,
+      "stored_sha256": "59e15bf217d21320d6f4ee2cbdc60dfdc3e620a9806f46ebcb12bf6743028a99",
+      "gps_time": "adjusted standard",
+      "source_point_format": 6,
+      "source_global_encoding": 17,
+      "reused_utc": "2026-12-07T18:42:11Z",
+      "source_crs": "EPSG:6339 (tile index)"
+    }
+  ],
+  "catalogue_facts": [
+    {
+      "fact": "Catalogue download route",
+      "value": "The first data-table link of every kept record of the current catalogue that offers one redirected (HTTP 302) to a data user registration form asking for first and last name, e-mail address, affiliation (required), proposed use (required) and agreement to the data use agreement (required). The file address encoded in the form's download parameter was not requested",
+      "url": "https://andrewsforest.oregonstate.edu/data/data-user-registration-form",
+      "accessed": "2026-12-07"
+    },
+    {
+      "fact": "EDI portal package page",
+      "value": "Served behind a human verification check (Cloudflare Turnstile); seven package pages were opened before the declaration and one after, all showing the check",
+      "url": "https://portal.edirepository.org/nis/mapbrowse?packageid=knb-lter-and.2742.29",
+      "accessed": "2026-12-07"
+    },
+    {
+      "fact": "EDI application programming interface",
+      "value": "Public calls refused with HTTP 403 for listDataPackageIdentifiers, searchDataPackages, listDataPackageRevisions, readMetadata and readDataEntityNames",
+      "url": "https://pasta.lternet.edu/package/metadata/eml/knb-lter-and/2742/29",
+      "accessed": "2026-12-07"
+    },
+    {
+      "fact": "DataONE search index",
+      "value": "A metadata search of 7 December 2026 returned 450 Andrews metadata records, 449 from the LTER member node, the latest uploaded on 5 December 2026, with TV010 up to revision 28 (identifiers of the form https://pasta.lternet.edu/package/metadata/eml/knb-lter-and/2742/28). The LTER member node is served by the same EDI system that refused the API calls. A search for TV010 data objects used the dotted identifier form of the 2005 revision only and so says nothing about the current revisions; whether the member node serves the data objects was not tested",
+      "url": "https://cn.dataone.org/cn/v2/query/solr/?q=id:*knb-lter-and*%20AND%20formatType:METADATA",
+      "accessed": "2026-12-07"
+    },
+    {
+      "fact": "TV010 entity 1 note",
+      "value": "'Data into this table was discontinued in 2010. Master treeid data and spatial coordinates are stored in TP001.'",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TV010",
+      "accessed": "2026-12-07"
+    },
+    {
+      "fact": "TV010 field methods",
+      "value": "'The stands are surveyed into 25 X 25 slope corrected subplots marked with permanent stakes. All trees greater than the minimum size (usually 5 cm dbh) are tagged, diametered, vigor coded, and mapped. The mapping is done using a 5 X 5 m grid formed with string as a guide. See attached sheet for details.' The attached sheet is not on the page",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TV010",
+      "accessed": "2026-12-07"
+    },
+    {
+      "fact": "TP001 entity 14",
+      "value": "'Spatial data for Individual tree position', marked 'Data not online'; attributes TREEID, YEAR, REFERENCE, DISTANCE, DIRECTION, XCOORD and YCOORD 'within stand', XUTM and YUTM 'within stand', SAMPLEDATE",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TP001&entnum=14",
+      "accessed": "2026-12-07"
+    },
+    {
+      "fact": "TP001 coverage",
+      "value": "'common data for Permanent vegetation plots in the Pacific Northwest (TV010), Watershed 2 and Hagan (TP091), Watersheds 6 and 7 (TP114) and Watersheds 8 and 9 (TP115)'",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=TP001",
+      "accessed": "2026-12-07"
+    },
+    {
+      "fact": "Older-site data link",
+      "value": "One older-site data link was requested before the declaration (TP001 entity 12); it answered with the catalogue index, not a table. No other older-site data link was tested",
+      "url": "https://andlter.forestry.oregonstate.edu/data/default.aspx?datapage=ascii_data&entnum=12&dbcode=TP001",
+      "accessed": "2026-12-07"
+    },
+    {
+      "fact": "LiDAR acquisitions over Lookout Creek",
+      "value": "'Lidar acquisitions covering all or part of the Lookout Creek watershed were conducted in 2008, 2011, 2014, 2016, 2020, 2021, 2023, and 2024. Data for 2008-2021 are currently available. Access to the raw data (very large files) can be arranged by contacting the Information Managers.' Derived rasters are at the USDA Forest Service Research Data Archive (RDS-2026-0065, -0066, -0067)",
+      "url": "https://andrewsforest.oregonstate.edu/data/maps-and-aerial-imagery",
+      "accessed": "2026-12-07"
+    },
+    {
+      "fact": "GI010 point clouds",
+      "value": "'Raster data files are available on-line. Raw data clouds are available by contacting' the information manager; 'you will have to provide a portable disk drive' and 'a short proposal of your intended use'",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/GI010",
+      "accessed": "2026-12-07"
+    },
+    {
+      "fact": "GI010 sensor and design density",
+      "value": "Leica ALS50 Phase II, scan angle up to 14 degrees either side of nadir, pulse rate designed for an average native density of 8 points per m2, side-lap at least 50%, flown 10 and 11 August 2008, NAVD88 heights from Geoid03",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/GI010",
+      "accessed": "2026-12-07"
+    },
+    {
+      "fact": "GI011 sensor, design density and coverage",
+      "value": "Leica ALS60 Phase II at 105 kHz, 900 m above ground, up to 14 degrees either side of nadir, designed for an average native pulse density of 8 pulses per m2, flown 27 and 28 October and 1 November 2011; the raw point cloud is on request; 'The coverage of this area is only for the Upper Blue River watershed'",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/GI011",
+      "accessed": "2026-12-07"
+    },
+    {
+      "fact": "GI013 time series",
+      "value": "Flights of 2008, 2011, 2014, 2016, 2020 and 2021 reprojected to UTM 10 with rasters derived by one workflow; access constraint cites a Research Data Archive DOI",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=GI013",
+      "accessed": "2026-12-07"
+    },
+    {
+      "fact": "Andrews Forest extent and elevation",
+      "value": "'covers the entire 15,800-acre (6400-ha) drainage basin of Lookout Creek. Elevation ranges from 1350 to 5340 feet (410 to 1630 m)'",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TP073",
+      "accessed": "2026-12-07"
+    },
+    {
+      "fact": "Primary Meteorological Station",
+      "value": "Primary Meteorological Station at 122.255941 W, 44.211893 N, 436 m",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/MS001",
+      "accessed": "2026-12-07"
+    },
+    {
+      "fact": "Administrative boundary bounds",
+      "value": "W -122.260544, E -122.099675, N 44.282118, S 44.197854",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/GI006",
+      "accessed": "2026-12-07"
+    },
+    {
+      "fact": "Forest dynamics plots page",
+      "value": "The request reported HTTP 403 at the time (the status was printed, not logged; no headers were kept); the saved body is an error template reading 'Temporary service interruption'. No record of the forest dynamics plots was found in the Andrews catalogue",
+      "url": "https://forestgeo.si.edu/sites/usa/andrews",
+      "accessed": "2026-12-07"
+    },
+    {
+      "fact": "EDI identifiers absent from the current catalogue",
+      "value": "Six identifiers, all titled in the DataONE search: experimental watershed boundaries and gaging station locations (3239), a visitor survey (5371, older-site SS003), an arts and humanities record (5373, older-site SS005), the Discovery Trail record (5420, older-site SS006), a vegetation-history classification (94048, the title of current TP119, whose package is 4048) and an air-quality sensor (12197). None holds trees; none is the dynamics plots",
+      "url": "https://cn.dataone.org/cn/v2/query/solr/?q=id:*knb-lter-and*%20AND%20formatType:METADATA",
+      "accessed": "2026-12-07"
+    },
+    {
+      "fact": "2016 McKenzie River start date",
+      "value": "NOAA's InPort record gives a start date of 2015-05-28 and text 'between May 28 and June 21 of 2016'; the DOGAMI record gives 28 May to 21 June 2016",
+      "url": "https://www.fisheries.noaa.gov/inport/item/49949",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "read_before_declaration": [
+    {
+      "path": "catalogue/pasta_ids.txt",
+      "url": "https://pasta.lternet.edu/package/eml/knb-lter-and",
+      "saved": true,
+      "bytes": 167,
+      "sha256": "b795f810313e900af6bd8a2eda9fb279b6c597928053331ac7b3b729259b925e",
+      "modified_utc": "2026-12-07T17:01:01Z"
+    },
+    {
+      "path": "catalogue/pasta_search_and.xml",
+      "url": "https://pasta.lternet.edu/package/search/eml?defType=edismax&q=*&fq=scope:knb-lter-and&fl=packageid,title,pubdate,doi,begindate,enddate&rows=1000",
+      "saved": true,
+      "bytes": 159,
+      "sha256": "1573b2e3ba40f9e7039c81fb60f3d0219500bdd1ab08b5bdddd68d5831da166a",
+      "modified_utc": "2026-12-07T17:01:06Z"
+    },
+    {
+      "path": "scratch/p1.txt",
+      "url": "https://pasta.lternet.edu/package/eml/knb-lter-and/2742 (default client name)",
+      "saved": true,
+      "bytes": 165,
+      "sha256": "212b83a3daf7429785f2c1640293c2777495ba656834f891b4cdd9ea97f4b2ae",
+      "modified_utc": "2026-12-07T17:01:27Z"
+    },
+    {
+      "path": "scratch/p2.txt",
+      "url": "https://pasta.lternet.edu/package/eml/knb-lter-and/2742 (browser client name)",
+      "saved": true,
+      "bytes": 165,
+      "sha256": "abaac28f91efc874375a08093be59f5e737d02be971f65ceada958b988d3cb99",
+      "modified_utc": "2026-12-07T17:01:27Z"
+    },
+    {
+      "path": "scratch/p3.txt",
+      "url": "https://pasta.lternet.edu/package/eml/edi/1",
+      "saved": true,
+      "bytes": 165,
+      "sha256": "66df5fe213400b7120ee75315c940abadf34f05c2b2b38e69483e79ec8ca05fc",
+      "modified_utc": "2026-12-07T17:01:28Z"
+    },
+    {
+      "path": "scratch/pasta_name.txt",
+      "url": "https://pasta.lternet.edu/package/name/eml/knb-lter-and/2742/29",
+      "saved": true,
+      "bytes": 160,
+      "sha256": "14696d408a61b50ceb32bdbe653e54ec6aa2665dc8e12b600e778817c651fb24",
+      "modified_utc": "2026-12-07T17:11:38Z"
+    },
+    {
+      "path": "scratch/edi_search.html",
+      "url": "https://portal.edirepository.org/nis/simpleSearch?defType=edismax&q=andrews+tree&fq=scope:knb-lter-and&rows=10",
+      "saved": true,
+      "bytes": 23559,
+      "sha256": "f44547d8369282baee88891e893e8a3d64f743ca41e3db9e1092a40c65f7bd59",
+      "modified_utc": "2026-12-07T17:01:33Z"
+    },
+    {
+      "path": "scratch/edi_scope_and.html",
+      "url": "https://portal.edirepository.org/nis/scopebrowse?scope=knb-lter-and",
+      "saved": true,
+      "bytes": 19862,
+      "sha256": "516d94a8f80f00c9ce81053f40330d2d08a05d5de9215a9be57ba332a2c63691",
+      "modified_utc": "2026-12-07T17:03:33Z"
+    },
+    {
+      "path": "scratch/edi_ids_and.html",
+      "url": "https://portal.edirepository.org/nis/identifierbrowse?scope=knb-lter-and",
+      "saved": true,
+      "bytes": 34613,
+      "sha256": "6c296181eef22527ed353f33c8967dd41f88d61cd9b84195b5f5494251efa000",
+      "modified_utc": "2026-12-07T17:03:37Z"
+    },
+    {
+      "path": "scratch/edi_map_3239.html",
+      "url": "https://portal.edirepository.org/nis/mapbrowse?scope=knb-lter-and&identifier=3239",
+      "saved": true,
+      "bytes": 16539,
+      "sha256": "d3c6eaa7b1a64d14093fb0d908b8de8756ef2bf197255627d19bec5e9d1328c2",
+      "modified_utc": "2026-12-07T17:03:50Z"
+    },
+    {
+      "path": "scratch/edi_map_5371.html",
+      "url": "https://portal.edirepository.org/nis/mapbrowse?scope=knb-lter-and&identifier=5371",
+      "saved": true,
+      "bytes": 16539,
+      "sha256": "d3c6eaa7b1a64d14093fb0d908b8de8756ef2bf197255627d19bec5e9d1328c2",
+      "modified_utc": "2026-12-07T17:03:51Z"
+    },
+    {
+      "path": "scratch/edi_map_5373.html",
+      "url": "https://portal.edirepository.org/nis/mapbrowse?scope=knb-lter-and&identifier=5373",
+      "saved": true,
+      "bytes": 16539,
+      "sha256": "d3c6eaa7b1a64d14093fb0d908b8de8756ef2bf197255627d19bec5e9d1328c2",
+      "modified_utc": "2026-12-07T17:03:52Z"
+    },
+    {
+      "path": "scratch/edi_map_5420.html",
+      "url": "https://portal.edirepository.org/nis/mapbrowse?scope=knb-lter-and&identifier=5420",
+      "saved": true,
+      "bytes": 16539,
+      "sha256": "d3c6eaa7b1a64d14093fb0d908b8de8756ef2bf197255627d19bec5e9d1328c2",
+      "modified_utc": "2026-12-07T17:03:53Z"
+    },
+    {
+      "path": "scratch/edi_map_12197.html",
+      "url": "https://portal.edirepository.org/nis/mapbrowse?scope=knb-lter-and&identifier=12197",
+      "saved": true,
+      "bytes": 16539,
+      "sha256": "d3c6eaa7b1a64d14093fb0d908b8de8756ef2bf197255627d19bec5e9d1328c2",
+      "modified_utc": "2026-12-07T17:03:54Z"
+    },
+    {
+      "path": "scratch/edi_map_94048.html",
+      "url": "https://portal.edirepository.org/nis/mapbrowse?scope=knb-lter-and&identifier=94048",
+      "saved": true,
+      "bytes": 16539,
+      "sha256": "d3c6eaa7b1a64d14093fb0d908b8de8756ef2bf197255627d19bec5e9d1328c2",
+      "modified_utc": "2026-12-07T17:03:55Z"
+    },
+    {
+      "path": "scratch/edi_map_2742.html",
+      "url": "https://portal.edirepository.org/nis/mapbrowse?packageid=knb-lter-and.2742.29",
+      "saved": true,
+      "bytes": 16539,
+      "sha256": "d3c6eaa7b1a64d14093fb0d908b8de8756ef2bf197255627d19bec5e9d1328c2",
+      "modified_utc": "2026-12-07T17:11:37Z"
+    },
+    {
+      "path": "scratch/hja_catalog.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog",
+      "saved": true,
+      "bytes": 351749,
+      "sha256": "9d03f5fc040bc2b0cbe066ff08c88a88c3449c608f4acf4415a6f87eda1a2e5d",
+      "modified_utc": "2026-12-07T17:01:43Z"
+    },
+    {
+      "path": "scratch/TV010.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TV010",
+      "saved": true,
+      "bytes": 982118,
+      "sha256": "d4980616336448ddc65f8b74398b74bf45f0b2c6850bb0218237a857745bdad9",
+      "modified_utc": "2026-12-07T17:02:13Z"
+    },
+    {
+      "path": "catalogue/meta/TV010_metadata.txt",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/TV010/metadata-document",
+      "saved": true,
+      "bytes": 210106,
+      "sha256": "1ec51beb5569a91d613b5a2e162f8098739baa6b917dd8ac3549cb0460f4487a",
+      "modified_utc": "2026-12-07T17:02:24Z"
+    },
+    {
+      "path": "scratch/hja_edi_catalog.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/andrews-edi-data-catalog",
+      "saved": true,
+      "bytes": 76777,
+      "sha256": "c4d42e04f67504fdb485ba1e68c730e5cdbaef48762e3c417de0e922af4e5e60",
+      "modified_utc": "2026-12-07T17:03:26Z"
+    },
+    {
+      "path": "scratch/hja_EDI3239.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/EDI3239",
+      "saved": true,
+      "bytes": 76639,
+      "sha256": "7b92db681c90f6506a34bcd73fdbecd9fba01f12c0a64188b86a34392e5cae56",
+      "modified_utc": "2026-12-07T17:05:16Z"
+    },
+    {
+      "path": "scratch/hja_EDI5371.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/EDI5371",
+      "saved": true,
+      "bytes": 76639,
+      "sha256": "a184d7150d6fd5fb74609f3320161a5e48d2577ca45e83278defeea5f88cd001",
+      "modified_utc": "2026-12-07T17:05:18Z"
+    },
+    {
+      "path": "scratch/hja_EDI5373.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/EDI5373",
+      "saved": true,
+      "bytes": 76639,
+      "sha256": "5016a1d8e2f917be21a7ee61320af74a164d5f960f066564d72ba056a3ea130e",
+      "modified_utc": "2026-12-07T17:05:19Z"
+    },
+    {
+      "path": "scratch/hja_EDI5420.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/EDI5420",
+      "saved": true,
+      "bytes": 76639,
+      "sha256": "5167e089995884655fc2d5430b063302b2476e3647e466bf6c13bfec4b6d4a21",
+      "modified_utc": "2026-12-07T17:05:21Z"
+    },
+    {
+      "path": "scratch/hja_EDI12197.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/EDI12197",
+      "saved": true,
+      "bytes": 76640,
+      "sha256": "defc76fc169a64af3f9f2ebc9409c0036b5a7540278a5045243c2141f8f6bbef",
+      "modified_utc": "2026-12-07T17:05:22Z"
+    },
+    {
+      "path": "scratch/hja_EDI94048.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/EDI94048",
+      "saved": true,
+      "bytes": 76640,
+      "sha256": "68f69dd31d35e7312c3d8870a50c74af235a2d9a18962b68b5f6b0e43b07b788",
+      "modified_utc": "2026-12-07T17:05:24Z"
+    },
+    {
+      "path": "scratch/old_TP001.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=TP001",
+      "saved": true,
+      "bytes": 40224,
+      "sha256": "eb5f44b5e833b38c87429e6af3c57fb0cf8cc3fdbdfafd81c063542937549005",
+      "modified_utc": "2026-12-07T17:05:46Z"
+    },
+    {
+      "path": "scratch/legacy_index.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/",
+      "saved": true,
+      "bytes": 44408,
+      "sha256": "802c806a514a62f9d8edf1a7e87d1f54ab3350c83cc892fa78edb754d00a4924",
+      "modified_utc": "2026-12-07T17:06:05Z"
+    },
+    {
+      "path": "scratch/legacy_try.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/catalog.aspx (last of four trial addresses; the others were overwritten)",
+      "saved": true,
+      "bytes": 3764,
+      "sha256": "15ab7ec7ffba56fae67824daf600e406766013dbf5b4809bcc7e33af4bdadb66",
+      "modified_utc": "2026-12-07T17:05:58Z"
+    },
+    {
+      "path": "scratch/legacy/AD021.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=AD021",
+      "saved": true,
+      "bytes": 27132,
+      "sha256": "f9dac063efe03525181f8d8e163c36e9b14d6d232a2f081d01a2bd79a7c7a98b",
+      "modified_utc": "2026-12-07T17:06:12Z"
+    },
+    {
+      "path": "scratch/legacy/CF023.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=CF023",
+      "saved": true,
+      "bytes": 24571,
+      "sha256": "3a37f574265345781e6068a512170f5d276e51628ef0c5821a7e1a3fbc2e310a",
+      "modified_utc": "2026-12-07T17:06:15Z"
+    },
+    {
+      "path": "scratch/legacy/GI013.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=GI013",
+      "saved": true,
+      "bytes": 25231,
+      "sha256": "30c4bbf2a25bcb77916a244c3e609def8e24d80b9b9d15c5c02609e6e24d7b19",
+      "modified_utc": "2026-12-07T17:06:18Z"
+    },
+    {
+      "path": "scratch/legacy/HF007.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=HF007",
+      "saved": true,
+      "bytes": 26436,
+      "sha256": "55a1a7a8e4f6910d63e64b8f56190f8125a087cfb4339311f5cc1b7b27381566",
+      "modified_utc": "2026-12-07T17:06:21Z"
+    },
+    {
+      "path": "scratch/legacy/HF030.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=HF030",
+      "saved": true,
+      "bytes": 31413,
+      "sha256": "aa0bf95d7715b5c3a2ff30731bad32f4e8239d560dba2fcc295cd7acce7b5338",
+      "modified_utc": "2026-12-07T17:06:24Z"
+    },
+    {
+      "path": "scratch/legacy/MV001.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=MV001",
+      "saved": true,
+      "bytes": 32562,
+      "sha256": "f816ad5bc520dfbbb31f419ea9351bb24171c6d5af35d4d141cf6b43aa17d097",
+      "modified_utc": "2026-12-07T17:06:28Z"
+    },
+    {
+      "path": "scratch/legacy/MV010.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=MV010",
+      "saved": true,
+      "bytes": 26516,
+      "sha256": "77f5d195d2cba6049a36af0cbb330c7a74c218a88f02a1c31e1af142e2294a11",
+      "modified_utc": "2026-12-07T17:06:31Z"
+    },
+    {
+      "path": "scratch/legacy/SA037.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=SA037",
+      "saved": true,
+      "bytes": 28031,
+      "sha256": "9735d13af550e1198cc36c25d91b33cbc2f7d9ce860357bc6a1db0dd440f182b",
+      "modified_utc": "2026-12-07T17:06:34Z"
+    },
+    {
+      "path": "scratch/legacy/SS003.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=SS003",
+      "saved": true,
+      "bytes": 28651,
+      "sha256": "331e5fd3d82945455e84c6050de3048b3bc0f3a39cd8773560c46fbef43a3b8b",
+      "modified_utc": "2026-12-07T17:06:37Z"
+    },
+    {
+      "path": "scratch/legacy/SS005.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=SS005",
+      "saved": true,
+      "bytes": 32715,
+      "sha256": "729bf095c453f1b0a6f64edb9dd0c27adc779a31d5b5bff5145c9880c071f3e9",
+      "modified_utc": "2026-12-07T17:06:40Z"
+    },
+    {
+      "path": "scratch/legacy/SS006.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=SS006",
+      "saved": true,
+      "bytes": 31265,
+      "sha256": "691ec96815a92500aeb2186c83042a89769e527e5c0ad8e08dfef64960b21735",
+      "modified_utc": "2026-12-07T17:06:43Z"
+    },
+    {
+      "path": "scratch/legacy/TP091.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=TP091",
+      "saved": true,
+      "bytes": 34795,
+      "sha256": "3923c0ffc1dc77d32e67f6439de8ccb3b92a054abae98347cdedf5375e6df811",
+      "modified_utc": "2026-12-07T17:06:47Z"
+    },
+    {
+      "path": "scratch/legacy/TP110.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=TP110",
+      "saved": true,
+      "bytes": 30703,
+      "sha256": "a6cb74339d6c4d07160030707fe1b1d8c787c63831bd27b7adcb591485986f6f",
+      "modified_utc": "2026-12-07T17:06:50Z"
+    },
+    {
+      "path": "scratch/legacy/TV025.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=TV025",
+      "saved": true,
+      "bytes": 35857,
+      "sha256": "cf7c6bf9b0fbb7f784dd30ac75a7b8044c5b12d3dcb292b8c01bbabf5277b0eb",
+      "modified_utc": "2026-12-07T17:06:53Z"
+    },
+    {
+      "path": "scratch/legacy/TV033.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=TV033",
+      "saved": true,
+      "bytes": 29170,
+      "sha256": "c93f0dab27fffaf7ee629a5627bf22ccbd829e8cf6f972347bb8b473714196b2",
+      "modified_utc": "2026-12-07T17:06:56Z"
+    },
+    {
+      "path": "scratch/legacy/UI001.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=UI001",
+      "saved": true,
+      "bytes": 29334,
+      "sha256": "188cd60f397f982d66dceb7173b375d0341fae054aa1d4ac80651a60fa167ad2",
+      "modified_utc": "2026-12-07T17:06:59Z"
+    },
+    {
+      "path": "scratch/legacy/UL001.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=UL001",
+      "saved": true,
+      "bytes": 27225,
+      "sha256": "5cd2a03fd24292403201389bebdab608d65c4f437bb75062e68fd66f951f2c13",
+      "modified_utc": "2026-12-07T17:07:03Z"
+    },
+    {
+      "path": "scratch/legacy_TV010.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/abstract.aspx?dbcode=TV010",
+      "saved": true,
+      "bytes": 44566,
+      "sha256": "9888206b901febf0729430bc22cf67f8ff9b54ccd50c47705b7ba494ca9c41c0",
+      "modified_utc": "2026-12-07T17:10:41Z"
+    },
+    {
+      "path": "scratch/legacy_TP001_ent14.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/attributes.aspx?dbcode=TP001&entnum=14",
+      "saved": true,
+      "bytes": 28372,
+      "sha256": "1bee512b0cf815d18e2bb6af0c736fc69041a1a351dccd3c4b1cfed7d8e92141",
+      "modified_utc": "2026-12-07T17:10:48Z"
+    },
+    {
+      "path": "scratch/legacy_dl_test.html",
+      "url": "https://andlter.forestry.oregonstate.edu/data/default.aspx?datapage=ascii_data&entnum=12&dbcode=TP001",
+      "saved": true,
+      "bytes": 44471,
+      "sha256": "01cc94dd391f39e867e93832b4f743dc22c3f6f644f58fe3e4f82645c92c234c",
+      "modified_utc": "2026-12-07T17:11:05Z"
+    },
+    {
+      "path": "scratch/GI010.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/GI010",
+      "saved": true,
+      "bytes": 136812,
+      "sha256": "3dba6262237ab3a922b75ed3ecea8ac7d606e494aad078c4701b5d360bde19a3",
+      "modified_utc": "2026-12-07T17:07:24Z"
+    },
+    {
+      "path": "scratch/GI011.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/GI011",
+      "saved": true,
+      "bytes": 132693,
+      "sha256": "48ebdcadba7efb3c5d024192e70cdabeac4bac5a803752d496b92e619a2b0854",
+      "modified_utc": "2026-12-07T17:07:26Z"
+    },
+    {
+      "path": "scratch/GI006.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/GI006",
+      "saved": true,
+      "bytes": 108830,
+      "sha256": "af3b6538dac82616d145464bdcd2a294f0850c92ba35a0d90df1fb6f87122ffa",
+      "modified_utc": "2026-12-07T17:13:11Z"
+    },
+    {
+      "path": "scratch/MS001.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/datacatalog/MS001",
+      "saved": true,
+      "bytes": 1100466,
+      "sha256": "7ead08a9f59357ae103733ee1427fed84b195835c498f195ba438661ca9498c0",
+      "modified_utc": "2026-12-07T17:12:10Z"
+    },
+    {
+      "path": "scratch/maps_aerial.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/maps-and-aerial-imagery",
+      "saved": true,
+      "bytes": 87125,
+      "sha256": "11f3fa3254be686270b9ec28338430845ff21b2dfcbaf713a5763add20aa29bb",
+      "modified_utc": "2026-12-07T17:07:46Z"
+    },
+    {
+      "path": "scratch/location.html",
+      "url": "https://andrewsforest.oregonstate.edu/about-forest/location-directions",
+      "saved": true,
+      "bytes": 74891,
+      "sha256": "3f43015983d152a51dada948bbbf609db99266c6a9f94e5ae075d63355c6c6e1",
+      "modified_utc": "2026-12-07T17:12:19Z"
+    },
+    {
+      "path": "scratch/reg_form.html",
+      "url": "https://andrewsforest.oregonstate.edu/data/data-user-registration-form (page only; its download parameter is omitted here and was never requested on its own)",
+      "saved": true,
+      "bytes": 78687,
+      "sha256": "6f2d907ed25e0380570b07c3a4cecfee6e471613d5a08bc3086d20f17d76fdec",
+      "modified_utc": "2026-12-07T17:10:16Z"
+    },
+    {
+      "path": "scratch/forestgeo_andrews.html",
+      "url": "https://forestgeo.si.edu/sites/usa/andrews",
+      "saved": true,
+      "bytes": 24705,
+      "sha256": "98a2e91fd3eeed8094eca5d1f89cc54079b57baa5e7df15833cd6fc15f21e3be",
+      "modified_utc": "2026-12-07T17:13:02Z"
+    },
+    {
+      "path": "scratch/rds_0065.html",
+      "url": "https://doi.org/10.2737/RDS-2026-0065",
+      "saved": true,
+      "bytes": 1484,
+      "sha256": "30db7af72c9372a96200dda373a4bdfc5809c499fd51707aeac65aa7c04c3c3d",
+      "modified_utc": "2026-12-07T17:13:18Z"
+    },
+    {
+      "path": "scratch/d1_and.json",
+      "url": "https://cn.dataone.org/cn/v2/query/solr/?q=id:knb-lter-and.*&fl=id,title,dateUploaded,obsoletedBy&rows=2000&wt=json",
+      "saved": true,
+      "bytes": 22959,
+      "sha256": "6ba88564856d901948e7fecf747f7c781f6d0d61550e58526f765461b8bd056d",
+      "modified_utc": "2026-12-07T17:04:06Z"
+    },
+    {
+      "path": "scratch/d1_and2.json",
+      "url": "https://cn.dataone.org/cn/v2/query/solr/?q=id:*knb-lter-and* AND formatType:METADATA&fl=id,title,dateUploaded,obsoletedBy,datasource&rows=3000&wt=json",
+      "saved": true,
+      "bytes": 143158,
+      "sha256": "0b7cebcf66147342a9d7782d1781c4840f2cafc33b0c21966480f57b2a638a89",
+      "modified_utc": "2026-12-07T17:04:20Z"
+    },
+    {
+      "path": "scratch/d1_tv010.json",
+      "url": "https://cn.dataone.org/cn/v2/query/solr/?q=resourceMap:*knb-lter-and.2742*",
+      "saved": true,
+      "bytes": 343,
+      "sha256": "7f7e3ae4a017191346cc7c2aee566715139a56d8bfe62ea9a8fba25655853561",
+      "modified_utc": "2026-12-07T17:10:27Z"
+    },
+    {
+      "path": "scratch/d1_tv010b.json",
+      "url": "https://cn.dataone.org/cn/v2/query/solr/?q=isDocumentedBy:\"knb-lter-and.2742.7\" OR documents:\"knb-lter-and.2742.7\" OR id:\"knb-lter-and.2742.7\"",
+      "saved": true,
+      "bytes": 713,
+      "sha256": "eb1044fb403a9fe92c5b46c6551a85b2dd9c608b72f9de530f70c152c2b6cd78",
+      "modified_utc": "2026-12-07T17:10:34Z"
+    },
+    {
+      "path": "catalogue/meta/dataone_knb-lter-and.2742.7.xml",
+      "url": "https://cn.dataone.org/cn/v2/object/knb-lter-and.2742.7",
+      "saved": true,
+      "bytes": 509388,
+      "sha256": "fd4193ff3951e5ef610c88a6f987ce36930983f6a4c3cc44978c68438ebee3d6",
+      "modified_utc": "2026-12-07T17:14:15Z"
+    },
+    {
+      "path": "scratch/dc_3239.json",
+      "url": "https://api.datacite.org/dois?query=\"knb-lter-and.3239\"&page[size]=5",
+      "saved": true,
+      "bytes": 151,
+      "sha256": "23756d6a624ec61c18c662ca381e40e58f06e1e3e7bbefc76f679624b30a24a7",
+      "modified_utc": "2026-12-07T17:04:32Z"
+    },
+    {
+      "path": "scratch/dc_5371.json",
+      "url": "https://api.datacite.org/dois?query=\"knb-lter-and.5371\"&page[size]=5",
+      "saved": true,
+      "bytes": 151,
+      "sha256": "7a43827446cc79c34e09c2c5eacf2c5bec0138d1908e086529d5dbea369cdaf2",
+      "modified_utc": "2026-12-07T17:04:33Z"
+    },
+    {
+      "path": "scratch/dc_5373.json",
+      "url": "https://api.datacite.org/dois?query=\"knb-lter-and.5373\"&page[size]=5",
+      "saved": true,
+      "bytes": 151,
+      "sha256": "93bd8a2a47f83bbaa9b0eee4dadcc25fb88744fc8b846a9cd1bc1c1fefe9952f",
+      "modified_utc": "2026-12-07T17:04:33Z"
+    },
+    {
+      "path": "scratch/dc_5420.json",
+      "url": "https://api.datacite.org/dois?query=\"knb-lter-and.5420\"&page[size]=5",
+      "saved": true,
+      "bytes": 151,
+      "sha256": "3b4ecb49428c3d4ca35639af569821a724d6f808f4fdf086b44f12c11bded90f",
+      "modified_utc": "2026-12-07T17:04:34Z"
+    },
+    {
+      "path": "scratch/dc_12197.json",
+      "url": "https://api.datacite.org/dois?query=\"knb-lter-and.12197\"&page[size]=5",
+      "saved": true,
+      "bytes": 152,
+      "sha256": "82e52e9552286f3970be92e8e3f6f49fc9f6e0127839eb89df7540768ec66800",
+      "modified_utc": "2026-12-07T17:04:35Z"
+    },
+    {
+      "path": "scratch/dc_94048.json",
+      "url": "https://api.datacite.org/dois?query=\"knb-lter-and.94048\"&page[size]=5",
+      "saved": true,
+      "bytes": 152,
+      "sha256": "77439cc63d2210caa5011ff4adede1cdaeb33dda5c30d0df73a394d3229d2acd",
+      "modified_utc": "2026-12-07T17:04:35Z"
+    },
+    {
+      "path": "scratch/dc_tv010.json",
+      "url": "https://api.datacite.org/dois?query=knb-lter-and.2742&page[size]=3",
+      "saved": true,
+      "bytes": 145,
+      "sha256": "6c177a8b09be460733a510c62d026417c598b90fae5c1d7bf653f1550b2fdabc",
+      "modified_utc": "2026-12-07T17:04:40Z"
+    },
+    {
+      "path": "scratch/dc_and.json",
+      "url": "https://api.datacite.org/dois?query=publisher:\"Environmental Data Initiative\" AND titles.title:Andrews&page[size]=1000",
+      "saved": true,
+      "bytes": 1849949,
+      "sha256": "687eee04aee1437156a8ce6816b1a82c6c37e71216b1edab9b41eada95473de0",
+      "modified_utc": "2026-12-07T17:04:43Z"
+    },
+    {
+      "path": "scratch/dcu_2742.json",
+      "url": "https://api.datacite.org/dois?query=url:*knb-lter-and.2742.*&page[size]=50",
+      "saved": true,
+      "bytes": 159,
+      "sha256": "aaf95b2023236d0423d174af345e7430cb09016e92224ea65a05011b737cb3bb",
+      "modified_utc": "2026-12-07T17:04:50Z"
+    },
+    {
+      "path": "scratch/dcu_3239.json",
+      "url": "https://api.datacite.org/dois?query=url:*knb-lter-and.3239.*&page[size]=50",
+      "saved": true,
+      "bytes": 159,
+      "sha256": "f9cf9f6ebf8a01b892ee9b7f6d69db0cfe001752a4aff95c461af60552641a71",
+      "modified_utc": "2026-12-07T17:04:51Z"
+    },
+    {
+      "path": "scratch/dcu_5371.json",
+      "url": "https://api.datacite.org/dois?query=url:*knb-lter-and.5371.*&page[size]=50",
+      "saved": true,
+      "bytes": 159,
+      "sha256": "782b0c9d164f1d31fc60fe2acaad924f859c5cacbeb23a9fd13e0868803e3102",
+      "modified_utc": "2026-12-07T17:04:53Z"
+    },
+    {
+      "path": "scratch/dcu_5373.json",
+      "url": "https://api.datacite.org/dois?query=url:*knb-lter-and.5373.*&page[size]=50",
+      "saved": true,
+      "bytes": 159,
+      "sha256": "4203c8e1af96a0824d6bfc71fdc4dddb595e1ff755b9d0d68f766083fb550af6",
+      "modified_utc": "2026-12-07T17:04:55Z"
+    },
+    {
+      "path": "scratch/dcu_5420.json",
+      "url": "https://api.datacite.org/dois?query=url:*knb-lter-and.5420.*&page[size]=50",
+      "saved": true,
+      "bytes": 159,
+      "sha256": "f870850c9af55658009a71260c651cd3c82918e75f5f2957e8b9073d9774a784",
+      "modified_utc": "2026-12-07T17:04:56Z"
+    },
+    {
+      "path": "scratch/dcu_12197.json",
+      "url": "https://api.datacite.org/dois?query=url:*knb-lter-and.12197.*&page[size]=50",
+      "saved": true,
+      "bytes": 160,
+      "sha256": "97b523001cab9363343af7af675bb63ce7bcf6dc0f0aafbd0dda9f87e4d6bfc2",
+      "modified_utc": "2026-12-07T17:04:58Z"
+    },
+    {
+      "path": "scratch/dcu_94048.json",
+      "url": "https://api.datacite.org/dois?query=url:*knb-lter-and.94048.*&page[size]=50",
+      "saved": true,
+      "bytes": 160,
+      "sha256": "8cd7109ac79ca1cc8e94fb56d2f0a8492bd65300ba3919185af50a407cc8af4c",
+      "modified_utc": "2026-12-07T17:04:59Z"
+    },
+    {
+      "path": "scratch/wesm_hja.json",
+      "url": "https://index.nationalmap.gov/arcgis/rest/services/3DEPElevationIndex/MapServer/8/query (envelope -122.28,44.19,-122.09,44.29)",
+      "saved": true,
+      "bytes": 2515,
+      "sha256": "85de1bc179a6eaa26824a108939f099351bfdf74f5fe1dbe7e3056f51d5f43e1",
+      "modified_utc": "2026-12-07T17:09:03Z"
+    },
+    {
+      "path": "scratch/dogami_0.json",
+      "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DOGAMI_Lidar_Project_Status/MapServer/0/query (same envelope)",
+      "saved": true,
+      "bytes": 524,
+      "sha256": "e02fd50cae9b447660e76704829747b90afd28f61625f06a5f5ac41fc2900080",
+      "modified_utc": "2026-12-07T17:09:13Z"
+    },
+    {
+      "path": "scratch/dogami_1.json",
+      "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DOGAMI_Lidar_Project_Status/MapServer/1/query (same envelope)",
+      "saved": true,
+      "bytes": 5687,
+      "sha256": "67775b1163432a6c0d84a6e884bf9377ad0c74ff589ebc89a16a6f4fa2727e8e",
+      "modified_utc": "2026-12-07T17:09:14Z"
+    },
+    {
+      "path": "scratch/dogami_2.json",
+      "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DOGAMI_Lidar_Project_Status/MapServer/2/query (same envelope)",
+      "saved": true,
+      "bytes": 6055,
+      "sha256": "63099005ab78c6b644e203fa67707e85cd535a12a976e84f72ffcb319317bd04",
+      "modified_utc": "2026-12-07T17:09:16Z"
+    },
+    {
+      "path": "scratch/dogami_3.json",
+      "url": "https://gis.dogami.oregon.gov/arcgis/rest/services/lidar/DOGAMI_Lidar_Project_Status/MapServer/3/query (same envelope)",
+      "saved": true,
+      "bytes": 851,
+      "sha256": "5d347cc06ca0c5bbd5a2b16a59d2942088d86385e06ea8e99b314eeb9797fe3c",
+      "modified_utc": "2026-12-07T17:09:17Z"
+    },
+    {
+      "path": "scratch/noaa_dav.json",
+      "url": "https://coast.noaa.gov/arcgis/rest/services/DAV/DAV_footprints/MapServer/0/query (same envelope)",
+      "saved": true,
+      "bytes": 2206,
+      "sha256": "19b02db6a1f6ca9af09f9e9eabcfab05f354010455eec97bb65f157bc079f195",
+      "modified_utc": "2026-12-07T17:09:29Z"
+    },
+    {
+      "path": "scratch/s3_1078.xml",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com?list-type=2&prefix=laz/geoid18/1078/&max-keys=1000",
+      "saved": true,
+      "bytes": 342878,
+      "sha256": "d63dc833c48c6e3809a910ddf14ccb4ea9a91e2d2fa327991e87d0084ed087b0",
+      "modified_utc": "2026-12-07T17:13:31Z"
+    },
+    {
+      "path": "scratch/s3_8788.xml",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com?list-type=2&prefix=laz/geoid18/8788/&max-keys=1000",
+      "saved": true,
+      "bytes": 176564,
+      "sha256": "57c8ea2518ae97581d419903e970c07cda60aa0df69e5c122c00b89b987cdf44",
+      "modified_utc": "2026-12-07T17:13:32Z"
+    },
+    {
+      "path": "scratch/s3_8866.xml",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com?list-type=2&prefix=laz/geoid18/8866/&max-keys=1000",
+      "saved": true,
+      "bytes": 327800,
+      "sha256": "60637a16aa402a2a320bae16d68d60cda122d4026ec534555fc1220560a1cdb5",
+      "modified_utc": "2026-12-07T17:13:34Z"
+    },
+    {
+      "path": "scratch/s3_6317.xml",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com?list-type=2&prefix=laz/geoid18/6317/&max-keys=1000",
+      "saved": true,
+      "bytes": 188745,
+      "sha256": "7a95d542ea7c38609fd047b289d7ff0c8feb74e3feb1a5e5bed5aed974898abb",
+      "modified_utc": "2026-12-07T17:13:35Z"
+    },
+    {
+      "path": "scratch/s3_8941.xml",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com?list-type=2&prefix=laz/geoid18/8941/&max-keys=1000",
+      "saved": true,
+      "bytes": 356723,
+      "sha256": "2afa7b74ba07b32923bbebeb44ca45aab43277825e04004b6759d828a3830d6d",
+      "modified_utc": "2026-12-07T17:13:37Z"
+    },
+    {
+      "path": "scratch/s3_9716.xml",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com?list-type=2&prefix=laz/geoid18/9716/&max-keys=1000",
+      "saved": true,
+      "bytes": 347906,
+      "sha256": "0b1b1431c5dd6eed3c99a22df067e317ac69acf9ae5ca8a4b9d0a8c0bc6aae9f",
+      "modified_utc": "2026-12-07T17:13:38Z"
+    },
+    {
+      "path": "scratch/s3_9535.xml",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com?list-type=2&prefix=laz/geoid18/9535/&max-keys=1000",
+      "saved": true,
+      "bytes": 274,
+      "sha256": "7ba4c0cc7a53d30806374a8f5f60b4df9b2ec62e19f0b50d313b7e3587fc2f09",
+      "modified_utc": "2026-12-07T17:13:39Z"
+    },
+    {
+      "path": null,
+      "url": "Web searches (search engine) for knb-lter-and.12197, .3239, .5371, .5373, .5420, .94048 and for the Andrews forest dynamics plots",
+      "saved": false
+    },
+    {
+      "path": null,
+      "url": "Search-engine extraction of https://forestgeo.si.edu/sites/usa/andrews (failed) and of https://www.fs.usda.gov/rds/archive/catalog/RDS-2026-0065",
+      "saved": false
+    },
+    {
+      "path": null,
+      "url": "A web fetch of https://forestgeo.si.edu/sites/usa/andrews (HTTP 403)",
+      "saved": false
+    },
+    {
+      "path": null,
+      "url": "The header (HEAD) of the TV010 entity 7 download link, which redirected to the registration form",
+      "saved": false
+    },
+    {
+      "path": null,
+      "url": "ogrinfo reads of the NOAA 6317 tile index: its schema and the tiles intersecting the box",
+      "saved": false
+    },
+    {
+      "path": null,
+      "url": "Listings of the NOAA tile indexes of 1078, 8866, 8941, 9716 and 9535",
+      "saved": false
+    }
+  ]
+}

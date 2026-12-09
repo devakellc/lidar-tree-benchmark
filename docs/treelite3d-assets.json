@@ -1,0 +1,103 @@
+{
+  "description": "Pinned assets of the TreeLite3D desk stage (results/treelite3d-arm-results.md). scripts/inventory_treelite3d_assets.R checks the commits and files of upstream and third_party_evaluation and the checkpoint files, and stops when one differs; the image and paper entries are a record only. Nothing here was installed, built, loaded or run.",
+  "accessed": "2026-12-07",
+  "client": "Plain HTTPS with the generic user agent research-client; no account, no credentials, no personal details.",
+  "upstream": {
+    "repo": "aldinorizaldy/TreeLite3D",
+    "url": "https://github.com/aldinorizaldy/TreeLite3D",
+    "branch": "main",
+    "commit": "5f5f85cea6e29096bec1e752c8c612b16120d1e7",
+    "commit_date": "2026-11-21T03:21:48Z",
+    "note": "Head of main on the access date. The head on 28 October 2026, the last push the method survey saw, was 0fbd0ee83876f521e6791f0f09f22faf8a6c4244 (2026-10-28T09:51:42Z). The two later commits add species classification in four files; one of them, pointcept/datasets/__init__.py, gained an import of the new module forspecies.py, which the instance tester therefore loads and which imports only NumPy, PyTorch and Pointcept. No other file the inference path loads changed.",
+    "files_note": "Every upstream file the result document cites, at the pinned commit.",
+    "files": [
+      {"path": "LICENSE", "bytes": 1066, "sha256": "33287c1b71d0ce42d2a9d96e4451ef7668362733dc72c11973c3de1181b18153"},
+      {"path": "README.md", "bytes": 4583, "sha256": "db70388255063683beee3dc76ba0eba4cba982870e27ad913f9c92310424b643"},
+      {"path": "configs/trees/TREE-UNIFIED-insseg-pointgroup-v1m1-0-spunet-base copy.py", "bytes": 9362, "sha256": "c07ff2c6d6b0297345f703ab7540858b6a759864aaf9ad6eb9f22865ba8cc84f"},
+      {"path": "libs/pointgroup_ops/setup.py", "bytes": 1834, "sha256": "af4997077032cafeaed18ad911c0fd30130cb150a2c138ca51f830eb98aecc41"},
+      {"path": "libs/pointgroup_ops/src/bfs_cluster.cpp", "bytes": 5173, "sha256": "8e8d3824120329a06fe6cb554e9927d643a5282a01a3256495706971d70c4702"},
+      {"path": "libs/pointops/setup.py", "bytes": 848, "sha256": "7791b9f3045cae584a4d47bf1339369343d7f3e15bc2df92f32f1e1d417e0329"},
+      {"path": "pointcept/datasets/__init__.py", "bytes": 816, "sha256": "6b9de7983f0ad79b7b0becda2d7c4333de7ed22c5e50236a89f9bc0dcfc14d33"},
+      {"path": "pointcept/datasets/forspecies.py", "bytes": 3316, "sha256": "e7a478eded7c103c55d693f5eadd353b59205cfe29d05b3d7c6e534ca95cc048"},
+      {"path": "pointcept/datasets/preprocessing/scannet/scannet_pair/plyfile.py", "bytes": 25589, "sha256": "b6fa09dbdfa4ddb9b00d0673852dc6b7291fbe8f1f1189e4f6e5329528a08094"},
+      {"path": "pointcept/datasets/transform.py", "bytes": 44499, "sha256": "08e9bb9f9960f9264b8f570fbbd164953f64766e419969c0ed14219acb11eec9"},
+      {"path": "pointcept/datasets/trees.py", "bytes": 6551, "sha256": "43e370af0b8537071c1ac8ca01a162688670a20860c76663c01e32e1f03a70cf"},
+      {"path": "pointcept/engines/defaults.py", "bytes": 5496, "sha256": "64a9153fa08dfad57ae39336273d1e91b3f818486b1d563fdc8c2f6d8a0895a3"},
+      {"path": "pointcept/engines/test.py", "bytes": 42560, "sha256": "f08d486e05c3c1102fb8fe80c0ab7278284f9350808d06cf00898fd14da80ee2"},
+      {"path": "pointcept/models/point_group/point_group_v1m1_base_TREE.py", "bytes": 7784, "sha256": "342d05b9aa6989e66a3018eedebc6d7081c2f3172efe2c6ec5f799ce0faa91e2"},
+      {"path": "pointcept/models/sparse_unet/mink_unet.py", "bytes": 12531, "sha256": "03ddf1f158cf9cc3a362bc7869f0662ea211bff338f069c1c1fdfb502c58945e"},
+      {"path": "pointcept/models/sparse_unet/spconv_unet_v1m1_base.py", "bytes": 15525, "sha256": "02ca26281f687b4dd01cc75727a1a8a761b9b010d1b2f00cb9ea3a1905811e11"},
+      {"path": "pointcept/utils/cache.py", "bytes": 1601, "sha256": "c320f94ca818eeef1d0757a1c998af5753c22d89d879de64ffc98191e21f227b"},
+      {"path": "scripts/build_image.sh", "bytes": 2388, "sha256": "2511cf3b22d41ec616e6742d02d77d114f9f71f01ae078a71296b3a6f0d3582e"},
+      {"path": "scripts/test.sh", "bytes": 1337, "sha256": "7d76a1c52be2ba1792882a9403efffef8fa6883f427a16827142e6d8cc312054"},
+      {"path": "tools/test.py", "bytes": 851, "sha256": "c59ceb817b7db737fe7718d6a2a291f05caa49f4e0ae7b8dc2c9a5bfb57bdb78"}
+    ]
+  },
+  "licence": {
+    "code": "The repository's only licence file, LICENSE at the pinned commit, is the MIT text with the line 'Copyright (c) 2023 Pointcept'; GitHub's licence field for the repository reads MIT. No file carries a licence or copyright line of the TreeLite3D authors. Vendored preprocessing files carry their own headers, among them a GPL-3.0 plyfile.py that inference does not load.",
+    "weights": "No statement of terms found. The README links the checkpoint folder without terms, the folder holds only the two checkpoint files, and the paper's code-availability statement says the pretrained models are 'openly available' without naming a licence. Whether the repository's MIT licence extends to files hosted outside it is not stated.",
+    "paper": "arXiv 2511.06331 v3 is distributed under CC BY 4.0; that covers the article, not the code or the weights."
+  },
+  "checkpoint": {
+    "readme_link": "https://drive.google.com/drive/folders/12IYq9gx-p1BQntIBxKyNLWlb47LIeM3A?usp=drive_link",
+    "folder_id": "12IYq9gx-p1BQntIBxKyNLWlb47LIeM3A",
+    "folder_name": "model",
+    "route": "Public folder listing at https://drive.google.com/embeddedfolderview?id=<folder_id>; each file from https://drive.usercontent.google.com/download?id=<file id>&export=download, confirmed with confirm=t and the uuid of Google Drive's virus-scan warning form. No account was needed.",
+    "status": "Both files downloaded and hashed on 2026-12-07; neither was opened or loaded.",
+    "inference_weight": "model_best.pth",
+    "format": "PyTorch zip archive: archive/data.pkl, archive/version and 550 tensor records, read from the zip index only. data.pkl is a pickle and was not read.",
+    "files": [
+      {"name": "model_best.pth", "drive_id": "1udVYoSEs53_hLkL6vx8vIw7TCZXf-4Nu", "bytes": 313587253, "sha256": "b1a5a190a803a5b80017b1bbe4fb15dc3e8256a0e3d4a270c2fe1b1c563926cc", "md5": "910afcd03be877e08b6244b00176233f", "served_last_modified": "2026-08-13T12:42:41Z", "served_crc32c": "U+S33Q==", "role": "named by the README's inference command (-w model_best)"},
+      {"name": "model_last.pth", "drive_id": "1Y0OciLH3DC47l_TUylz198hpT6jQhH8f", "bytes": 313587253, "sha256": "189c806887a5c50b683815c6d257f08efef4d2585a9113ff32bf93cc424b04d1", "md5": "495ecfd493eaf59b38d9b656666678f1", "served_last_modified": "2026-08-13T12:40:34Z", "served_crc32c": "c1Bo0g==", "role": "second file of the same folder; not named by the README"}
+    ]
+  },
+  "image": {
+    "readme_link": "https://hub.docker.com/layers/pointcept/pointcept/v1.5.0-pytorch1.11.0-cuda11.3-cudnn8-devel/images/sha256-8bdaf256670ec7e2f1a3472769ca9c97a1cb2b099f632ec20bf6050c21feb823",
+    "tag": "pointcept/pointcept:v1.5.0-pytorch1.11.0-cuda11.3-cudnn8-devel",
+    "manifest_digest": "sha256:8bdaf256670ec7e2f1a3472769ca9c97a1cb2b099f632ec20bf6050c21feb823",
+    "config_digest": "sha256:2baaacc68799790e2ee5d73ed33f56c9150d1c7675d08ef4d9e8506016da294d",
+    "compressed_bytes": 8828836175,
+    "pushed": "2023-08-29T11:51:06Z",
+    "status": "Tag metadata read from Docker Hub and the manifest and configuration read from the registry with an anonymous pull token; no layer was pulled and the script does not check the image."
+  },
+  "paper": {
+    "title": "Label-Efficient 3D Forest Mapping: Self-Supervised and Transfer Learning for Instance Segmentation, Semantic Segmentation, and Species Classification",
+    "arxiv": "https://arxiv.org/abs/2511.06331",
+    "version_read": "v3, 22 June 2026",
+    "pdf_url": "https://arxiv.org/pdf/2511.06331v3",
+    "pdf_bytes": 4825867,
+    "pdf_sha256": "0b1e74315cb35c549c5fc62e7c6e9befb361b4e85255e60ac89d48b93ccbf5a2",
+    "journal_doi": "https://doi.org/10.1016/j.rse.2026.115564",
+    "journal_status": "Not read: the DOI resolves to the publisher's redirect page."
+  },
+  "third_party_evaluation": {
+    "repo": "jossuema/treelearn-density-transfer",
+    "url": "https://github.com/jossuema/treelearn-density-transfer",
+    "branch": "main",
+    "commit": "a45b3014af1d82a97333706377af886b1f25ea88",
+    "commit_date": "2026-11-30T20:24:54Z",
+    "note": "Head of main on the access date, the third of three commits. Every figure quoted in the result document except the GPU timings is the same at the first commit, d6082bb685113f773fea4d9836306718277fc9fd (2026-11-11), and at the second; results/gpu_runtimes.json first appears in the second commit, 6a9a8b7be43b2d64a7f42215e40ce0545d9909da (2026-11-29).",
+    "files_note": "Every file of the evaluation the result document cites, at the pinned commit.",
+    "files": [
+      {"path": "README.md", "bytes": 8739, "sha256": "67d1fe9f4b38754e937c2a8190b19982d48b60bd207aaa6af91541ee921d961a"},
+      {"path": "analysis/chance_floor.py", "bytes": 7360, "sha256": "95e7c8598359035e9dad292b70c61e94e7d1f216416ce87ea8db578cdc2bf481"},
+      {"path": "analysis/main_evaluation.py", "bytes": 9740, "sha256": "9bda4c1b02e5e8980bddf8a6c42aa61e696448efde728796188e094cab71bb41"},
+      {"path": "analysis/thinning_density.py", "bytes": 2246, "sha256": "1dad3467a1f412134028df1dc7d9db2a59e61159f1b9eedcdd3eae0c341d8cc8"},
+      {"path": "analysis/treelite_results.py", "bytes": 7984, "sha256": "0617f7ddc272604955ca04108526a3d34eb77e973958779b7531808e6bbde31c"},
+      {"path": "modal/download_treelite_weights.py", "bytes": 2806, "sha256": "9cb4b13d2b6eceac8b2d686f5843a2daee8a8ca3f928a239b53d090d8a88a47d"},
+      {"path": "modal/evaluation_core.py", "bytes": 14473, "sha256": "966dec9e1e4ac28036cefe6a2490de870cd3beb4a667cfc7bfffe1c82a065843"},
+      {"path": "modal/prepare_treelite_data.py", "bytes": 4007, "sha256": "503f00a158bd290e965637be8f8171f462744f6b42b85aec617ce918b16ee7cf"},
+      {"path": "modal/run_treelite.py", "bytes": 15041, "sha256": "13a0ff6ff34553632da66326ed70b5b924d3d0e01e11ba66d9d48e664aad299f"},
+      {"path": "results/chance_floor.json", "bytes": 2241, "sha256": "fde42462581d226d8b9691c590e5c069ccb792d70ad63604fec9002dc9a28450"},
+      {"path": "results/gpu_runtimes.json", "bytes": 1881, "sha256": "773da97a1a0852459857dabde4681b780f90a5da2fe43d190d9398369942f096"},
+      {"path": "results/main_evaluation.json", "bytes": 20744, "sha256": "6b174dc067bd20db97c5bac9ad1ed48c4743798b6cef7e72f2a53de9b1b213ca"},
+      {"path": "results/multiplicity.json", "bytes": 1942, "sha256": "82b57313136f0e991bd73010af48edf3132ce2047bf52982f7ad77da885bf246"},
+      {"path": "results/paired_comparison.json", "bytes": 5812, "sha256": "0d936917e13815dbeff5384c2cdf7756dca6cbcbdd42a438b30501272f32f15f"},
+      {"path": "results/thinning_FF3D.json", "bytes": 747, "sha256": "e0e3fbd4678c2e4a664399bab169242f77ca20c48e5bf36fff40df6a8c5dbca3"},
+      {"path": "results/thinning_SAT.json", "bytes": 745, "sha256": "2e2e2919ab6dbb4ac79f4bf30f9ecf67c423f5a0442b9a0602a268b5a9765fb9"},
+      {"path": "results/thinning_density.json", "bytes": 1777, "sha256": "85c999d6c7050af46dc24b8d49339b34051aab2f659b0739485faabdd11311c2"},
+      {"path": "results/thinning_t4_p30.json", "bytes": 745, "sha256": "66d92f43856f80a90d07fb47bb3987fddded23fa5d76104fc8dfd5328030e2ec"},
+      {"path": "results/treelite_evaluation.json", "bytes": 18628, "sha256": "3f4e350b3c5896e00bb503c8b89a942ee07ed0ded87dcff195cbadb4cc414c0b"}
+    ]
+  }
+}

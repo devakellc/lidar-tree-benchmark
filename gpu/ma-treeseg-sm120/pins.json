@@ -1,0 +1,9 @@
+{
+ "about": "Digests the MA-TreeSeg runner checks before every run. The release files are those of the offline check of 8 December 2026 (docs/ma-treeseg-assets-local-copy-2026-12-08.json); the Segment Anything checkpoint is the one fetched on 8 December 2026 (results/ma-treeseg-pilot-results.md).",
+ "code_prefix": "TreeSegAgent/TreeSegAgent/",
+ "listing": {"name": "TreeSegAgent.listing.csv", "sha256": "586f78b9058eb07031619e1f52bf67e13da60b251918340986ed38bbcebdbdda"},
+ "model": {"name": "NIBIO.pth", "bytes": 362352555, "sha256": "a17b5ce5f893ac8913ccf48f510bbceff1f49ea2df9efb1dbf73d85704dc9828"},
+ "demo": {"name": "plot_23_annotated.npz", "bytes": 70676252, "sha256": "871fe4e4251bd31d2998c1ef8cfb4e9181d88c56be79dd5d1ae8abe27137db38"},
+ "sam": {"name": "sam_vit_h_4b8939.pth", "bytes": 2564550879, "sha256": "a7bf3b02f3ebf1267aba913ff637d9a2d5c33d3173bb679e46d9f338c26f262e", "md5": "4b8939a88964f0f4ff5f5b2642c598a6"},
+ "image": {"tag": "matreeseg-sm120:2026-12-08", "id": "sha256:e6fe4b4a3a5447ada1faa2079418926a012653b915929c00ce7447a7031890a3"}
+}

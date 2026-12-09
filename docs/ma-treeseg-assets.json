@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "study": "MA-TreeSeg pilot, desk stage: inventory of the published assets",
+  "accessed_utc": "2026-12-07T18:11:41Z",
+  "mode": "online",
+  "client": "user agent research-client with no account, token, cookie or referrer; no release file was installed, imported, executed or deserialised",
+  "record": {
+    "doi": "10.5061/dryad.7h44j108r",
+    "landing_page": "https://datadryad.org/dataset/doi:10.5061/dryad.7h44j108r",
+    "title": "TreeSegAgent: Agentic tree instance segmentation via a multi-anchor pipeline",
+    "dataset_id": 182546,
+    "version_id": 468145,
+    "version_number": 9,
+    "versions_listed": 1,
+    "version_status": "submitted",
+    "curation_status": "Published",
+    "publication_date": "2026-10-08",
+    "last_modification_date": "2026-10-08",
+    "licence": "https://spdx.org/licenses/CC0-1.0.html",
+    "storage_bytes": 566761448,
+    "primary_article": ["https://doi.org/10.1111/2041-210x.70434"]
+  },
+  "metadata_responses": [
+    {
+      "url": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.7h44j108r",
+      "http_status": 200,
+      "bytes": 5288,
+      "sha256": "58ca583b9c3db0bcd16db07b560e9bbdede98f129dfb2e29ccefe4cd276b8e61",
+      "file": "api/dataset.json"
+    },
+    {
+      "url": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.7h44j108r/versions",
+      "http_status": 200,
+      "bytes": 5325,
+      "sha256": "09ff372a429a8273c0a109681b60616887e4e055a98496eada0889de6c699e12",
+      "file": "api/versions.json"
+    },
+    {
+      "url": "https://datadryad.org/api/v2/versions/468145",
+      "http_status": 200,
+      "bytes": 5210,
+      "sha256": "db376011d18452c70e81d6bc04b06a7e1998e0299c8837666c479043455b3a41",
+      "file": "api/version.json"
+    },
+    {
+      "url": "https://datadryad.org/api/v2/versions/468145/files",
+      "http_status": 200,
+      "bytes": 3423,
+      "sha256": "e487474afb80f15630e1b986ecaabff1f40e8daa2d6e5af1d0a31db821627fad",
+      "file": "api/files-01.json"
+    },
+    {
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.7h44j108r",
+      "http_status": 200,
+      "bytes": 63913,
+      "sha256": "5c443dba344ece13979047753b86df2de70ea3544dcfd3d4a3ed14a7b907ed16",
+      "file": "landing/landing.html"
+    }
+  ],
+  "landing_page_links": {
+    "file_stream_ids": ["5000373", "5000374", "5000375", "5000376", "5000415"],
+    "zenodo": [],
+    "other_doi": ["https://doi.org/10.25625/VPMPID"]
+  },
+  "summary": {
+    "files": 5,
+    "obtained": 0,
+    "not_obtained": 5
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "file_id": "5000415",
+      "bytes_published": 20286,
+      "mime": "text/markdown",
+      "digest_published": "7033d99f9369b133d2c556d52dc22a1fb0e8e3617eb721403d577b295738f7aa",
+      "digest_type": "sha-256",
+      "status": "not obtained (api 401, landing page 403)",
+      "attempts": [
+        {
+          "route": "api",
+          "url": "https://datadryad.org/api/v2/files/5000415/download",
+          "http_status": 401,
+          "result": "refused",
+          "response_bytes": 56,
+          "response_sha256": "1ac025323ea66e58c9a8a0b960db5a839ef812e1ff8bfea2f3aff74dc3961296",
+          "response_excerpt": "{\"error\":\"Unauthorized, must have current bearer token\"}",
+          "content_type": "application/json; charset=utf-8",
+          "server": "Apache/2.4.71 (Amazon Linux) OpenSSL/3.5.8",
+          "error": null,
+          "kept_as": "refused/5000415-api.body"
+        },
+        {
+          "route": "landing page",
+          "url": "https://datadryad.org/downloads/file_stream/5000415",
+          "http_status": 403,
+          "result": "refused",
+          "response_bytes": 118,
+          "response_sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4",
+          "response_excerpt": "<html> <head><title>403 Forbidden<\/title><\/head> <body> <center><h1>403 Forbidden<\/h1><\/center> <\/body> <\/html>",
+          "content_type": "text/html",
+          "server": "awselb/2.0",
+          "error": null,
+          "kept_as": "refused/5000415-landing_page.body"
+        }
+      ],
+      "obtained_sha256": null,
+      "unpacked": null
+    },
+    {
+      "path": "TreeLearn_sparse.zip",
+      "file_id": "5000375",
+      "bytes_published": 115901098,
+      "mime": "application/x-zip-compressed",
+      "digest_published": "98f067d2649c4b138a1ac0b37a23403d5f92b3756b116a4701ef5ac42a9978dc",
+      "digest_type": "sha-256",
+      "status": "not obtained (api 401, landing page 403)",
+      "attempts": [
+        {
+          "route": "api",
+          "url": "https://datadryad.org/api/v2/files/5000375/download",
+          "http_status": 401,
+          "result": "refused",
+          "response_bytes": 56,
+          "response_sha256": "1ac025323ea66e58c9a8a0b960db5a839ef812e1ff8bfea2f3aff74dc3961296",
+          "response_excerpt": "{\"error\":\"Unauthorized, must have current bearer token\"}",
+          "content_type": "application/json; charset=utf-8",
+          "server": "Apache/2.4.71 (Amazon Linux) OpenSSL/3.5.8",
+          "error": null,
+          "kept_as": "refused/5000375-api.body"
+        },
+        {
+          "route": "landing page",
+          "url": "https://datadryad.org/downloads/file_stream/5000375",
+          "http_status": 403,
+          "result": "refused",
+          "response_bytes": 118,
+          "response_sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4",
+          "response_excerpt": "<html> <head><title>403 Forbidden<\/title><\/head> <body> <center><h1>403 Forbidden<\/h1><\/center> <\/body> <\/html>",
+          "content_type": "text/html",
+          "server": "awselb/2.0",
+          "error": null,
+          "kept_as": "refused/5000375-landing_page.body"
+        }
+      ],
+      "obtained_sha256": null,
+      "unpacked": null
+    },
+    {
+      "path": "TreeSegAgent.zip",
+      "file_id": "5000376",
+      "bytes_published": 273238,
+      "mime": "application/x-zip-compressed",
+      "digest_published": "6009f4e6117767b99a941a7839acfcfb090344e9a58b29962da7b3e20c193367",
+      "digest_type": "sha-256",
+      "status": "not obtained (api 401, landing page 403)",
+      "attempts": [
+        {
+          "route": "api",
+          "url": "https://datadryad.org/api/v2/files/5000376/download",
+          "http_status": 401,
+          "result": "refused",
+          "response_bytes": 56,
+          "response_sha256": "1ac025323ea66e58c9a8a0b960db5a839ef812e1ff8bfea2f3aff74dc3961296",
+          "response_excerpt": "{\"error\":\"Unauthorized, must have current bearer token\"}",
+          "content_type": "application/json; charset=utf-8",
+          "server": "Apache/2.4.71 (Amazon Linux) OpenSSL/3.5.8",
+          "error": null,
+          "kept_as": "refused/5000376-api.body"
+        },
+        {
+          "route": "landing page",
+          "url": "https://datadryad.org/downloads/file_stream/5000376",
+          "http_status": 403,
+          "result": "refused",
+          "response_bytes": 118,
+          "response_sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4",
+          "response_excerpt": "<html> <head><title>403 Forbidden<\/title><\/head> <body> <center><h1>403 Forbidden<\/h1><\/center> <\/body> <\/html>",
+          "content_type": "text/html",
+          "server": "awselb/2.0",
+          "error": null,
+          "kept_as": "refused/5000376-landing_page.body"
+        }
+      ],
+      "obtained_sha256": null,
+      "unpacked": null
+    },
+    {
+      "path": "data_pth_and_demo.zip",
+      "file_id": "5000373",
+      "bytes_published": 450463388,
+      "mime": "application/x-zip-compressed",
+      "digest_published": "b89de7995c8e9f144eff45c80753caab333cabef9df8784b9217189a64450e9a",
+      "digest_type": "sha-256",
+      "status": "not obtained (api 401, landing page 403)",
+      "attempts": [
+        {
+          "route": "api",
+          "url": "https://datadryad.org/api/v2/files/5000373/download",
+          "http_status": 401,
+          "result": "refused",
+          "response_bytes": 56,
+          "response_sha256": "1ac025323ea66e58c9a8a0b960db5a839ef812e1ff8bfea2f3aff74dc3961296",
+          "response_excerpt": "{\"error\":\"Unauthorized, must have current bearer token\"}",
+          "content_type": "application/json; charset=utf-8",
+          "server": "Apache/2.4.71 (Amazon Linux) OpenSSL/3.5.8",
+          "error": null,
+          "kept_as": "refused/5000373-api.body"
+        },
+        {
+          "route": "landing page",
+          "url": "https://datadryad.org/downloads/file_stream/5000373",
+          "http_status": 403,
+          "result": "refused",
+          "response_bytes": 118,
+          "response_sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4",
+          "response_excerpt": "<html> <head><title>403 Forbidden<\/title><\/head> <body> <center><h1>403 Forbidden<\/h1><\/center> <\/body> <\/html>",
+          "content_type": "text/html",
+          "server": "awselb/2.0",
+          "error": null,
+          "kept_as": "refused/5000373-landing_page.body"
+        }
+      ],
+      "obtained_sha256": null,
+      "unpacked": null
+    },
+    {
+      "path": "test_prompts_and_result.zip",
+      "file_id": "5000374",
+      "bytes_published": 103438,
+      "mime": "application/x-zip-compressed",
+      "digest_published": "8b178e2a0c2e080e72afbd989fa22a1751a6a4bdf7c109f986e72d946f4a7abe",
+      "digest_type": "sha-256",
+      "status": "not obtained (api 401, landing page 403)",
+      "attempts": [
+        {
+          "route": "api",
+          "url": "https://datadryad.org/api/v2/files/5000374/download",
+          "http_status": 401,
+          "result": "refused",
+          "response_bytes": 56,
+          "response_sha256": "1ac025323ea66e58c9a8a0b960db5a839ef812e1ff8bfea2f3aff74dc3961296",
+          "response_excerpt": "{\"error\":\"Unauthorized, must have current bearer token\"}",
+          "content_type": "application/json; charset=utf-8",
+          "server": "Apache/2.4.71 (Amazon Linux) OpenSSL/3.5.8",
+          "error": null,
+          "kept_as": "refused/5000374-api.body"
+        },
+        {
+          "route": "landing page",
+          "url": "https://datadryad.org/downloads/file_stream/5000374",
+          "http_status": 403,
+          "result": "refused",
+          "response_bytes": 118,
+          "response_sha256": "58bf2215b395dcac74c009aa98701854e43cbe54a1cd3a95fee6a647ca9910d4",
+          "response_excerpt": "<html> <head><title>403 Forbidden<\/title><\/head> <body> <center><h1>403 Forbidden<\/h1><\/center> <\/body> <\/html>",
+          "content_type": "text/html",
+          "server": "awselb/2.0",
+          "error": null,
+          "kept_as": "refused/5000374-landing_page.body"
+        }
+      ],
+      "obtained_sha256": null,
+      "unpacked": null
+    }
+  ],
+  "dataset_routes": [
+    {
+      "route": "api version archive",
+      "url": "https://datadryad.org/api/v2/versions/468145/download",
+      "http_status": 405,
+      "response_bytes": 89,
+      "response_sha256": "19fad58b024ab580db055bdc3cf0aeb38531afb7f48b6c8c5765885b44a45a7c",
+      "response_excerpt": "The dataset is too large for zip file generation. Please download each file individually.",
+      "content_type": "text/plain; charset=utf-8",
+      "server": "Apache/2.4.71 (Amazon Linux) OpenSSL/3.5.8",
+      "error": null,
+      "kept_as": "dataset_routes/api_version_archive.body"
+    },
+    {
+      "route": "api dataset download",
+      "url": "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.7h44j108r/download",
+      "http_status": 401,
+      "response_bytes": 56,
+      "response_sha256": "1ac025323ea66e58c9a8a0b960db5a839ef812e1ff8bfea2f3aff74dc3961296",
+      "response_excerpt": "{\"error\":\"Unauthorized, must have current bearer token\"}",
+      "content_type": "application/json; charset=utf-8",
+      "server": "Apache/2.4.71 (Amazon Linux) OpenSSL/3.5.8",
+      "error": null,
+      "kept_as": "dataset_routes/api_dataset_download.body"
+    }
+  ],
+  "linked": [
+    {
+      "name": "sam_vit_h_4b8939.pth",
+      "url": "https://dl.fbaipublicfiles.com/segment_anything/sam_vit_h_4b8939.pth",
+      "linked_from": "the deposit's README (landing page), through https://github.com/facebookresearch/segment-anything#model-checkpoints",
+      "head_status": 200,
+      "content_length": 2564550879,
+      "last_modified": "Tue, 04 Apr 2023 06:56:46 GMT",
+      "downloaded": false
+    }
+  ]
+}

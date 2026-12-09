@@ -1,0 +1,8 @@
+python 3.11.13
+torch 2.7.1+cu128 cuda 12.8 arch []
+setuptools 70.0.0
+pip check:
+  canopyrs 0.5.0a4.dev10+g86cf19ef3 requires gdal, which is not installed.
+  sam2 0.4.1 has requirement iopath>=0.1.10, but you have iopath 0.1.9.
+modules importing osgeo or gdal under /opt/CanopyRS and /opt/geodataset: 0
+note: the empty architecture list is what torch.cuda.get_arch_list() returns without a visible GPU; the import test reads sm_120 from the compiled operators

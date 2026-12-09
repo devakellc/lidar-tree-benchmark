@@ -1,0 +1,38 @@
+{
+  "doi": "10.5281/zenodo.22315895",
+  "concept_doi": "10.5281/zenodo.20730219",
+  "title": "Hainan Bawangling component of PanTree: point-level individual-tree annotations for UAV laser scanning data",
+  "version": "v2",
+  "released": "2026-09-05",
+  "licence": "CC BY 4.0",
+  "listed": "2026-12-07",
+  "download": "https://zenodo.org/api/records/<record>/files/<filename>/content",
+  "note": "record, bytes and md5 are the Zenodo record's listing read through its API on 2026-12-07; sha256 was computed on the downloaded files after their md5 matched. Version v1 (record 20730220, released 2026-06-17) is the first version of the same concept record; its files are pinned for the audit of their schema only. Each file is stored under <raw>/<version>/<filename>.",
+  "n_files": 12,
+  "total_bytes": 227355746,
+  "files": [
+    {"filename": "region_1_GT_Pred_RGB.ply", "version": "v2", "record": 22315895, "bytes": 28000023, "md5": "25f916d3003a43d614a2b406a2d23ec3", "sha256": "9dc257b94b2c5f1140923c223baec4ced89401c07b2afcb34eafd615ead26219", "downloaded_utc": "2026-12-07T17:26:24Z"},
+    {"filename": "region_2_GT_Pred_RGB.ply", "version": "v2", "record": 22315895, "bytes": 37163584, "md5": "c26bb39185bbb16f2ee0e7d95c17b209", "sha256": "50610d03b8b3a501b71229359d78fcc75258324262ba54a81a075ae22316e4d7", "downloaded_utc": "2026-12-07T17:27:11Z"},
+    {"filename": "region_3_GT_Pred_RGB.ply", "version": "v2", "record": 22315895, "bytes": 36942909, "md5": "9af81b94d7f29585b4aa769362e7fe74", "sha256": "d2120e8a78626f37ff403e08975c5ac6be87d4e9d7a38f969a3df269ce0c9eb8", "downloaded_utc": "2026-12-07T17:27:57Z"},
+    {"filename": "region_4_GT_Pred_RGB.ply", "version": "v2", "record": 22315895, "bytes": 16562793, "md5": "50f2ff98959fac6f08c0009458fbcd25", "sha256": "27a894df0924dc56267d0f36c751368bae14ebf081091f442fa58d6c0f3171ea", "downloaded_utc": "2026-12-07T17:28:23Z"},
+    {"filename": "region_5_GT_Pred_RGB.ply", "version": "v2", "record": 22315895, "bytes": 59611779, "md5": "57ccede3339ba386adb5fb048ba820fa", "sha256": "a6fed8b04eb6130c2cf7a5ad0f0b36cf1f26ab4f1e796e526341f2f7d868eee3", "downloaded_utc": "2026-12-07T17:29:15Z"},
+    {"filename": "region_6_GT_Pred_RGB.ply", "version": "v2", "record": 22315895, "bytes": 6569488, "md5": "823e2e1ab2afdfe9fae4f94cd26b0638", "sha256": "900fe9ba8004601ae10cdcdfa93f6479ee440faa061d081510582ec5cfc5d7ad", "downloaded_utc": "2026-12-07T17:29:32Z"},
+    {"filename": "Hainan_plot_0320_003_train.ply", "version": "v1", "record": 20730220, "bytes": 5733592, "md5": "049aa6ae0db58234591d6dbf55be38f0", "sha256": "fda7c5f60282002ce839112d23e8bfe998d09fd86b2183048ee5d49e8e297abb", "downloaded_utc": "2026-12-07T17:29:40Z"},
+    {"filename": "Hainan_plot_0320_004_test.ply", "version": "v1", "record": 20730220, "bytes": 7466553, "md5": "12c8c4629c71486af96000a89453c886", "sha256": "109c6345782add3b58f9f053e01b5e9b33d90438c190a0d0361a40d4341bdcbd", "downloaded_utc": "2026-12-07T17:29:54Z"},
+    {"filename": "Hainan_plot_0321_001_val.ply", "version": "v1", "record": 20730220, "bytes": 5135548, "md5": "8f52379651a5d76845ee6f5ffb0011f0", "sha256": "750fcb2fe4f98aeb2207df4103121d8dc837bb8e19657107e3601b9ea9cb0d3e", "downloaded_utc": "2026-12-07T17:30:03Z"},
+    {"filename": "Hainan_plot_0321_004_train.ply", "version": "v1", "record": 20730220, "bytes": 3415544, "md5": "0a195ea5bf07d1214ba59dca5aba462f", "sha256": "b9781999efb0fa541907758ae968bebe1fa9063ef3c830d85f3222ac9d083a86", "downloaded_utc": "2026-12-07T17:30:14Z"},
+    {"filename": "Hainan_plot_0321_005_train.ply", "version": "v1", "record": 20730220, "bytes": 4509624, "md5": "1c20678eda4d62608b97a3c1f7c4ac20", "sha256": "4551592ad1884335e641547a396e4d49dd039db10309c0a130aed782e4e10414", "downloaded_utc": "2026-12-07T17:30:24Z"},
+    {"filename": "Hainan_plot_0322_004_train.ply", "version": "v1", "record": 20730220, "bytes": 16244309, "md5": "389d272af51718e55003081bd1a749c9", "sha256": "27892e8575caed869d810f908a3d9b4724141c44f5f8e1bb6ee862664027902b", "downloaded_utc": "2026-12-07T17:31:17Z"}
+  ],
+  "documentation": [
+    {"what": "Zenodo record of version v2 (metadata, description, file list)", "url": "https://zenodo.org/api/records/22315895", "retrieved_utc": "2026-12-07T17:22:10Z", "sha256": "c832256d5ef717ef8f1605811d2ecf0b1153c2389137aa6d1ea4ec6401187da0"},
+    {"what": "Zenodo versions of the concept record", "url": "https://zenodo.org/api/records/22315895/versions?allversions=true", "retrieved_utc": "2026-12-07T17:23:03Z", "sha256": "5fdf7987fa74bc5d6192528d52f3e4d9a6ff2ce563ebb4b7fea2e5496a8cd0eb"},
+    {"what": "Zenodo record of version v1", "url": "https://zenodo.org/api/records/20730220", "retrieved_utc": "2026-12-07T17:23:18Z", "sha256": "6929350513533070fdebd2999447ef3c40a4b6e90f78aa5c1cafc3d1cdd5827c"},
+    {"what": "Zenodo record of the landscape-scale results (not downloaded)", "url": "https://zenodo.org/api/records/22317088", "retrieved_utc": "2026-12-07T17:22:19Z", "sha256": "45069378f25ea6bd6defa4c73df6ea21da1eab6b9788e2b54337d752ef16f2bf"},
+    {"what": "SylvaSeg3D data README at commit 9497a65", "url": "https://raw.githubusercontent.com/giserhaili/SylvaSeg3D/main/data/README.md", "retrieved_utc": "2026-12-07T17:21:37Z", "sha256": "a7da11f2f9f9af1bdbf9368c20b8453ae877387ceaa9d0aca715d14b9f545bb4"},
+    {"what": "SylvaSeg3D README at commit 9497a65", "url": "https://raw.githubusercontent.com/giserhaili/SylvaSeg3D/main/README.md", "retrieved_utc": "2026-12-07T17:21:38Z", "sha256": "6681aeb22446abbe1457818be408d3a2f0f9417389552d5f7a875889222cc91a"},
+    {"what": "SylvaSeg3D citation file", "url": "https://raw.githubusercontent.com/giserhaili/SylvaSeg3D/9497a650ca62d91508d6853ee46f7909c9e11840/CITATION.cff", "retrieved_utc": "2026-12-07T17:23:34Z", "sha256": "fdbcfdcf0e7d3410c087cb48e1c858b78dcd689a610cea1591b73c3581cfd366"},
+    {"what": "SylvaSeg3D model configuration", "url": "https://raw.githubusercontent.com/giserhaili/SylvaSeg3D/9497a650ca62d91508d6853ee46f7909c9e11840/code/configs/config.py", "retrieved_utc": "2026-12-07T17:23:35Z", "sha256": "dab6026081319d797d6f4d2ec95e83c631ae4136cc6cac56d0aebd1a49117724"},
+    {"what": "SylvaSeg3D PanTree dataset class", "url": "https://raw.githubusercontent.com/giserhaili/SylvaSeg3D/9497a650ca62d91508d6853ee46f7909c9e11840/code/oneformer3d/pantree_dataset.py", "retrieved_utc": "2026-12-07T17:23:35Z", "sha256": "5affbdca7ff1935065a4241d16599c81da450f2a107b561a664634f4eda708b8"}
+  ]
+}

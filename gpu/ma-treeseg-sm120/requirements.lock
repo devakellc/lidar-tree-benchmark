@@ -1,0 +1,31 @@
+# The packages the MA-TreeSeg routine needs that the ForestFormer3D runtime
+# (ff3d-sm120:2026-06-09) lacks, as PyPI wheels pinned by version and SHA-256.
+# Installed with: pip install --no-deps --only-binary=:all: --require-hashes
+# so that nothing else is fetched and the image's torch, numpy, scipy and
+# scikit-learn stay as they are.
+#
+# timm: only timm.scheduler.CosineLRScheduler is imported (MAPtreeseg/util/train.py
+#   line 5); it imports without huggingface_hub and safetensors, which are left out.
+timm==1.0.15 \
+    --hash=sha256:5a3dc460c24e322ecc7fd1f3e3eb112423ddee320cb059cc1956fbc9731748ef
+# tensorboardX: imported by MAPtreeseg/util/logger.py line 5; needs protobuf.
+tensorboardX==2.6.2.2 \
+    --hash=sha256:160025acbf759ede23fd3526ae9d9bfbfd8b68eb16c38a010ebe326dc6395db8
+# protobuf: the base image's tensorboard 2.15.1 asks for >=3.19.6,<4.24 and
+# tensorboardX for >=3.20; the base image has none installed.
+protobuf==4.23.4 \
+    --hash=sha256:effeac51ab79332d44fba74660d40ae79985901ac21bca408f8dc335a81aa597 \
+    --hash=sha256:e9d0be5bf34b275b9f87ba7407796556abeeba635455d036c7351f7c183ef8ff
+# munch: MAPtreeseg/util/parser.py line 4.
+munch==4.0.0 \
+    --hash=sha256:71033c45db9fb677a0b7eb517a4ce70ae09258490e419b0e7f00d1e386ecb1b4
+# hdbscan: the trunk-base module's fallback (line 15); 0.8.40 is the last release
+# that accepts the base image's scikit-learn 1.2.2 (0.8.44 asks for >=1.6).
+# Two cp311 wheels of 0.8.40 are on PyPI under different platform tags.
+hdbscan==0.8.40 \
+    --hash=sha256:b95447c9c2cf6c95f98210c0edee3dc463d0a237e5531076855d9776495c96fc \
+    --hash=sha256:6e0d6197ee045b173e1f16e6884386f335a56091e373a839dd24f7331a8fa9ed
+# segment-anything: the name the release's requirements.txt gives; its only
+# release on PyPI. build_sam.py loads the checkpoint with torch.load(f) (line 105).
+segment-anything==1.0 \
+    --hash=sha256:86f67d417a915823c3302098effe9008b688945772517310956bb49de0e7f02e

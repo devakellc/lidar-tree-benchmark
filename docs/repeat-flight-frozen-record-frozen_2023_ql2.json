@@ -1,0 +1,111 @@
+{
+  "contract": {
+    "sites": ["SOAP", "TEAK"],
+    "populations": [
+      {
+        "population": "adopted",
+        "gate": "dbh10",
+        "min_trees": 6,
+        "role": "headline"
+      },
+      {
+        "population": "all_mapped",
+        "gate": "all_mapped",
+        "min_trees": 6,
+        "role": "sensitivity: historical stem gate"
+      },
+      {
+        "population": "relaxed",
+        "gate": "dbh10",
+        "min_trees": 1,
+        "role": "sensitivity: no six-stem plot gate"
+      }
+    ],
+    "year": 2023,
+    "rungs": 3.2,
+    "buffer": 25,
+    "seed_salt": 0,
+    "lidr_threads": 1,
+    "point_order": ["gpstime", "ReturnNumber", "X", "Y", "Z"],
+    "versions": {
+      "R": "R version 4.3.3 (2024-02-29)",
+      "lidR": "4.3.2",
+      "rlas": "1.9.2",
+      "terra": "1.8.29"
+    },
+    "input_md5": ["acf51d5d72b03271d6bc095a8b177f69", "7e29fcc4573aa9a42e36f66acfabafaa", "2b852349791ee32e4525e22938c1f120", "63475d0d0d7665ed39631be83047baab"],
+    "code_md5": ["78fbbba207a359e20834c365fc9749fe", "510222c0fe950c54776bb36836f6888b", "1d06f2614f15a247e5e212f44e1e333d", "30c123bc63c262b928f9d3d1ce346313", "e3959dae192ae395de25f6fc7fcfc04e"]
+  },
+  "digests": {
+    "population_csv": "57e100ff6d394ad1f7d90cd3fbbac5633d7c4223333a63ab1d2e1f80623a4ff4",
+    "population_stems_csv": "7ad97f692bfdb948bed1ecfd86f8c72b79fb508099e07c0ec8c92cdf98a0bab1",
+    "clip_manifest_csv": "ca0f64e1ad86235b7c1f1a3ebdde10618b8d3093254cdc8849b0b6fd0a1d6a3a"
+  },
+  "cells": {
+    "ok": 126
+  },
+  "populations": [
+    {
+      "population": "adopted",
+      "site": "SOAP",
+      "plots": 18,
+      "tower": 7,
+      "distributed": 11,
+      "core_stems": 230
+    },
+    {
+      "population": "adopted",
+      "site": "TEAK",
+      "plots": 19,
+      "tower": 6,
+      "distributed": 13,
+      "core_stems": 368
+    },
+    {
+      "population": "all_mapped",
+      "site": "SOAP",
+      "plots": 18,
+      "tower": 7,
+      "distributed": 11,
+      "core_stems": 232
+    },
+    {
+      "population": "all_mapped",
+      "site": "TEAK",
+      "plots": 20,
+      "tower": 7,
+      "distributed": 13,
+      "core_stems": 390
+    },
+    {
+      "population": "relaxed",
+      "site": "SOAP",
+      "plots": 27,
+      "tower": 13,
+      "distributed": 14,
+      "core_stems": 250
+    },
+    {
+      "population": "relaxed",
+      "site": "TEAK",
+      "plots": 36,
+      "tower": 18,
+      "distributed": 18,
+      "core_stems": 411
+    }
+  ],
+  "plots": {
+    "adopted": {
+      "SOAP": ["SOAP_001", "SOAP_002", "SOAP_003", "SOAP_004", "SOAP_008", "SOAP_009", "SOAP_013", "SOAP_015", "SOAP_017", "SOAP_020", "SOAP_021", "SOAP_031", "SOAP_046", "SOAP_048", "SOAP_049", "SOAP_050", "SOAP_055", "SOAP_057"],
+      "TEAK": ["TEAK_001", "TEAK_002", "TEAK_003", "TEAK_006", "TEAK_007", "TEAK_011", "TEAK_012", "TEAK_013", "TEAK_014", "TEAK_015", "TEAK_017", "TEAK_019", "TEAK_020", "TEAK_043", "TEAK_044", "TEAK_045", "TEAK_046", "TEAK_047", "TEAK_052"]
+    },
+    "all_mapped": {
+      "SOAP": ["SOAP_001", "SOAP_002", "SOAP_003", "SOAP_004", "SOAP_008", "SOAP_009", "SOAP_013", "SOAP_015", "SOAP_017", "SOAP_020", "SOAP_021", "SOAP_031", "SOAP_046", "SOAP_048", "SOAP_049", "SOAP_050", "SOAP_055", "SOAP_057"],
+      "TEAK": ["TEAK_001", "TEAK_002", "TEAK_003", "TEAK_006", "TEAK_007", "TEAK_011", "TEAK_012", "TEAK_013", "TEAK_014", "TEAK_015", "TEAK_017", "TEAK_019", "TEAK_020", "TEAK_043", "TEAK_044", "TEAK_045", "TEAK_046", "TEAK_047", "TEAK_050", "TEAK_052"]
+    },
+    "relaxed": {
+      "SOAP": ["SOAP_001", "SOAP_002", "SOAP_003", "SOAP_004", "SOAP_007", "SOAP_008", "SOAP_009", "SOAP_012", "SOAP_013", "SOAP_015", "SOAP_017", "SOAP_018", "SOAP_020", "SOAP_021", "SOAP_031", "SOAP_043", "SOAP_045", "SOAP_046", "SOAP_048", "SOAP_049", "SOAP_050", "SOAP_051", "SOAP_052", "SOAP_055", "SOAP_056", "SOAP_057", "SOAP_060"],
+      "TEAK": ["TEAK_001", "TEAK_002", "TEAK_003", "TEAK_005", "TEAK_006", "TEAK_007", "TEAK_010", "TEAK_011", "TEAK_012", "TEAK_013", "TEAK_014", "TEAK_015", "TEAK_016", "TEAK_017", "TEAK_018", "TEAK_019", "TEAK_020", "TEAK_025", "TEAK_043", "TEAK_044", "TEAK_045", "TEAK_046", "TEAK_047", "TEAK_048", "TEAK_050", "TEAK_051", "TEAK_052", "TEAK_053", "TEAK_054", "TEAK_055", "TEAK_056", "TEAK_057", "TEAK_058", "TEAK_059", "TEAK_060", "TEAK_061"]
+    }
+  }
+}

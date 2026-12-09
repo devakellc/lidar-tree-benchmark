@@ -1,0 +1,53 @@
+{
+  "description": "Pinned revision of the published WS–ICCE implementation (watershed crowns split by connection-centre-evolution clustering; Li et al. 2023, doi:10.1002/ece3.10297), read but not run for the feasibility record results/ws-icce-pilot-results.md. scripts/inventory_ws_icce_upstream.R downloads the archive below, refuses it unless its size and SHA-256 match, and checks every unpacked file against the table below. The files are not redistributed.",
+  "repository": "https://github.com/liyi-rs/ITS_WS_ICCE",
+  "default_branch": "main",
+  "commit": "d664a2ca15649aa1e628ea42da8b2c89b44253cf",
+  "commit_date": "2022-09-14T10:18:31Z",
+  "commit_message": "Update README.md",
+  "commits_on_default_branch": 4,
+  "tags": 0,
+  "releases": 0,
+  "repository_pushed_at": "2022-09-14T10:18:31Z",
+  "archive_url": "https://codeload.github.com/liyi-rs/ITS_WS_ICCE/tar.gz/d664a2ca15649aa1e628ea42da8b2c89b44253cf",
+  "archive_sha256": "d8ef3352ed76529ca986467486e4054aff2830e566d916b04eb1484eb811ef7e",
+  "archive_bytes": 2077328,
+  "archive_top_dir": "ITS_WS_ICCE-d664a2ca15649aa1e628ea42da8b2c89b44253cf",
+  "accessed": "2026-12-07",
+  "las_files_origin": "LASread.m is byte-identical to LASread.m of the Digital Forestry Toolbox (github.com/mparkan/Digital-Forestry-Toolbox, scripts/io/las) at commit 4713c83e0e2e5d8e88e4f40f02e765bfd64e94c4 (25 February 2020; same git blob, 0ea3c095c3619dae1b76f4c6fb467eaad1d40253). LASwrite.m is that commit's LASwrite.m with one added fwrite call (line 2388) and edits to comments and blank lines; it still calls range (line 2116), a Statistics and Machine Learning Toolbox function. The toolbox's commit 9c08910d956129b324658e46b4b69a74cd762373 (10 October 2020, 'Removed dependency on Statistics toolbox') changes only that line, to max(...) - min(...), and the header date.",
+  "access_note": "Repository metadata from the GitHub REST API without authentication. The archive was downloaded four times on the access date with identical bytes: by hand from the codeload URL above and from https://github.com/liyi-rs/ITS_WS_ICCE/archive/d664a2ca15649aa1e628ea42da8b2c89b44253cf.tar.gz (which redirects to it), and twice by scripts/inventory_ws_icce_upstream.R. GitHub reports the languages as MATLAB 251226 bytes, R 2256 and Python 1017.",
+  "licence": {
+    "github": "None. The repository API reports \"license\": null and GET /repos/liyi-rs/ITS_WS_ICCE/license returns 404 Not Found (2026-12-07).",
+    "repository_files": "No file named LICENSE, LICENCE, COPYING, COPYRIGHT or NOTICE at any depth. README.md and Readme.txt state no licence or terms of use.",
+    "file_headers": {
+      "LASread.m": "Licence: GNU General Public Licence (GPL), see https://www.gnu.org/licenses/gpl.html for details (header line 46; part of the Matlab Digital Forestry Toolbox by Matthew Parkan, EPFL; no GPL version is named)",
+      "LASwrite.m": "Licence: GNU General Public Licence (GPL), see https://www.gnu.org/licenses/gpl.html for details (header line 63; same toolbox and author)",
+      "CCE.m": "No licence statement; credits Hairong Tang and Xiurui Geng (2018), revised by Yi Li (2022)",
+      "MeanShiftCluster.m": "No licence statement; credits Bryan Feldman (24 February 2006)",
+      "its_ws_icce_batch.m": "Lines 1-3 give a code name, the author with contact details, affiliation and date; no licence statement",
+      "other files": "R/individual_tree_seg_ws_li2012_batch.R and Python/getbandwidth.py open with descriptive comments; cce_seg.m has no comment on its first line, and get_treelabel_new.m, get_tree_metric_color.m, distance2matrix.m and randcolor.m only a short description on their function line; none states a licence"
+    },
+    "paper": "Data availability statement: \"The source code can be downloaded freely from https://github.com/liyi-rs/ITS_WS_ICCE.\" The article is published under CC BY 4.0 (Crossref licence record); it names no licence for the code."
+  },
+  "n_files": 17,
+  "files_bytes": 4679562,
+  "files": [
+    {"path": "CCE.m", "bytes": 3782, "sha256": "8f940db9928383333c675a128b37be9b9745e04a69ef1bc219986deab7a80a05"},
+    {"path": "LASread.m", "bytes": 109569, "sha256": "e219455a8bc1ac0c70d4d46625caa1fbc5b78d47888b2163e130b4ddd3b25509"},
+    {"path": "LASwrite.m", "bytes": 120075, "sha256": "532176fcb3785b0078568d220ae4b2240c4660e10e127e8c51fada53c7247791"},
+    {"path": "MeanShiftCluster.m", "bytes": 5711, "sha256": "d19a6c5218d49cedb3b1ee866d3a8ddfc25914357a7f4fb915feb0bf55cc6b8e"},
+    {"path": "Python/getbandwidth.py", "bytes": 1017, "sha256": "85df09ec07f8933339ff1115e98cdd78ae142c730e7ec611f55753fd3b210e6f"},
+    {"path": "R/.Rhistory", "bytes": 0, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},
+    {"path": "R/individual_tree_seg_ws_li2012_batch.R", "bytes": 2256, "sha256": "b88fa89d76689b73c556f524c0ebc429d5d73b6a06e3db89c4409bea6ad8fb78"},
+    {"path": "README.md", "bytes": 2600, "sha256": "40cb76e9e742c69e57fdbb537eea5782e3061fb1bb21b396cfea110d15d7cee7"},
+    {"path": "Readme.txt", "bytes": 2409, "sha256": "a409dd0b64b06be862ddbb0ff72ba23fb5203323864c503e4ed76a8acac1e412"},
+    {"path": "cce_seg.m", "bytes": 5042, "sha256": "d3119fced38a010433ef55689744ee017ea08866bc8e8dee4ec73df0851b9033"},
+    {"path": "distance2matrix.m", "bytes": 200, "sha256": "d657b43aa5336e53a603c81b76afcd00fba8e658f3ccdc470283510981fe88d9"},
+    {"path": "get_tree_metric_color.m", "bytes": 1219, "sha256": "9762d08638797cec143ab49a95cd1c2a748a7cd47ca85cf9cc9f38e5fb1fb56d"},
+    {"path": "get_treelabel_new.m", "bytes": 245, "sha256": "0ea944b3d21292f2daa47e6ff1f4ee642a7368ff92063af000cd3d1caf3cc65d"},
+    {"path": "its_ws_icce_batch.m", "bytes": 5207, "sha256": "1838e61586d27e3b366923dfa13505eb290e711691989b091c83a57c3962ee60"},
+    {"path": "its_ws_icce_batch.txt", "bytes": 5207, "sha256": "1838e61586d27e3b366923dfa13505eb290e711691989b091c83a57c3962ee60"},
+    {"path": "randcolor.m", "bytes": 176, "sha256": "0784f8b0624240f8875582a41759f6ebaa1485f5e1471ef8994881118a84df86"},
+    {"path": "test_data/03_ALS_csf.las", "bytes": 4414847, "sha256": "c59e50e9f08ba29d004ef7b2d71cf56d874eeb98874bd9b47463dfd77053959f"}
+  ]
+}

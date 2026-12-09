@@ -1,0 +1,29 @@
+# Data and derived outputs (regenerate via scripts/extract.json + the R scripts)
+*.laz
+*.las
+*.tif
+*.csv
+*.gpkg
+*.log
+*.output
+ept.json
+tiles/
+tiles_norm/
+work/
+Rplots.pdf
+.rumdl_cache/
+# Python bytecode cache (containers run as root and leave these in mounts).
+__pycache__/
+*.pyc
+.claude/
+# GPU arm: large payloads + venv + upstream clone are regenerated; the
+# checksum manifest and pinned commit are versioned (NOT ignored).
+gpu/store/
+gpu/.venv/
+gpu/TreeAIBox/
+
+# Python bytecode (e.g. from in-container py_compile / imports)
+__pycache__/
+*.pyc
+lightning_logs/
+predictions/

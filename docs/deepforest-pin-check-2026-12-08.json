@@ -1,0 +1,37 @@
+{
+  "check": "one-tile reproduction of the stored DeepForest boxes with the pinned runner",
+  "date": "2026-12-08",
+  "tile": "2021_SOAP_5_299000_4101000_image",
+  "device": "CPU (CUDA_VISIBLE_DEVICES empty)",
+  "started": "17:06:42 +04:00",
+  "ended": "17:16:58 +04:00",
+  "runner_exit": 0,
+  "peak_rss_kib": 3338764,
+  "runner_line": "deepforest: weecology/deepforest-tree@cc21436bc5d572dde8ff5f93c1e71a32f563cace, weights sha256 d37a7af0b5ba2754282a80d41b4c7b66e8c7149234df5bf3f41bdaf57d329fc8, config sha256 521e0149f0b060237c6994a69bffdff53ce5deb3beb854dad2752a3f8dd49bc4",
+  "comparison": {
+    "rule": {
+      "centre_tol_m": 0.1,
+      "size_tol_m": 0.1,
+      "score_tol": 0.01,
+      "unmatched_allowed_below": 0.12
+    },
+    "n_new": 16913,
+    "n_stored": 16913,
+    "matched": 16913,
+    "unmatched_new": {
+      "below_0.12": 0,
+      "at_or_above_0.12": 0
+    },
+    "unmatched_stored": {
+      "below_0.12": 0,
+      "at_or_above_0.12": 0
+    },
+    "largest_deviation": {
+      "centre_m": 0.0,
+      "width_m": 0.0,
+      "height_m": 0.0,
+      "score": 0.0
+    },
+    "agreement": true
+  }
+}

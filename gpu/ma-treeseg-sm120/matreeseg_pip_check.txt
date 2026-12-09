@@ -1,0 +1,26 @@
+timm 1.0.15 requires huggingface-hub, which is not installed.
+timm 1.0.15 requires safetensors, which is not installed.
+open3d 0.19.0 requires configargparse, which is not installed.
+open3d 0.19.0 requires ipywidgets, which is not installed.
+open3d 0.19.0 requires nbformat, which is not installed.
+pandas 2.0.1 requires tzdata, which is not installed.
+lyft-dataset-sdk 0.0.8 requires black, which is not installed.
+lyft-dataset-sdk 0.0.8 requires flake8, which is not installed.
+lyft-dataset-sdk 0.0.8 requires opencv-python, which is not installed.
+lyft-dataset-sdk 0.0.8 requires pytest, which is not installed.
+nuscenes-devkit 1.1.10 requires jupyter, which is not installed.
+nuscenes-devkit 1.1.10 requires opencv-python, which is not installed.
+tensorboard 2.15.1 requires absl-py, which is not installed.
+tensorboard 2.15.1 requires google-auth, which is not installed.
+tensorboard 2.15.1 requires google-auth-oauthlib, which is not installed.
+tensorboard 2.15.1 requires grpcio, which is not installed.
+tensorboard 2.15.1 requires markdown, which is not installed.
+tensorboard 2.15.1 requires tensorboard-data-server, which is not installed.
+matplotlib 3.5.2 requires fonttools, which is not installed.
+yapf 0.33.0 requires tomli, which is not installed.
+mmcv 2.0.0 requires opencv-python, which is not installed.
+mmsegmentation 1.0.0 requires prettytable, which is not installed.
+mmdet3d 1.1.0 requires scikit-image, which is not installed.
+mmengine 0.7.3 requires opencv-python, which is not installed.
+importlib-metadata 9.0.0 has requirement zipp>=3.20, but you have zipp 3.17.0.
+torch-points-kernels 0.7.0 has requirement numpy<1.20, but you have numpy 1.26.4.

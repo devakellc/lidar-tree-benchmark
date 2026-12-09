@@ -1,0 +1,111 @@
+{
+  "contract": {
+    "sites": ["WREF", "ABBY"],
+    "populations": [
+      {
+        "population": "adopted",
+        "gate": "dbh10",
+        "min_trees": 6,
+        "role": "headline"
+      },
+      {
+        "population": "all_mapped",
+        "gate": "all_mapped",
+        "min_trees": 6,
+        "role": "sensitivity: historical stem gate"
+      },
+      {
+        "population": "relaxed",
+        "gate": "dbh10",
+        "min_trees": 1,
+        "role": "sensitivity: no six-stem plot gate"
+      }
+    ],
+    "year": 2022,
+    "rungs": [8, 4, 2, 1],
+    "buffer": 25,
+    "seed_salt": 0,
+    "lidr_threads": 1,
+    "point_order": ["gpstime", "ReturnNumber", "X", "Y", "Z"],
+    "versions": {
+      "R": "R version 4.3.3 (2024-02-29)",
+      "lidR": "4.3.2",
+      "rlas": "1.9.2",
+      "terra": "1.8.29"
+    },
+    "input_md5": ["c85477fada32ed697a2d49561053c966", "1313bc353fdded1c560ad273374fb649", "21599b8cf946651ddad2f5b81fcf2bd7", "08a8ee1e04133101e98a29494bd3508b"],
+    "code_md5": ["78fbbba207a359e20834c365fc9749fe", "510222c0fe950c54776bb36836f6888b", "1d06f2614f15a247e5e212f44e1e333d", "30c123bc63c262b928f9d3d1ce346313", "e3959dae192ae395de25f6fc7fcfc04e"]
+  },
+  "digests": {
+    "population_csv": "6bd048206484d041d6cc41cf3e1bf0b41f9250ddea82f8b28a8922fde6252469",
+    "population_stems_csv": "546b1305e9a5861f24d586f5bd5d0cd66dcafa62bdbd907bed87d6e9bad71cbf",
+    "clip_manifest_csv": "97c91791a81ba3b3fa0f783ffa5bd044f56cd732b24ff2be9cd80088c6ee1031"
+  },
+  "cells": {
+    "ok": 355
+  },
+  "populations": [
+    {
+      "population": "adopted",
+      "site": "WREF",
+      "plots": 38,
+      "tower": 20,
+      "distributed": 18,
+      "core_stems": 1053
+    },
+    {
+      "population": "adopted",
+      "site": "ABBY",
+      "plots": 28,
+      "tower": 13,
+      "distributed": 15,
+      "core_stems": 867
+    },
+    {
+      "population": "all_mapped",
+      "site": "WREF",
+      "plots": 38,
+      "tower": 20,
+      "distributed": 18,
+      "core_stems": 1070
+    },
+    {
+      "population": "all_mapped",
+      "site": "ABBY",
+      "plots": 30,
+      "tower": 13,
+      "distributed": 17,
+      "core_stems": 1001
+    },
+    {
+      "population": "relaxed",
+      "site": "WREF",
+      "plots": 39,
+      "tower": 20,
+      "distributed": 19,
+      "core_stems": 1058
+    },
+    {
+      "population": "relaxed",
+      "site": "ABBY",
+      "plots": 30,
+      "tower": 13,
+      "distributed": 17,
+      "core_stems": 873
+    }
+  ],
+  "plots": {
+    "adopted": {
+      "WREF": ["WREF_001", "WREF_002", "WREF_003", "WREF_004", "WREF_005", "WREF_007", "WREF_009", "WREF_010", "WREF_011", "WREF_012", "WREF_013", "WREF_014", "WREF_015", "WREF_016", "WREF_017", "WREF_018", "WREF_019", "WREF_020", "WREF_070", "WREF_071", "WREF_072", "WREF_073", "WREF_074", "WREF_075", "WREF_076", "WREF_077", "WREF_078", "WREF_079", "WREF_080", "WREF_081", "WREF_082", "WREF_083", "WREF_084", "WREF_085", "WREF_086", "WREF_087", "WREF_088", "WREF_089"],
+      "ABBY": ["ABBY_002", "ABBY_003", "ABBY_004", "ABBY_006", "ABBY_008", "ABBY_009", "ABBY_010", "ABBY_013", "ABBY_014", "ABBY_016", "ABBY_017", "ABBY_019", "ABBY_023", "ABBY_025", "ABBY_061", "ABBY_062", "ABBY_063", "ABBY_064", "ABBY_065", "ABBY_067", "ABBY_068", "ABBY_069", "ABBY_070", "ABBY_073", "ABBY_074", "ABBY_075", "ABBY_076", "ABBY_077"]
+    },
+    "all_mapped": {
+      "WREF": ["WREF_001", "WREF_002", "WREF_003", "WREF_004", "WREF_005", "WREF_007", "WREF_009", "WREF_010", "WREF_011", "WREF_012", "WREF_013", "WREF_014", "WREF_015", "WREF_016", "WREF_017", "WREF_018", "WREF_019", "WREF_020", "WREF_070", "WREF_071", "WREF_072", "WREF_073", "WREF_074", "WREF_075", "WREF_076", "WREF_077", "WREF_078", "WREF_079", "WREF_080", "WREF_081", "WREF_082", "WREF_083", "WREF_084", "WREF_085", "WREF_086", "WREF_087", "WREF_088", "WREF_089"],
+      "ABBY": ["ABBY_002", "ABBY_003", "ABBY_004", "ABBY_005", "ABBY_006", "ABBY_008", "ABBY_009", "ABBY_010", "ABBY_012", "ABBY_013", "ABBY_014", "ABBY_016", "ABBY_017", "ABBY_019", "ABBY_023", "ABBY_025", "ABBY_061", "ABBY_062", "ABBY_063", "ABBY_064", "ABBY_065", "ABBY_067", "ABBY_068", "ABBY_069", "ABBY_070", "ABBY_073", "ABBY_074", "ABBY_075", "ABBY_076", "ABBY_077"]
+    },
+    "relaxed": {
+      "WREF": ["WREF_001", "WREF_002", "WREF_003", "WREF_004", "WREF_005", "WREF_007", "WREF_008", "WREF_009", "WREF_010", "WREF_011", "WREF_012", "WREF_013", "WREF_014", "WREF_015", "WREF_016", "WREF_017", "WREF_018", "WREF_019", "WREF_020", "WREF_070", "WREF_071", "WREF_072", "WREF_073", "WREF_074", "WREF_075", "WREF_076", "WREF_077", "WREF_078", "WREF_079", "WREF_080", "WREF_081", "WREF_082", "WREF_083", "WREF_084", "WREF_085", "WREF_086", "WREF_087", "WREF_088", "WREF_089"],
+      "ABBY": ["ABBY_001", "ABBY_002", "ABBY_003", "ABBY_004", "ABBY_006", "ABBY_008", "ABBY_009", "ABBY_010", "ABBY_011", "ABBY_013", "ABBY_014", "ABBY_016", "ABBY_017", "ABBY_019", "ABBY_023", "ABBY_025", "ABBY_061", "ABBY_062", "ABBY_063", "ABBY_064", "ABBY_065", "ABBY_067", "ABBY_068", "ABBY_069", "ABBY_070", "ABBY_073", "ABBY_074", "ABBY_075", "ABBY_076", "ABBY_077"]
+    }
+  }
+}

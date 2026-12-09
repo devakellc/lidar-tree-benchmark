@@ -1,0 +1,647 @@
+{
+  "schema_version": 1,
+  "study": "MA-TreeSeg pilot, desk stage: inventory of the published assets",
+  "accessed_utc": "2026-12-08T05:20:24Z",
+  "mode": "offline: files checked against the pinned record of 2026-12-07T18:11:41Z with no network request",
+  "client": "user agent research-client with no account, token, cookie or referrer; no release file was installed, imported, executed or deserialised",
+  "record": {
+    "doi": "10.5061/dryad.7h44j108r",
+    "landing_page": "https://datadryad.org/dataset/doi:10.5061/dryad.7h44j108r",
+    "title": "TreeSegAgent: Agentic tree instance segmentation via a multi-anchor pipeline",
+    "dataset_id": 182546,
+    "version_id": 468145,
+    "version_number": 9,
+    "versions_listed": 1,
+    "version_status": "submitted",
+    "curation_status": "Published",
+    "publication_date": "2026-10-08",
+    "last_modification_date": "2026-10-08",
+    "licence": "https://spdx.org/licenses/CC0-1.0.html",
+    "storage_bytes": 566761448,
+    "primary_article": [
+      "https://doi.org/10.1111/2041-210x.70434"
+    ]
+  },
+  "metadata_responses": [],
+  "landing_page_links": null,
+  "summary": {
+    "files": 5,
+    "obtained": 5,
+    "not_obtained": 0
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "file_id": "5000415",
+      "bytes_published": 20286,
+      "mime": "text/markdown",
+      "digest_published": "7033d99f9369b133d2c556d52dc22a1fb0e8e3617eb721403d577b295738f7aa",
+      "digest_type": "sha-256",
+      "status": "obtained",
+      "attempts": [
+        {
+          "route": "local copy",
+          "url": null,
+          "http_status": null,
+          "result": "verified",
+          "response_bytes": 20286,
+          "response_sha256": "7033d99f9369b133d2c556d52dc22a1fb0e8e3617eb721403d577b295738f7aa",
+          "response_excerpt": null,
+          "content_type": null,
+          "server": null,
+          "error": null,
+          "kept_as": "FROM/README.md"
+        }
+      ],
+      "obtained_sha256": "7033d99f9369b133d2c556d52dc22a1fb0e8e3617eb721403d577b295738f7aa",
+      "unpacked": null
+    },
+    {
+      "path": "TreeLearn_sparse.zip",
+      "file_id": "5000375",
+      "bytes_published": 115901098,
+      "mime": "application/x-zip-compressed",
+      "digest_published": "98f067d2649c4b138a1ac0b37a23403d5f92b3756b116a4701ef5ac42a9978dc",
+      "digest_type": "sha-256",
+      "status": "obtained",
+      "attempts": [
+        {
+          "route": "local copy",
+          "url": null,
+          "http_status": null,
+          "result": "verified",
+          "response_bytes": 115901098,
+          "response_sha256": "98f067d2649c4b138a1ac0b37a23403d5f92b3756b116a4701ef5ac42a9978dc",
+          "response_excerpt": null,
+          "content_type": null,
+          "server": null,
+          "error": null,
+          "kept_as": "FROM/TreeLearn_sparse.zip"
+        }
+      ],
+      "obtained_sha256": "98f067d2649c4b138a1ac0b37a23403d5f92b3756b116a4701ef5ac42a9978dc",
+      "unpacked": {
+        "status": "unpacked",
+        "folder": "unpacked/TreeLearn_sparse",
+        "files": 19,
+        "bytes": 115974789,
+        "listing": "TreeLearn_sparse.listing.csv",
+        "listing_sha256": "2703bfe1767632c2a4e9733b633c33c353b9bdf70e132a39b2eb26f64aa17d52",
+        "members": [
+          {
+            "path": "TreeLearn_sparse/A1N.npz",
+            "bytes": 6140879,
+            "sha256": "b81043a9e866594ba3965ed633cd03e36020797dc1bc69c0dc54b92831ea18c1"
+          },
+          {
+            "path": "TreeLearn_sparse/A1W.npz",
+            "bytes": 6124161,
+            "sha256": "3824acd9be0d52d130ad0b71fc2ded89ee1817b2327455e43fa74b308454de70"
+          },
+          {
+            "path": "TreeLearn_sparse/G1N.npz",
+            "bytes": 6108981,
+            "sha256": "041df0bc3fb2e7f3a75624886ca07c3070b72b0dc472af4a85ee2df4bee97d4f"
+          },
+          {
+            "path": "TreeLearn_sparse/G1W.npz",
+            "bytes": 6100119,
+            "sha256": "faf84f54d1f3ba98ebea89087bad8e89d25b6bc11894af8ff5c3697ab3051097"
+          },
+          {
+            "path": "TreeLearn_sparse/G2N.npz",
+            "bytes": 6137210,
+            "sha256": "c743894b8072d4011f3ad8b07817983ed4a6a81d5125696cb501295a0267d5eb"
+          },
+          {
+            "path": "TreeLearn_sparse/G2W.npz",
+            "bytes": 6112784,
+            "sha256": "7450eb5b6b7a0d8492cf8d3b8d4417d215c416989ba203d096776a8f211525d0"
+          },
+          {
+            "path": "TreeLearn_sparse/G3N.npz",
+            "bytes": 6110945,
+            "sha256": "65ccb2317e47d74f3709af3792eb0c57f77df6a1714900af7b36cb9b8871bad5"
+          },
+          {
+            "path": "TreeLearn_sparse/G3W.npz",
+            "bytes": 6104262,
+            "sha256": "96aa779126a6097fea6c5d0800b138d8657e557bb9fb82de5d01f445d7b778df"
+          },
+          {
+            "path": "TreeLearn_sparse/G4N.npz",
+            "bytes": 6127683,
+            "sha256": "43238023e77a8abeda1549b8d7628ef50f18a6dbaa83dc111ec84405ee2e1dc4"
+          },
+          {
+            "path": "TreeLearn_sparse/G4W.npz",
+            "bytes": 6137367,
+            "sha256": "fa9db6d8675c52edd7181d4d6f5ce27c8969554b2217a9211f66b65a14e83ebf"
+          },
+          {
+            "path": "TreeLearn_sparse/L1N.npz",
+            "bytes": 6128013,
+            "sha256": "d6315bf5f0409fd02617c2d00400ab85d3e5a2ec002eec0bc2cbe93d0833a853"
+          },
+          {
+            "path": "TreeLearn_sparse/L1W.npz",
+            "bytes": 5829532,
+            "sha256": "0afb78c709568c5f588cf4eaedc1477060992750763039ea52e1204f499badf2"
+          },
+          {
+            "path": "TreeLearn_sparse/L2N.npz",
+            "bytes": 6114831,
+            "sha256": "95bfd2befe07a919092763ef89da9b3f3fd69836cf2fc99fc77ceeedcf008d3b"
+          },
+          {
+            "path": "TreeLearn_sparse/L2W.npz",
+            "bytes": 6133240,
+            "sha256": "f696c6e4fb5745ccb507ab5fce25f659efa7f827ddbbe577c675b4e985d76b1d"
+          },
+          {
+            "path": "TreeLearn_sparse/LG1.npz",
+            "bytes": 6120259,
+            "sha256": "a2af19a867a8dfc0c8764f2f0b056ad31e7738c872e88c576cd54ee061ca817d"
+          },
+          {
+            "path": "TreeLearn_sparse/LG2.npz",
+            "bytes": 6133608,
+            "sha256": "a738e1810ed36cb87da3d2afad8e44858be5c214b01fb9d2b128aaa393a3c08c"
+          },
+          {
+            "path": "TreeLearn_sparse/LG3.npz",
+            "bytes": 6111650,
+            "sha256": "1ed538f2e01c32e73c4d107684b77c91ec0409baa1f84df52ca96700452e206b"
+          },
+          {
+            "path": "TreeLearn_sparse/O1N.npz",
+            "bytes": 6091011,
+            "sha256": "d20301f4c2b69c7271f2d5308dbf66208721a2c8f4a21bc517aa3031180f02a9"
+          },
+          {
+            "path": "TreeLearn_sparse/O1W.npz",
+            "bytes": 6108254,
+            "sha256": "3be37cf1ef303a305c1841fc95dff37c12ef53aeaf9532c1b49375c6dbcebbda"
+          }
+        ]
+      }
+    },
+    {
+      "path": "TreeSegAgent.zip",
+      "file_id": "5000376",
+      "bytes_published": 273238,
+      "mime": "application/x-zip-compressed",
+      "digest_published": "6009f4e6117767b99a941a7839acfcfb090344e9a58b29962da7b3e20c193367",
+      "digest_type": "sha-256",
+      "status": "obtained",
+      "attempts": [
+        {
+          "route": "local copy",
+          "url": null,
+          "http_status": null,
+          "result": "verified",
+          "response_bytes": 273238,
+          "response_sha256": "6009f4e6117767b99a941a7839acfcfb090344e9a58b29962da7b3e20c193367",
+          "response_excerpt": null,
+          "content_type": null,
+          "server": null,
+          "error": null,
+          "kept_as": "FROM/TreeSegAgent.zip"
+        }
+      ],
+      "obtained_sha256": "6009f4e6117767b99a941a7839acfcfb090344e9a58b29962da7b3e20c193367",
+      "unpacked": {
+        "status": "unpacked",
+        "folder": "unpacked/TreeSegAgent",
+        "files": 49,
+        "bytes": 804568,
+        "listing": "TreeSegAgent.listing.csv",
+        "listing_sha256": "586f78b9058eb07031619e1f52bf67e13da60b251918340986ed38bbcebdbdda",
+        "members": [
+          {
+            "path": "TreeSegAgent/TreeSegAgent/MAPtreeseg/__init__.py",
+            "bytes": 48,
+            "sha256": "0133f651924a0fa337fb936fafc275ee529883a93ec17f199de960ad213dfc01"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/MAPtreeseg/__pycache__/__init__.cpython-39.pyc",
+            "bytes": 148,
+            "sha256": "20387f074ce59b27a2206437ab8a8c53c0ba8a5df0a7aa27f5d5808471c9016f"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/MAPtreeseg/dataset/__init__.py",
+            "bytes": 56,
+            "sha256": "9bebe9d11cb23366dc202c53cae01816b856256ee8aef25c2f539294af89bef5"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/MAPtreeseg/dataset/__pycache__/multi_anchor_dataset.cpython-39.pyc",
+            "bytes": 10192,
+            "sha256": "b35782946d367158f3d2d68875ddac6bb073c7acbb63772523277beb6edcddfd"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/MAPtreeseg/dataset/multi_anchor_dataset.py",
+            "bytes": 17407,
+            "sha256": "f15f01b6492dfbadc76a4af1dd7a57b7a4f26e4b1cea166f5c7479280ef527a7"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/MAPtreeseg/model/__init__.py",
+            "bytes": 61,
+            "sha256": "a41917347e14bb1147f9db5aeee911fa3552d2e3f74a6bdd18f9e8151a75b72c"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/MAPtreeseg/model/__pycache__/__init__.cpython-39.pyc",
+            "bytes": 222,
+            "sha256": "2484f023e08e987e309489fad4f7fbeefeac25b23fa4e1dfd0e381228821a258"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/MAPtreeseg/model/__pycache__/multi_anchor_head.cpython-39.pyc",
+            "bytes": 5457,
+            "sha256": "1ab6982ce8a5dd6d84674c0741f40891242df595c4b1a8ea5820a2cc50398c4b"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/MAPtreeseg/model/__pycache__/tree_learn_multi_anchor.cpython-39.pyc",
+            "bytes": 7915,
+            "sha256": "37f41be02f6f5f4dc7f664dde8630711595c7bb3b39a8ae9d31458259cf8b31d"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/MAPtreeseg/model/blocks.py",
+            "bytes": 5844,
+            "sha256": "d6c2e2fff70c3249531fb47756cc16a28585b6f060aeb280f77ec4e404d67999"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/MAPtreeseg/model/multi_anchor_head.py",
+            "bytes": 6821,
+            "sha256": "c71422e935943a6f867e5e79869909a7a09b0977f472d795d385d064e7f66d44"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/MAPtreeseg/model/tree_learn_multi_anchor.py",
+            "bytes": 13840,
+            "sha256": "733f5978805ebd272cac4cecf257b83195d28477c2332f2be65b6eb00530a163"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/MAPtreeseg/util/__init__.py",
+            "bytes": 332,
+            "sha256": "edb7d848982b1d912804ad6ce55710cbc546634efa23c7c933cd50815dbe7e25"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/MAPtreeseg/util/__pycache__/__init__.cpython-39.pyc",
+            "bytes": 427,
+            "sha256": "78fb185512bdde9e8bfc12c308843cd8715f03efaa1e65a7caa0a6c3c2eb3af2"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/MAPtreeseg/util/__pycache__/logger.cpython-39.pyc",
+            "bytes": 1746,
+            "sha256": "086cec9b858d33cb0cd3aef44a4bcfffd26395682aca62eac58aed5b5e42a953"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/MAPtreeseg/util/logger.py",
+            "bytes": 1519,
+            "sha256": "a175d0906ef3036f7c325d8d8aabfaeefee431c49251b7d11cf6cbb8c3b1c29e"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/MAPtreeseg/util/parser.py",
+            "bytes": 2569,
+            "sha256": "5bd63e6fbc7297b5754e7e37d28858f9300370e2e15641b0443778c9ad00ad69"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/MAPtreeseg/util/train.py",
+            "bytes": 4870,
+            "sha256": "72a3be911c2309f5b3572daafb78851e85d72ed99f5fa78fa3803fcf99b2549e"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/README.md",
+            "bytes": 3223,
+            "sha256": "4eaeabdd84b2f6ebfc883badbdec53f751f5ae3c704deba5aa185b23a08d0715"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/__pycache__/_evaluate_translate_addon.cpython-39.pyc",
+            "bytes": 27025,
+            "sha256": "6f00a9fb47bb9c7f77ca469f2a0aaae0804f1e59e793c9771dd422c2b128535d"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/__pycache__/_evaluate_translate_addon2.cpython-39.pyc",
+            "bytes": 29637,
+            "sha256": "de768b2c173459543968cf5838a4bbd2147d092170e1e8be518f3b5ca96d1d4c"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/__pycache__/analyze_scores.cpython-39.pyc",
+            "bytes": 1716,
+            "sha256": "52031e07d6f03b43ded0ad5b259db13785ad7183672a23bcfdb51bf3cc250189"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/__pycache__/evaluate_base_point_clustering.cpython-39.pyc",
+            "bytes": 68414,
+            "sha256": "61dad07ed2550eb37df7c777fe60c04347a0d6a3261ac34db5bd73a151797fac"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/__pycache__/extract_trees_by_height.cpython-39.pyc",
+            "bytes": 5257,
+            "sha256": "d6796565689e8203329293ed72320b38a58811b9a0fb18fa36e133f06b8caf0c"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/__pycache__/generate_test_prompts.cpython-39.pyc",
+            "bytes": 11313,
+            "sha256": "e02e0218804044c9bf0dd13d5847c69892200870a640ed5fd91d5c138c1d77c2"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/__pycache__/point_cloud_segmentation.cpython-39.pyc",
+            "bytes": 22523,
+            "sha256": "3d9569d87149d71615f27db865f05f55035376df4fcf00988acbcdc801f56b7d"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/__pycache__/test_agent_batch.cpython-312.pyc",
+            "bytes": 29140,
+            "sha256": "05f2b4772970f4ed3d97ab7f13365b7b9f924239af869ea6eae01f95d86987ed"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/__pycache__/test_agent_batch.cpython-39.pyc",
+            "bytes": 18407,
+            "sha256": "0f71b1c2eb67e4a125eb9c22ecbc399327dba9ea9ffd7d45b49cef687b8234a0"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/__pycache__/tree_agent.cpython-312.pyc",
+            "bytes": 55954,
+            "sha256": "fa802639e231705d64a14955ba4911b2054c88e16be73e1299857fc33a9f5004"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/__pycache__/tree_agent.cpython-39.pyc",
+            "bytes": 36610,
+            "sha256": "16c2f7ea520caae10becff22c8ffff241906043dd6f5dba80a6559588644ec1b"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/__pycache__/tree_agent_tools.cpython-39.pyc",
+            "bytes": 11645,
+            "sha256": "3a7040a7fbd3d39407544925deabfe5f0ed618e6105defd935c3e4d0ca129398"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/analyze_scores.py",
+            "bytes": 1253,
+            "sha256": "6e550014e2a53463ce0120ba444ae50a7e6dd42ec2db3596a203e08566c1d3b4"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/configs/_modular/dataset_test.yaml",
+            "bytes": 382,
+            "sha256": "cf357f4bbb9f23a68f05289bbe5f91c45934ccae8af9400eaaa0301752715cfc"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/configs/_modular/dataset_train.yaml",
+            "bytes": 558,
+            "sha256": "e29e1c804878a0ad70a8d8a99e10d2dfda0fb08d6b84a1841898abc2637052c0"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/configs/training/train_multi_anchor.yaml",
+            "bytes": 2696,
+            "sha256": "e1b43878a4bac97abc44d69fa0d40c2b586cde80369784ca53c3325ea044e1af"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/dem_extraction.py",
+            "bytes": 9066,
+            "sha256": "759beb82039d96f1896dda4285ef3e3ab0f3bcd1d9ac9ae61ac093a8fb238156"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/detect_base_points_from_cross_sections.py",
+            "bytes": 34337,
+            "sha256": "83500f7a63cf57e3fb0d7f2392055719dd7b2f4882a7ea5a89a85d8d86fc6765"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/evaluate_base_point_clustering.py",
+            "bytes": 138375,
+            "sha256": "60fbece04c5ee768aa5ea528fc63c96f63d442ebd6d6b5ea47b6fa2a414ca55d"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/extract_trees.py",
+            "bytes": 6479,
+            "sha256": "49b092a0360f9bfe07a05b2555b642701994f6b06874eaf9726022676e6d6155"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/extract_trees_by_height.py",
+            "bytes": 8167,
+            "sha256": "594911dc6783c3ed3696852d06b031afec5913b82a6dcc2458b622f0e6d3488d"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/generate_test_prompts.py",
+            "bytes": 15474,
+            "sha256": "91431637400fe10f9b45c586156ffdb35894973730f05d46997f3d9aebb739a4"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/point_cloud_segmentation.py",
+            "bytes": 46125,
+            "sha256": "00612acf8ec5aea2841b0e20a049ece41e11c701eea5bcd00d184f1fe45189d6"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/requirements.txt",
+            "bytes": 616,
+            "sha256": "c9144f1c4fef8032e69d5808e9faf25859a00c32947ce7e7d3cc8183ab6c475a"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/test_agent_batch.py",
+            "bytes": 23617,
+            "sha256": "e8aea7fa82ae331f4cc8c667faf5fb151ae64ec92d6b5130f268706e90501fde"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/tools/training/__pycache__/train_multi_anchor.cpython-39.pyc",
+            "bytes": 12887,
+            "sha256": "da8b2ce3e84aca640a9f0a5550392eecb1c7c0a509a5fb5426742d71a9caaf93"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/tools/training/train_multi_anchor.py",
+            "bytes": 21752,
+            "sha256": "869a3ee4f104050522386e89cfa003ad132a77b001388cc7ff5d654e65e4ea3d"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/tree_agent.py",
+            "bytes": 62578,
+            "sha256": "5354ebbe3cb8aa792fc8b56f63eac9af49856bcc61beb6a36d6c17c4583039a4"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/tree_agent_multi_anchor_chat.py",
+            "bytes": 5231,
+            "sha256": "edbfffc1beceebff3cc1f9d28bb9021a1c662a583d6e97c5a13f1dc3a690a343"
+          },
+          {
+            "path": "TreeSegAgent/TreeSegAgent/tree_agent_tools.py",
+            "bytes": 14637,
+            "sha256": "1bcce911bb25d691b7050ab12cb9e33b6df4d6e23468544af6506546040e8f76"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data_pth_and_demo.zip",
+      "file_id": "5000373",
+      "bytes_published": 450463388,
+      "mime": "application/x-zip-compressed",
+      "digest_published": "b89de7995c8e9f144eff45c80753caab333cabef9df8784b9217189a64450e9a",
+      "digest_type": "sha-256",
+      "status": "obtained",
+      "attempts": [
+        {
+          "route": "local copy",
+          "url": null,
+          "http_status": null,
+          "result": "verified",
+          "response_bytes": 450463388,
+          "response_sha256": "b89de7995c8e9f144eff45c80753caab333cabef9df8784b9217189a64450e9a",
+          "response_excerpt": null,
+          "content_type": null,
+          "server": null,
+          "error": null,
+          "kept_as": "FROM/data_pth_and_demo.zip"
+        }
+      ],
+      "obtained_sha256": "b89de7995c8e9f144eff45c80753caab333cabef9df8784b9217189a64450e9a",
+      "unpacked": {
+        "status": "unpacked",
+        "folder": "unpacked/data_pth_and_demo",
+        "files": 3,
+        "bytes": 482325045,
+        "listing": "data_pth_and_demo.listing.csv",
+        "listing_sha256": "9ae8eae5bc6b36d03e393a61676cf271a25db8d91a00be62a5f5c9f19e0ae443",
+        "members": [
+          {
+            "path": "data_pth_and_demo/data_pth_and_demo/NIBIO.pth",
+            "bytes": 362352555,
+            "sha256": "a17b5ce5f893ac8913ccf48f510bbceff1f49ea2df9efb1dbf73d85704dc9828"
+          },
+          {
+            "path": "data_pth_and_demo/data_pth_and_demo/Treesegagentdemo.mp4",
+            "bytes": 49296238,
+            "sha256": "9e763208414981e43fe707e22088917e1147b57585f188f004d57f767e504ea9"
+          },
+          {
+            "path": "data_pth_and_demo/data_pth_and_demo/plot_23_annotated.npz",
+            "bytes": 70676252,
+            "sha256": "871fe4e4251bd31d2998c1ef8cfb4e9181d88c56be79dd5d1ae8abe27137db38"
+          }
+        ]
+      }
+    },
+    {
+      "path": "test_prompts_and_result.zip",
+      "file_id": "5000374",
+      "bytes_published": 103438,
+      "mime": "application/x-zip-compressed",
+      "digest_published": "8b178e2a0c2e080e72afbd989fa22a1751a6a4bdf7c109f986e72d946f4a7abe",
+      "digest_type": "sha-256",
+      "status": "obtained",
+      "attempts": [
+        {
+          "route": "local copy",
+          "url": null,
+          "http_status": null,
+          "result": "verified",
+          "response_bytes": 103438,
+          "response_sha256": "8b178e2a0c2e080e72afbd989fa22a1751a6a4bdf7c109f986e72d946f4a7abe",
+          "response_excerpt": null,
+          "content_type": null,
+          "server": null,
+          "error": null,
+          "kept_as": "FROM/test_prompts_and_result.zip"
+        }
+      ],
+      "obtained_sha256": "8b178e2a0c2e080e72afbd989fa22a1751a6a4bdf7c109f986e72d946f4a7abe",
+      "unpacked": {
+        "status": "unpacked",
+        "folder": "unpacked/test_prompts_and_result",
+        "files": 16,
+        "bytes": 2713800,
+        "listing": "test_prompts_and_result.listing.csv",
+        "listing_sha256": "f9ddd5474a7ce869e75d03698cfc1657597f64db9ffaf402d6fe314779ceb8a5",
+        "members": [
+          {
+            "path": "test_prompts_and_result/result_for_prompt_tests/detailed_results.json",
+            "bytes": 1986426,
+            "sha256": "43a5f747787fc5e19d3b76057bbeec3de23a50e5687092bd6f90730e312e6ba6"
+          },
+          {
+            "path": "test_prompts_and_result/result_for_prompt_tests/low_score_cases.json",
+            "bytes": 3812,
+            "sha256": "b5a237a3f4b2f85f7dadab68987e77ae1dcea75c049bbaa5fae07e9f86644019"
+          },
+          {
+            "path": "test_prompts_and_result/result_for_prompt_tests/report.txt",
+            "bytes": 3013,
+            "sha256": "79f25414f94ed49d4be1fb5edd3a15a4c533ae11848293871fd2f5a5a06d3c4b"
+          },
+          {
+            "path": "test_prompts_and_result/result_for_prompt_tests/summary.json",
+            "bytes": 485,
+            "sha256": "f5c867a4a8754f14a5b2947f9cfb337dcce1187c18cd5ca82e4c7102526e464b"
+          },
+          {
+            "path": "test_prompts_and_result/test_prompts_for_we_prompt_based_benchmark/all_prompts.json",
+            "bytes": 206270,
+            "sha256": "895201ff9b18d42a354754dd587e329a243fcfe9e5dde6d5e2744946f1e68231"
+          },
+          {
+            "path": "test_prompts_and_result/test_prompts_for_we_prompt_based_benchmark/all_prompts.txt",
+            "bytes": 105920,
+            "sha256": "22e2e8239df02a9754d849a0ab5bd4212273d256b48c3a3cfe984add6950bc6b"
+          },
+          {
+            "path": "test_prompts_and_result/test_prompts_for_we_prompt_based_benchmark/basic_prompts.json",
+            "bytes": 172890,
+            "sha256": "2ed6156b8116403b1a9717a80973bc1636ecbd7b898307ec39541d9b3114362d"
+          },
+          {
+            "path": "test_prompts_and_result/test_prompts_for_we_prompt_based_benchmark/category1_single_task.txt",
+            "bytes": 36119,
+            "sha256": "dc0cfa1eebc5da56936fe10bf1aba2f144369c662c2dac7631e8f62f5fdc7133"
+          },
+          {
+            "path": "test_prompts_and_result/test_prompts_for_we_prompt_based_benchmark/category2_multi_task.txt",
+            "bytes": 30020,
+            "sha256": "55b1dff26957067cec63d96dab740f00557b70fcfbf816f354d9012b3b53bd11"
+          },
+          {
+            "path": "test_prompts_and_result/test_prompts_for_we_prompt_based_benchmark/category3_step_order.txt",
+            "bytes": 15940,
+            "sha256": "0b6a197b629b455af4b5d4a91c5293aa7e1df2b3160c05c0da514b355ee7c8e4"
+          },
+          {
+            "path": "test_prompts_and_result/test_prompts_for_we_prompt_based_benchmark/category4_parameter_extraction.txt",
+            "bytes": 11001,
+            "sha256": "da5483974dcad9a7c8da69f2924902ca86497e7165e764299dc581ad087bda47"
+          },
+          {
+            "path": "test_prompts_and_result/test_prompts_for_we_prompt_based_benchmark/category5_edge_cases.txt",
+            "bytes": 348,
+            "sha256": "6cb8404631eeb2576774ed0bdfc75065b717f6adde87b30adb6abf1d6e1b94c3"
+          },
+          {
+            "path": "test_prompts_and_result/test_prompts_for_we_prompt_based_benchmark/category6_natural_language.txt",
+            "bytes": 12492,
+            "sha256": "d9dd858c0d9e93748d194a89e9959517dce0fc0c9a0d2489d0e785043b3b411a"
+          },
+          {
+            "path": "test_prompts_and_result/test_prompts_for_we_prompt_based_benchmark/combined_prompts.json",
+            "bytes": 33382,
+            "sha256": "150e6326a7a99965cb87135e141547b0ee272440a0dcb7ad6e51c2f25e2f6f8f"
+          },
+          {
+            "path": "test_prompts_and_result/test_prompts_for_we_prompt_based_benchmark/dimension_test_prompts.txt",
+            "bytes": 2078,
+            "sha256": "91187442a6c7d8680fd20623390d63ab285694726c8d6a1da8046914900b58f2"
+          },
+          {
+            "path": "test_prompts_and_result/test_prompts_for_we_prompt_based_benchmark/prompts.csv",
+            "bytes": 93604,
+            "sha256": "8c3896eceb7ad63992e3e2ebb65b18ee67a139f26a5b0303005ab1491e88045c"
+          }
+        ]
+      }
+    }
+  ],
+  "dataset_routes": [],
+  "linked": [
+    {
+      "name": "sam_vit_h_4b8939.pth",
+      "url": "https://dl.fbaipublicfiles.com/segment_anything/sam_vit_h_4b8939.pth",
+      "linked_from": "the deposit's README (landing page), through https://github.com/facebookresearch/segment-anything#model-checkpoints",
+      "head_status": 200,
+      "content_length": 2564550879,
+      "last_modified": "Tue, 04 Apr 2023 06:56:46 GMT",
+      "downloaded": false
+    }
+  ]
+}

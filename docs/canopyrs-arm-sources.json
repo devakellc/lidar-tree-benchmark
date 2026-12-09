@@ -1,0 +1,887 @@
+{
+ "schema_version": 1,
+ "study": "CanopyRS imagery arm: desk stage",
+ "scope": "Metadata only. The pinned revisions of the CanopyRS code, of the two code repositories its detectors depend on, of the two CanopyRS detectors the arm will run and of the DeepForest weights the comparator arm used. Nothing was installed, built or run, no model weights were downloaded and no detector was run. For files the Hub stores with Git LFS, lfs_sha256 is the SHA-256 the Hub publishes for the file's content; for the small text files the Hub publishes only the git blob id (blob_id, the SHA-1 of the git object). For GitHub files, sha1 is the git blob id of the file at the pinned commit; for a submodule it is the pinned commit of that submodule.",
+ "protocol": "docs/canopyrs-arm-protocol.md",
+ "check_command": "python3 scripts/inventory_canopyrs_sources.py MODE=check",
+ "client": {
+  "user_agent": "canopyrs-inventory-client",
+  "credentials": "none"
+ },
+ "documents_read": [
+  {
+   "what": "SelvaBox paper, arXiv 2507.00170 version 2 (HTML); Table 5 gives the NeonTreeEvaluation figures, Tables 3, 13, 15 and 19 the resolutions, NMS settings and preprocessing",
+   "url": "https://arxiv.org/html/2507.00170v2",
+   "retrieved_utc": "2026-12-07T17:35:09Z",
+   "bytes": 856232,
+   "sha256": "2459d47a6e8356130238797a69a02276f7fbb0e6b66d5da6642b22e5e468101b",
+   "local_copy": "work/canopyrs_arm/sources/selvabox_v2.html"
+  },
+  {
+   "what": "SelvaBox paper, arXiv 2507.00170 version 1 (HTML); Table 6 gives the same NeonTreeEvaluation figures",
+   "url": "https://arxiv.org/html/2507.00170v1",
+   "retrieved_utc": "2026-12-07T17:45:13Z",
+   "bytes": 678483,
+   "sha256": "9105ba168eae3929951a1610d54bf5345cdf7c315c23e501f441d97e7bfffb24",
+   "local_copy": "work/canopyrs_arm/sources/selvabox_v1.html"
+  },
+  {
+   "what": "arXiv metadata of 2507.00170: version 2 is the latest, updated 2026-02-27",
+   "url": "https://export.arxiv.org/api/query?id_list=2507.00170",
+   "retrieved_utc": "2026-12-07T17:35:03Z",
+   "bytes": 3249,
+   "sha256": "8c581ae695baa110236a93bd455b3b81da3dc9d39cfa7deb1de0b02e4474583a",
+   "local_copy": "work/canopyrs_arm/sources/arxiv_2507.00170_api.xml"
+  },
+  {
+   "what": "MillionTrees leaderboard, documentation 0.12.0, scores on MillionTrees data v0.25",
+   "url": "https://milliontrees.idtrees.org/en/latest/leaderboard.html",
+   "retrieved_utc": "2026-12-07T17:35:59Z",
+   "bytes": 53395,
+   "sha256": "2aede7c728ec8b295a26ec889ea094ad6e617adaa9bce81c9a61c8916081f086",
+   "local_copy": "work/canopyrs_arm/sources/milliontrees_leaderboard.html"
+  },
+  {
+   "what": "Zenodo record 5914554: Data for the NeonTreeEvaluation Benchmark, version 0.2.2, the NEON source CanopyRS parses",
+   "url": "https://zenodo.org/api/records/5914554",
+   "retrieved_utc": "2026-12-07T17:37:25Z",
+   "bytes": 5069,
+   "sha256": "8d5035cd129ba7cc08d6c8f00fd0520d2164a5f60d1b2c19f6896dc51ac713f0",
+   "local_copy": "work/canopyrs_arm/sources/zenodo_5914554.json"
+  },
+  {
+   "what": "Zenodo record 11617167: OAM-TCD version 1.0.0",
+   "url": "https://zenodo.org/api/records/11617167",
+   "retrieved_utc": "2026-12-07T17:42:23Z",
+   "bytes": 9104,
+   "sha256": "e73458ff76c7ab174a89b1a7ed4a2a71654f805a9b8bee0986413340baefb321",
+   "local_copy": "work/canopyrs_arm/sources/zenodo_11617167.json"
+  },
+  {
+   "what": "OAM-TCD image metadata (train_meta.json and test_meta.json, with image locations); Zenodo lists MD5 504b4e48d621f03972e3e4f2b1105e79",
+   "url": "https://zenodo.org/records/11617167/files/meta.tar.gz",
+   "retrieved_utc": "2026-12-07T17:43:05Z",
+   "bytes": 354014,
+   "sha256": "c63e93565f9319553586a6949e19c0b501498f5a72e26fb11c8422f52985d7ef",
+   "local_copy": "work/canopyrs_arm/sources/oamtcd_meta/meta.tar.gz"
+  },
+  {
+   "what": "Hub dataset statistics of CanopyRS/NeonTreeEvaluation (dataset revision 0faba9ebcef27a94cd0923fc00b25cc34662306d), train split: tiles per NEON raster",
+   "url": "https://datasets-server.huggingface.co/statistics?dataset=CanopyRS/NeonTreeEvaluation&config=default&split=train",
+   "retrieved_utc": "2026-12-07T17:37:44Z",
+   "bytes": 2243,
+   "sha256": "bd00005af7e887e7e4c9e7b3379e2ca22cc022635bf49c2b849cd0d7899bfe78",
+   "local_copy": "work/canopyrs_arm/meta/hf_nte_stats_train.json"
+  },
+  {
+   "what": "The same statistics, validation split",
+   "url": "https://datasets-server.huggingface.co/statistics?dataset=CanopyRS/NeonTreeEvaluation&config=default&split=validation",
+   "retrieved_utc": "2026-12-07T17:37:45Z",
+   "bytes": 2157,
+   "sha256": "865f15f4cf0a83b5b07067f925df70fb3e613a893a97d0b08bccf4b3f505a871",
+   "local_copy": "work/canopyrs_arm/meta/hf_nte_stats_validation.json"
+  },
+  {
+   "what": "Rows 0 to 99 of the test split of CanopyRS/NeonTreeEvaluation (tile names only were read)",
+   "url": "https://datasets-server.huggingface.co/rows?dataset=CanopyRS/NeonTreeEvaluation&config=default&split=test&offset=0&length=100",
+   "retrieved_utc": "2026-12-07T17:38:13Z",
+   "bytes": 218221,
+   "sha256": "42d9cdcece1579290472e3781983058b1cb37449efe5d8f59c18108ba0a033a8",
+   "local_copy": "work/canopyrs_arm/meta/hf_nte_test_rows_0.json"
+  },
+  {
+   "what": "Rows 100 to 193 of the same test split",
+   "url": "https://datasets-server.huggingface.co/rows?dataset=CanopyRS/NeonTreeEvaluation&config=default&split=test&offset=100&length=100",
+   "retrieved_utc": "2026-12-07T17:38:16Z",
+   "bytes": 270831,
+   "sha256": "65884b16312b3bafb0ee9e2448992353db99b792161da82d1dccb6d123dd7b84",
+   "local_copy": "work/canopyrs_arm/meta/hf_nte_test_rows_100.json"
+  }
+ ],
+ "documents_note": "retrieved_utc, bytes and sha256 identify the copy that was read; web pages can change. Only the model metadata above is re-checked by the script.",
+ "container_base_candidate": {
+  "image": "pytorch/pytorch:2.7.1-cuda12.8-cudnn9-devel",
+  "platform": "linux/amd64",
+  "digest": "sha256:3d614dfd422b7e43647491cbf07d6acc516c032fc49c594a94afdebd52552fb9",
+  "source": "https://hub.docker.com/v2/repositories/pytorch/pytorch/tags/2.7.1-cuda12.8-cudnn9-devel",
+  "retrieved_utc": "2026-12-07T17:44:03Z",
+  "status": "Planned base of the run container; not pulled. The digest is the one Docker Hub listed for the tag on the access date. The build pulls by digest and records the resulting local image ID."
+ },
+ "written_utc": "2026-12-07T18:03:14Z",
+ "huggingface": [
+  {
+   "role": "multi-dataset detector: DINO with a Swin-L 384 backbone, trained on NeonTreeEvaluation, QuebecTrees, OAM-TCD and SelvaBox",
+   "repository": "CanopyRS/dino-swin-l-384-multi-NQOS",
+   "url": "https://huggingface.co/CanopyRS/dino-swin-l-384-multi-NQOS",
+   "revision": "b7fba7c6ccc150a26c4a0fbb8d7575939601b664",
+   "weights_file": "model_best.pth",
+   "upstream_detector_config": "canopyrs/config/detectors/dino_swinL_multi_NQOS.yaml",
+   "upstream_preset": "canopyrs/config/pipelines/preset_det_multi_NQOS_dino_swinL.yaml",
+   "revision_date": "2025-05-15T20:23:32.000Z",
+   "licence_tag": "apache-2.0",
+   "gated": false,
+   "accessed_utc": "2026-12-07T18:03:15Z",
+   "files": [
+    {
+     "path": ".gitattributes",
+     "size": 1519,
+     "blob_id": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+     "lfs_sha256": null
+    },
+    {
+     "path": "README.md",
+     "size": 31,
+     "blob_id": "7b95401dc46245ac339fc25059d4a56d90b4cde5",
+     "lfs_sha256": null
+    },
+    {
+     "path": "aggregator.yaml",
+     "size": 101,
+     "blob_id": "70d6f586babf8160be1210b3a9a914bd75762235",
+     "lfs_sha256": null
+    },
+    {
+     "path": "detector.yaml",
+     "size": 1621,
+     "blob_id": "7af2b2b3cd8df937448a35d70d1d4f8bb4338737",
+     "lfs_sha256": null
+    },
+    {
+     "path": "model_best.pth",
+     "size": 2622868490,
+     "blob_id": "c9caa55f1a57cae443073ebe23ea87178fe92948",
+     "lfs_sha256": "84e8a6883f6fd7c68a0eec7fc5bd4f26810d860fa620858ad3b8d0e8d8c2a73f"
+    },
+    {
+     "path": "tilerizer.yaml",
+     "size": 76,
+     "blob_id": "4d3aa8c0d350a948009dd7ca0ffecac96440aa4f",
+     "lfs_sha256": null
+    }
+   ],
+   "main_at_access": "b7fba7c6ccc150a26c4a0fbb8d7575939601b664"
+  },
+  {
+   "role": "SelvaBox-only detector: DINO with a ResNet-50 backbone, trained at a single resolution of 6 cm per pixel on SelvaBox",
+   "repository": "CanopyRS/dino-resnet50-single-6p0cm-S",
+   "url": "https://huggingface.co/CanopyRS/dino-resnet50-single-6p0cm-S",
+   "revision": "e6c8737e668aafb3e26d7af02b98a10e34637f9d",
+   "weights_file": "model_best.pth",
+   "upstream_detector_config": "canopyrs/config/detectors/dino_r50_single_S.yaml",
+   "upstream_preset": "canopyrs/config/pipelines/preset_det_single_S_dino_r50.yaml",
+   "revision_date": "2025-05-15T20:25:43.000Z",
+   "licence_tag": "apache-2.0",
+   "gated": false,
+   "accessed_utc": "2026-12-07T18:03:16Z",
+   "files": [
+    {
+     "path": ".gitattributes",
+     "size": 1519,
+     "blob_id": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+     "lfs_sha256": null
+    },
+    {
+     "path": "README.md",
+     "size": 31,
+     "blob_id": "7b95401dc46245ac339fc25059d4a56d90b4cde5",
+     "lfs_sha256": null
+    },
+    {
+     "path": "aggregator.yaml",
+     "size": 102,
+     "blob_id": "c655876868fa821ebca8e1e9dd3baa23c96549c1",
+     "lfs_sha256": null
+    },
+    {
+     "path": "detector.yaml",
+     "size": 1568,
+     "blob_id": "3c5f71f3cf0ddea0fba353650f854b23a1bf69f9",
+     "lfs_sha256": null
+    },
+    {
+     "path": "model_best.pth",
+     "size": 570746177,
+     "blob_id": "f090d7c1696a0333dcecd9c21c8e8415800c93c7",
+     "lfs_sha256": "bf025357242a44db6d2bf30cfc2e80ebd18f57cb6a88e19b0c61fdec75c965ea"
+    },
+    {
+     "path": "tilerizer.yaml",
+     "size": 75,
+     "blob_id": "183463f70ab9e5c1f57434060ba5a93921894158",
+     "lfs_sha256": null
+    }
+   ],
+   "main_at_access": "e6c8737e668aafb3e26d7af02b98a10e34637f9d"
+  },
+  {
+   "role": "comparator: DeepForest release weights, as recorded for the benchmark's DeepForest arm",
+   "repository": "weecology/deepforest-tree",
+   "url": "https://huggingface.co/weecology/deepforest-tree",
+   "revision": "cc21436bc5d572dde8ff5f93c1e71a32f563cace",
+   "weights_file": "model.safetensors",
+   "recorded_in": "docs/model-provenance.json",
+   "revision_date": "2024-09-20T14:07:58.000Z",
+   "licence_tag": "mit",
+   "gated": false,
+   "accessed_utc": "2026-12-07T18:03:17Z",
+   "files": [
+    {
+     "path": ".gitattributes",
+     "size": 1519,
+     "blob_id": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+     "lfs_sha256": null
+    },
+    {
+     "path": "NEON.pt",
+     "size": 129127473,
+     "blob_id": "62a331daf9b8bbd6e54e22b14bbcd70a7581356e",
+     "lfs_sha256": "6d2194194daa694ce99c3daff8d53a95722d5856337466263e9a1bd23f8d282a"
+    },
+    {
+     "path": "README.md",
+     "size": 779,
+     "blob_id": "cfc4752b37a6a5ae9fb18411a64fe2d4f6eb275a",
+     "lfs_sha256": null
+    },
+    {
+     "path": "config.json",
+     "size": 235,
+     "blob_id": "d26c4515573ef06e940848cc86f9817c84f73ceb",
+     "lfs_sha256": null
+    },
+    {
+     "path": "model.safetensors",
+     "size": 129049980,
+     "blob_id": "89654ca63423eca4e8064f2007c6290bb00cf393",
+     "lfs_sha256": "d37a7af0b5ba2754282a80d41b4c7b66e8c7149234df5bf3f41bdaf57d329fc8"
+    }
+   ],
+   "main_at_access": "cc21436bc5d572dde8ff5f93c1e71a32f563cace"
+  }
+ ],
+ "github": [
+  {
+   "role": "CanopyRS pipeline code (tiling, detection, aggregation, presets and the NeonTreeEvaluation training areas)",
+   "repository": "hugobaudchon/CanopyRS",
+   "url": "https://github.com/hugobaudchon/CanopyRS",
+   "commit": "86cf19ef3b5d8103e0d9d1c7cb03e9419b0abdea",
+   "branch_at_access": "main",
+   "nearest_release": "v0.5.0-alpha.3 at 233445691103882ef74446efb8638ea15d3cc019, ten commits behind the pinned commit; the ten commits change documentation, the README and one path lookup in the detrex training code",
+   "tracked_paths": [
+    ".gitmodules",
+    "LICENSE",
+    "README.md",
+    "docs/getting-started/installation.md",
+    "docs/user-guide/model-zoo.md",
+    "docs/user-guide/presets.md",
+    "infer.py",
+    "pyproject.toml",
+    "canopyrs/config/detectors/dino_r50_single_S.yaml",
+    "canopyrs/config/detectors/dino_swinL_multi_NQOS.yaml",
+    "canopyrs/config/detectors/fasterrcnn_r50_single_S.yaml",
+    "canopyrs/config/pipelines/preset_det_multi_NQOS_dino_swinL.yaml",
+    "canopyrs/config/pipelines/preset_det_single_S_dino_r50.yaml",
+    "canopyrs/config/pipelines/preset_det_single_S_fasterrcnn_r50.yaml",
+    "canopyrs/config/segmenters/detectree2_flexi.yaml",
+    "canopyrs/data/detection/preprocessed_datasets.py",
+    "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/aois/",
+    "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/neon_tree_evaluation.py",
+    "canopyrs/engine/components/aggregator.py",
+    "canopyrs/engine/components/detector.py",
+    "canopyrs/engine/components/tilerizer.py",
+    "canopyrs/engine/config_parsers/aggregator.py",
+    "canopyrs/engine/config_parsers/base.py",
+    "canopyrs/engine/config_parsers/detector.py",
+    "canopyrs/engine/config_parsers/tilerizer.py",
+    "canopyrs/engine/models/__init__.py",
+    "canopyrs/engine/models/detector/detector_base.py",
+    "canopyrs/engine/models/detector/detectron2_infer.py",
+    "canopyrs/engine/models/detector/pt_faster_rcnn.py",
+    "canopyrs/engine/models/detector/train_detectron2/augmentation.py",
+    "canopyrs/engine/models/detector/train_detectron2/train_detectron2.py",
+    "canopyrs/engine/models/detector/train_detectron2/train_detrex.py",
+    "canopyrs/engine/models/segmenter/sam3.py",
+    "canopyrs/engine/pipeline.py",
+    "canopyrs/engine/raster_validation.py",
+    "detrex"
+   ],
+   "commit_date": "2026-09-05T19:25:12Z",
+   "accessed_utc": "2026-12-07T18:03:18Z",
+   "files": [
+    {
+     "path": ".gitmodules",
+     "type": "blob",
+     "sha1": "aab086c4a5f4ad97868455e9e06d65de3c2843de",
+     "size": 86
+    },
+    {
+     "path": "LICENSE",
+     "type": "blob",
+     "sha1": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+     "size": 11357
+    },
+    {
+     "path": "README.md",
+     "type": "blob",
+     "sha1": "49d92b277a7da192fd2d52d7e6c6965cf320acf1",
+     "size": 4750
+    },
+    {
+     "path": "canopyrs/config/detectors/dino_r50_single_S.yaml",
+     "type": "blob",
+     "sha1": "7098a5518d1f0c467910f15e24b1d03af1b0942d",
+     "size": 1581
+    },
+    {
+     "path": "canopyrs/config/detectors/dino_swinL_multi_NQOS.yaml",
+     "type": "blob",
+     "sha1": "0c3e47f511b93834a1aef06a55d6cf9c14f7140e",
+     "size": 1634
+    },
+    {
+     "path": "canopyrs/config/detectors/fasterrcnn_r50_single_S.yaml",
+     "type": "blob",
+     "sha1": "55f005098a671d23f29f9c84032fba10b08787e0",
+     "size": 1591
+    },
+    {
+     "path": "canopyrs/config/pipelines/preset_det_multi_NQOS_dino_swinL.yaml",
+     "type": "blob",
+     "sha1": "765093bf90bf60a2f6137d1297c0d0ed3841d41a",
+     "size": 369
+    },
+    {
+     "path": "canopyrs/config/pipelines/preset_det_single_S_dino_r50.yaml",
+     "type": "blob",
+     "sha1": "066727ff0c2bbb964dffb7ba056e00d5e2835dda",
+     "size": 366
+    },
+    {
+     "path": "canopyrs/config/pipelines/preset_det_single_S_fasterrcnn_r50.yaml",
+     "type": "blob",
+     "sha1": "fc6d247fcc1287339d8a2f3015d6851417a821fc",
+     "size": 368
+    },
+    {
+     "path": "canopyrs/config/segmenters/detectree2_flexi.yaml",
+     "type": "blob",
+     "sha1": "a17c41ce2946a11a3fc4d4b4ed0e16f696d69c2c",
+     "size": 182
+    },
+    {
+     "path": "canopyrs/data/detection/preprocessed_datasets.py",
+     "type": "blob",
+     "sha1": "0158e1daa7a3a8cb74cb653c721230ed682b5f3d",
+     "size": 25779
+    },
+    {
+     "path": "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/aois/2018_BART_4_322000_4882000_image_crop_aoi_train.gpkg",
+     "type": "blob",
+     "sha1": "32228d2309bdc7eed5ce4ff8450864a3a764e0bd",
+     "size": 98304
+    },
+    {
+     "path": "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/aois/2018_BART_4_322000_4882000_image_crop_aoi_valid.gpkg",
+     "type": "blob",
+     "sha1": "c5d9c796ad97df6becaa7b17efad179d21b942fb",
+     "size": 98304
+    },
+    {
+     "path": "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/aois/2018_HARV_5_733000_4698000_image_crop_aoi_train.gpkg",
+     "type": "blob",
+     "sha1": "ec122dcdc37173471be0b39c0f3514d947e281c1",
+     "size": 98304
+    },
+    {
+     "path": "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/aois/2018_HARV_5_733000_4698000_image_crop_aoi_valid.gpkg",
+     "type": "blob",
+     "sha1": "fb8c1b5849ba1835b55c5e0f53e0edce98001077",
+     "size": 98304
+    },
+    {
+     "path": "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/aois/2018_JERC_4_742000_3451000_image_crop_aoi_train.gpkg",
+     "type": "blob",
+     "sha1": "4f9265bad18cdf2cc3a9376112324b18b31857b3",
+     "size": 98304
+    },
+    {
+     "path": "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/aois/2018_JERC_4_742000_3451000_image_crop_aoi_valid.gpkg",
+     "type": "blob",
+     "sha1": "5c5ae8944fff58e5b403219e059ca6202826585f",
+     "size": 98304
+    },
+    {
+     "path": "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/aois/2018_MLBS_3_541000_4140000_image_crop2_aoi_train.gpkg",
+     "type": "blob",
+     "sha1": "5494ea2863f030473beba7e783c89f0cd0cff0c5",
+     "size": 98304
+    },
+    {
+     "path": "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/aois/2018_MLBS_3_541000_4140000_image_crop2_aoi_valid.gpkg",
+     "type": "blob",
+     "sha1": "810fdfdbca0fff3e3d4b4de6b596aaff3cd925a0",
+     "size": 98304
+    },
+    {
+     "path": "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/aois/2018_MLBS_3_541000_4140000_image_crop_aoi_train.gpkg",
+     "type": "blob",
+     "sha1": "8ef3e24cfe3d22bdeda4426e201fca6bde303cea",
+     "size": 98304
+    },
+    {
+     "path": "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/aois/2018_MLBS_3_541000_4140000_image_crop_aoi_valid.gpkg",
+     "type": "blob",
+     "sha1": "3a90909bd9c030de919ac5eec1cd33a14768b775",
+     "size": 98304
+    },
+    {
+     "path": "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/aois/2018_NIWO_2_450000_4426000_image_crop_aoi_train.gpkg",
+     "type": "blob",
+     "sha1": "75920ad40948a2ca53a9a3ec6f3832d00e0d2383",
+     "size": 98304
+    },
+    {
+     "path": "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/aois/2018_NIWO_2_450000_4426000_image_crop_aoi_valid.gpkg",
+     "type": "blob",
+     "sha1": "f9ece216c789a51d890e700b712a5a00af97b13d",
+     "size": 98304
+    },
+    {
+     "path": "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/aois/2018_OSBS_4_405000_3286000_image_aoi_train.gpkg",
+     "type": "blob",
+     "sha1": "7935c7fefde95ba0f0c433c4311f0bd1754837b6",
+     "size": 98304
+    },
+    {
+     "path": "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/aois/2018_OSBS_4_405000_3286000_image_aoi_valid.gpkg",
+     "type": "blob",
+     "sha1": "612925c27245cbaebbb356839db936f3875ec2fc",
+     "size": 98304
+    },
+    {
+     "path": "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/aois/2018_SJER_3_258000_4106000_image_aoi_train.gpkg",
+     "type": "blob",
+     "sha1": "dd9267eb70791a15c7e17aa0754bd599b04b9fa7",
+     "size": 98304
+    },
+    {
+     "path": "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/aois/2018_SJER_3_258000_4106000_image_aoi_valid.gpkg",
+     "type": "blob",
+     "sha1": "4cfc707a678f580ad9ccc94e03605589ad6c5a9e",
+     "size": 98304
+    },
+    {
+     "path": "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/aois/2018_SJER_3_259000_4110000_image_aoi_train.gpkg",
+     "type": "blob",
+     "sha1": "372a39aa72367291a19975aaa88d86516629945d",
+     "size": 98304
+    },
+    {
+     "path": "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/aois/2018_SJER_3_259000_4110000_image_aoi_valid.gpkg",
+     "type": "blob",
+     "sha1": "bb4e6d842135a33ed4cbb9f21189f49313625bf0",
+     "size": 98304
+    },
+    {
+     "path": "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/aois/2018_TEAK_3_315000_4094000_image_crop_aoi_train.gpkg",
+     "type": "blob",
+     "sha1": "df07623deaf90e256cafa8c4f28cc4130bc1086f",
+     "size": 98304
+    },
+    {
+     "path": "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/aois/2018_TEAK_3_315000_4094000_image_crop_aoi_valid.gpkg",
+     "type": "blob",
+     "sha1": "63fbd8491da471ac5e4dcdc801ed34e244b6043d",
+     "size": 98304
+    },
+    {
+     "path": "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/aois/2019_DELA_5_423000_3601000_image_crop_aoi_train.gpkg",
+     "type": "blob",
+     "sha1": "766c52ca3dad69ace4f9a501570a9a527525c7f6",
+     "size": 98304
+    },
+    {
+     "path": "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/aois/2019_DELA_5_423000_3601000_image_crop_aoi_valid.gpkg",
+     "type": "blob",
+     "sha1": "e5a9e6799d7f517beca1eacb0c77c2a4b31e68b2",
+     "size": 98304
+    },
+    {
+     "path": "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/aois/2019_LENO_5_383000_3523000_image_crop_aoi_train.gpkg",
+     "type": "blob",
+     "sha1": "c3f75c337da297ecb38a03755b8a4c6264d29161",
+     "size": 98304
+    },
+    {
+     "path": "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/aois/2019_LENO_5_383000_3523000_image_crop_aoi_valid.gpkg",
+     "type": "blob",
+     "sha1": "7b9d7db674888625ea1f689b3ed8d5b460f8a40b",
+     "size": 98304
+    },
+    {
+     "path": "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/aois/2019_ONAQ_2_367000_4449000_image_crop_aoi_train.gpkg",
+     "type": "blob",
+     "sha1": "d9ac81d9ef5be37bbd05a9d498888c4f3dc561e2",
+     "size": 98304
+    },
+    {
+     "path": "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/aois/2019_ONAQ_2_367000_4449000_image_crop_aoi_valid.gpkg",
+     "type": "blob",
+     "sha1": "5f1bbe28b7e93d93f5b11b018642abfe848ef069",
+     "size": 98304
+    },
+    {
+     "path": "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/aois/2019_OSBS_5_405000_3287000_image_crop2_aoi_train.gpkg",
+     "type": "blob",
+     "sha1": "6a4e8b18816cb2cd386097563227d2c508aff53a",
+     "size": 98304
+    },
+    {
+     "path": "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/aois/2019_OSBS_5_405000_3287000_image_crop2_aoi_valid.gpkg",
+     "type": "blob",
+     "sha1": "385abe12579f6d0b6ba0cd8ac47064bf0ee4ac14",
+     "size": 98304
+    },
+    {
+     "path": "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/aois/2019_OSBS_5_405000_3287000_image_crop_aoi_train.gpkg",
+     "type": "blob",
+     "sha1": "736a0a8836ef30fab3302c5d1bfb4b237b9c2fba",
+     "size": 98304
+    },
+    {
+     "path": "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/aois/2019_OSBS_5_405000_3287000_image_crop_aoi_valid.gpkg",
+     "type": "blob",
+     "sha1": "61c45d0b5a0e11087809e2a2c37109072b955c2b",
+     "size": 98304
+    },
+    {
+     "path": "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/aois/2019_SJER_4_251000_4103000_image_aoi_train.gpkg",
+     "type": "blob",
+     "sha1": "99c1f6b3e0ec6a98818dac2bc91650b543bc466e",
+     "size": 98304
+    },
+    {
+     "path": "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/aois/2019_SJER_4_251000_4103000_image_aoi_valid.gpkg",
+     "type": "blob",
+     "sha1": "5da56b7fb1bfd932f86090498c3d6b710896d7b2",
+     "size": 98304
+    },
+    {
+     "path": "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/aois/2019_TOOL_3_403000_7617000_image_aoi_train.gpkg",
+     "type": "blob",
+     "sha1": "03c92b8e9633746ea945e50061724f5e5e1510c5",
+     "size": 98304
+    },
+    {
+     "path": "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/aois/2019_TOOL_3_403000_7617000_image_aoi_valid.gpkg",
+     "type": "blob",
+     "sha1": "54704958a361015d33e5a81c52334bb05846704c",
+     "size": 98304
+    },
+    {
+     "path": "canopyrs/data/detection/raw_datasets/NeonTreeEvaluation/neon_tree_evaluation.py",
+     "type": "blob",
+     "sha1": "89a1f4bc724d66c4bddc8d2e5f163570f179896d",
+     "size": 9227
+    },
+    {
+     "path": "canopyrs/engine/components/aggregator.py",
+     "type": "blob",
+     "sha1": "d89dfa271f6f82e8b0d73c555882e40b0cf009b5",
+     "size": 9154
+    },
+    {
+     "path": "canopyrs/engine/components/detector.py",
+     "type": "blob",
+     "sha1": "61bf1f2792c21f0986bde9b5ea9436a9f449801c",
+     "size": 5336
+    },
+    {
+     "path": "canopyrs/engine/components/tilerizer.py",
+     "type": "blob",
+     "sha1": "ca461f486e404b10e2e95b222ab8cde3eecc4102",
+     "size": 11570
+    },
+    {
+     "path": "canopyrs/engine/config_parsers/aggregator.py",
+     "type": "blob",
+     "sha1": "29d46bc8362d75af5a738bf6c7aa41b049be2e82",
+     "size": 1490
+    },
+    {
+     "path": "canopyrs/engine/config_parsers/base.py",
+     "type": "blob",
+     "sha1": "d6da190883ae80da23dc34d2897300f4aae702fb",
+     "size": 2297
+    },
+    {
+     "path": "canopyrs/engine/config_parsers/detector.py",
+     "type": "blob",
+     "sha1": "5316047bc5ba7238b6cf9e9257ab3f5362151332",
+     "size": 3827
+    },
+    {
+     "path": "canopyrs/engine/config_parsers/tilerizer.py",
+     "type": "blob",
+     "sha1": "c382ae1c3fd0868f875d11108c8d15420d916571",
+     "size": 841
+    },
+    {
+     "path": "canopyrs/engine/models/__init__.py",
+     "type": "blob",
+     "sha1": "d96d5d0459a4165e412ac603de323caaa9595aa1",
+     "size": 1138
+    },
+    {
+     "path": "canopyrs/engine/models/detector/detector_base.py",
+     "type": "blob",
+     "sha1": "44253b326753a4432aaa3826d5fcb775f33acbe4",
+     "size": 5212
+    },
+    {
+     "path": "canopyrs/engine/models/detector/detectron2_infer.py",
+     "type": "blob",
+     "sha1": "0c00c64778ce91469bd100a23e536dc7c6758b80",
+     "size": 8086
+    },
+    {
+     "path": "canopyrs/engine/models/detector/pt_faster_rcnn.py",
+     "type": "blob",
+     "sha1": "b426391f92e431807c6f43eca3015d9e4a82393c",
+     "size": 1777
+    },
+    {
+     "path": "canopyrs/engine/models/detector/train_detectron2/augmentation.py",
+     "type": "blob",
+     "sha1": "fda2aeafa17863e14a82d9ad489551675dbc1c96",
+     "size": 24506
+    },
+    {
+     "path": "canopyrs/engine/models/detector/train_detectron2/train_detectron2.py",
+     "type": "blob",
+     "sha1": "066c6606b54af5b7863e1fabfadc249d0dfd218c",
+     "size": 13370
+    },
+    {
+     "path": "canopyrs/engine/models/detector/train_detectron2/train_detrex.py",
+     "type": "blob",
+     "sha1": "ddb7df58e16bfba765afe5d61f27c642349c656b",
+     "size": 24343
+    },
+    {
+     "path": "canopyrs/engine/models/segmenter/sam3.py",
+     "type": "blob",
+     "sha1": "ba615b9f8f0cdd061b89de96431300ed20462af8",
+     "size": 11956
+    },
+    {
+     "path": "canopyrs/engine/pipeline.py",
+     "type": "blob",
+     "sha1": "5c00f849f8840803b7ac58e3e399eb877986d4cd",
+     "size": 30424
+    },
+    {
+     "path": "canopyrs/engine/raster_validation.py",
+     "type": "blob",
+     "sha1": "4db1c500fe5ecd4767a492981ee904d34b8a2721",
+     "size": 5819
+    },
+    {
+     "path": "detrex",
+     "type": "submodule",
+     "sha1": "32774bb398f9ff3d65a36795ab41133c7d50166c"
+    },
+    {
+     "path": "docs/getting-started/installation.md",
+     "type": "blob",
+     "sha1": "f6abf3402caeafb5a7e844a6030fda8b16704442",
+     "size": 2805
+    },
+    {
+     "path": "docs/user-guide/model-zoo.md",
+     "type": "blob",
+     "sha1": "1cd50680c83653f4d91ab623ab3577bc77fcd772",
+     "size": 5833
+    },
+    {
+     "path": "docs/user-guide/presets.md",
+     "type": "blob",
+     "sha1": "2cd09a36ac391930b5e080c9beb636688da5398c",
+     "size": 4131
+    },
+    {
+     "path": "infer.py",
+     "type": "blob",
+     "sha1": "8b99f39fbfde45b4c7c9051c7a16feb70791539b",
+     "size": 3104
+    },
+    {
+     "path": "pyproject.toml",
+     "type": "blob",
+     "sha1": "e3ce7d05c42d13affed66842a23c47f1a7183888",
+     "size": 1560
+    }
+   ],
+   "licence_spdx": "Apache-2.0"
+  },
+  {
+   "role": "DINO implementation: the detrex fork that CanopyRS pins as a submodule",
+   "repository": "hugobaudchon/detrex",
+   "url": "https://github.com/hugobaudchon/detrex",
+   "commit": "32774bb398f9ff3d65a36795ab41133c7d50166c",
+   "tracked_paths": [
+    ".gitmodules",
+    "LICENSE",
+    "requirements.txt",
+    "setup.py",
+    "detrex/layers/multi_scale_deform_attn.py",
+    "projects/dino/configs/dino-resnet/dino_r50_4scale_12ep.py",
+    "projects/dino/configs/dino-resnet/dino_r50_4scale_24ep.py",
+    "projects/dino/configs/dino-swin/dino_swin_large_384_4scale_36ep.py",
+    "projects/dino/configs/dino-swin/dino_swin_large_384_5scale_36ep.py",
+    "projects/dino/configs/models/dino_r50.py",
+    "projects/dino/configs/models/dino_swin_large_384.py",
+    "projects/dino/modeling/dino.py",
+    "detectron2"
+   ],
+   "commit_date": "2026-02-04T18:54:01Z",
+   "accessed_utc": "2026-12-07T18:03:19Z",
+   "files": [
+    {
+     "path": ".gitmodules",
+     "type": "blob",
+     "sha1": "b5aaf365b8ab72c7a6e2bee87fd0008e16867fba",
+     "size": 103
+    },
+    {
+     "path": "LICENSE",
+     "type": "blob",
+     "sha1": "db52ca9bbe3efaad6b9cd8ea9986b9dd3a73ebd0",
+     "size": 11350
+    },
+    {
+     "path": "detectron2",
+     "type": "submodule",
+     "sha1": "70f454304e1a38378200459dd2dbca0f0f4a5ab4"
+    },
+    {
+     "path": "detrex/layers/multi_scale_deform_attn.py",
+     "type": "blob",
+     "sha1": "0e91e94ef6672e9bfd69788f614a73da82270b2f",
+     "size": 16495
+    },
+    {
+     "path": "projects/dino/configs/dino-resnet/dino_r50_4scale_12ep.py",
+     "type": "blob",
+     "sha1": "3dae4bfc26b115eda08b114a2605ab4216598600",
+     "size": 1376
+    },
+    {
+     "path": "projects/dino/configs/dino-resnet/dino_r50_4scale_24ep.py",
+     "type": "blob",
+     "sha1": "9627c774d45ca1411f9d3b8917ffe539e771b348",
+     "size": 777
+    },
+    {
+     "path": "projects/dino/configs/dino-swin/dino_swin_large_384_4scale_36ep.py",
+     "type": "blob",
+     "sha1": "dce64d720d845a52abdc4e7373ed047bc176bbb4",
+     "size": 1259
+    },
+    {
+     "path": "projects/dino/configs/dino-swin/dino_swin_large_384_5scale_36ep.py",
+     "type": "blob",
+     "sha1": "edb973e6ce06e4d946aa52cae0353c3be5618fb9",
+     "size": 669
+    },
+    {
+     "path": "projects/dino/configs/models/dino_r50.py",
+     "type": "blob",
+     "sha1": "23e1df72b918b4df967247198c3204b765bbb6d3",
+     "size": 3604
+    },
+    {
+     "path": "projects/dino/configs/models/dino_swin_large_384.py",
+     "type": "blob",
+     "sha1": "55dca47f3f8da3c0a99d2d74c0fe6287b0bb8a16",
+     "size": 588
+    },
+    {
+     "path": "projects/dino/modeling/dino.py",
+     "type": "blob",
+     "sha1": "c7b60dae3e24c165d6744760bc7d300ca47041d9",
+     "size": 24455
+    },
+    {
+     "path": "requirements.txt",
+     "type": "blob",
+     "sha1": "bb6a75034e92d9789c2c4d4adb06e292dd5fa66f",
+     "size": 142
+    },
+    {
+     "path": "setup.py",
+     "type": "blob",
+     "sha1": "cc5db251e19fb27bf12d327e63ab54979595e2c5",
+     "size": 8490
+    }
+   ],
+   "licence_spdx": "Apache-2.0"
+  },
+  {
+   "role": "tiling and aggregation library: geodataset at the tag v0.6.5 that CanopyRS's pyproject.toml requires",
+   "repository": "hugobaudchon/geodataset",
+   "url": "https://github.com/hugobaudchon/geodataset",
+   "commit": "423b649d65a64c898bfeeb937996e01050e739c8",
+   "tag": "v0.6.5",
+   "tracked_paths": [
+    "LICENSE",
+    "pyproject.toml",
+    "geodataset/aggregator/aggregator.py",
+    "geodataset/geodata/raster.py",
+    "geodataset/tilerize/raster_tilerizer.py",
+    "geodataset/utils/utils.py"
+   ],
+   "commit_date": "2026-02-03T21:06:08Z",
+   "accessed_utc": "2026-12-07T18:03:20Z",
+   "files": [
+    {
+     "path": "LICENSE",
+     "type": "blob",
+     "sha1": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+     "size": 11357
+    },
+    {
+     "path": "geodataset/aggregator/aggregator.py",
+     "type": "blob",
+     "sha1": "e3215c0d193f63924dbab7437d9e907e3c9df816",
+     "size": 55707
+    },
+    {
+     "path": "geodataset/geodata/raster.py",
+     "type": "blob",
+     "sha1": "7c42591df6df73db8ba98e94c95597fd300fe665",
+     "size": 26303
+    },
+    {
+     "path": "geodataset/tilerize/raster_tilerizer.py",
+     "type": "blob",
+     "sha1": "acdae72e57c671cb29563e074a4f3021c482665c",
+     "size": 29069
+    },
+    {
+     "path": "geodataset/utils/utils.py",
+     "type": "blob",
+     "sha1": "9f3865331ad4829ec3c6e810dd9041c5fa8c5450",
+     "size": 67961
+    },
+    {
+     "path": "pyproject.toml",
+     "type": "blob",
+     "sha1": "7deac0f1512a5d1d4d0ac919f03608a6637008b0",
+     "size": 2297
+    }
+   ],
+   "licence_spdx": "Apache-2.0"
+  }
+ ]
+}

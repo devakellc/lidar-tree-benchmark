@@ -1,0 +1,358 @@
+{
+  "checked": "2026-12-07",
+  "note": "Candidate tree-level references of the Evo plots, assessed under the admission rules of docs/evo-native-sparse-protocol.md. open_access means downloadable without a login, a request or an agreement. plots lists the plot numbers a source covers; an empty list means the numbers are not known. table is a tree-level table obtained, as a path under the job directory; null when none was obtained. dbh_field_years is null when no diameter was measured in the field. Extended on 7 December 2026 after the review of stage 1: every attempt of the session is listed, and the one table obtained is pinned by its SHA-256 (table_sha256), which the freeze verifies; no admission field changed.",
+  "other_catalogue_records": [
+    {
+      "title": "Terrestrial laser scanning point clouds from Evo test site, 37 sample plots, autumn 2019",
+      "link": "https://doi.org/10.23729/b6e7c1bc-69a9-401d-aad2-af4b0c062a25",
+      "url": "https://metax.fairdata.fi/v3/datasets/e82817e2-07c9-4f28-8c6e-402e7196fb75",
+      "accessed": "2026-12-07",
+      "result": "catalogue record read: Leica RTC360 scans of the same 37 plots, heights above ground, pointing to the field study; open; no tree table; not downloaded"
+    },
+    {
+      "title": "Raw TLS data from Evo research area",
+      "link": "urn:nbn:fi:fd-3d578de1-89a4-306f-9536-0b8f277f4303",
+      "url": "https://metax.fairdata.fi/v3/datasets/b7300af4-003e-481b-a3a4-2d43eb7e3cb1",
+      "accessed": "2026-12-07",
+      "result": "catalogue record read: unregistered raw scans, restricted use, shared on reasonable request; no tree table; not requested"
+    },
+    {
+      "title": "Airborne laser scanning point clouds from Evo test site, ~15 pts/m2, 119 sample plots, summer 2009",
+      "link": "https://doi.org/10.23729/bda72e80-d8c5-4b58-a567-81a19c6a4213",
+      "url": "https://metax.fairdata.fi/v3/datasets/314c323c-7ecb-4f6c-9905-c03581a5cae2",
+      "accessed": "2026-12-07",
+      "result": "catalogue record read: Leica ALS50-II, 25 June 2009, leaf-on, 400 m above ground, about 15 points/m2, classes unclassified (1) and ground (2), LAS 1.0, 119 plot discs of 25 m radius named by four-digit numbers (its file list was not read, so its numbers were not compared); open; not downloaded or examined"
+    }
+  ],
+  "sources": [
+    {
+      "id": "field_inventory_2014",
+      "title": "Tree map and field inventory of the Evo plots, 2014 (Yrttimaa and others 2020; Liang and others 2018)",
+      "link": "https://doi.org/10.3390/rs12172672",
+      "open_access": false,
+      "access_route": "Not published. The article has no data availability statement and names no tree table; the Fairdata catalogue holds no tree table of the 2014 inventory. It would have to be requested from the study's authors at the University of Helsinki and the University of Eastern Finland; no request was made.",
+      "positions_published": false,
+      "crs_documented": null,
+      "survey_method_stated": true,
+      "position_source": "terrestrial scans",
+      "height_source": "field",
+      "dbh_field_years": [
+        2014,
+        2014
+      ],
+      "plots": [],
+      "table": null,
+      "tried": [
+        {
+          "url": "https://doi.org/10.3390/rs12172672",
+          "accessed": "2026-12-07",
+          "result": "not requested: the publisher refuses automated requests from this machine"
+        },
+        {
+          "url": "https://erepo.uef.fi/handle/123456789/23921",
+          "accessed": "2026-12-07",
+          "result": "full text read (repository copy of the published version): positions measured on stem cross-sections of the 2014 scans, verified and completed in the field; diameter, height and status measured in the field in summer 2014; no data availability statement"
+        },
+        {
+          "url": "https://metax.fairdata.fi/v3/datasets?search=Evo",
+          "accessed": "2026-12-07",
+          "result": "212 records; searches for Evo with field, tree, sample plots, 2014 and tree attributes found no tree table of 2014"
+        },
+        {
+          "url": "https://api.crossref.org/works/10.3390/rs12172672",
+          "accessed": "2026-12-07",
+          "result": "catalogue record: title, authors, CC BY 4.0, a preprint relation; no data link"
+        },
+        {
+          "url": "https://api.openalex.org/works/doi:10.3390/rs12172672",
+          "accessed": "2026-12-07",
+          "result": "open copies listed, among them the University of Eastern Finland repository's"
+        },
+        {
+          "url": "https://erepo.uef.fi/bitstreams/dfc0e344-a91d-4e13-9627-779fab3b0ad8/download",
+          "accessed": "2026-12-07",
+          "result": "the published version as PDF (2,430,352 bytes), read"
+        },
+        {
+          "url": "https://metax.fairdata.fi/v3/datasets?search=<query>",
+          "accessed": "2026-12-07",
+          "result": "queries Evo, Evo field, Evo tree, Evo sample plots, field reference Evo, Evo 2014, Evon koealat, tree attributes Evo, scanforest and Evo test site: no tree table of 2013 to 2015"
+        }
+      ]
+    },
+    {
+      "id": "tls_benchmark_six_plots",
+      "title": "Scans and reference of six plots of the international TLS benchmarking (Liang and others 2018)",
+      "link": "https://doi.org/10.1016/j.isprsjprs.2018.06.021",
+      "open_access": false,
+      "access_route": "Behind a login, for non-profit research only. The paper gives http://laserscanning.fi/tls-benchmarking-results/ for the six open plots. That page answers HTTP 404 (the site shows a maintenance notice). Its archived copy of 21 July 2019 links a University of Helsinki SharePoint folder, which answers HTTP 403 without a login. An attempt to read an archived copy of that folder's listing was stopped by this session's permission check before it ran; nothing was obtained.",
+      "positions_published": null,
+      "crs_documented": null,
+      "survey_method_stated": true,
+      "position_source": "terrestrial scans",
+      "height_source": "field",
+      "dbh_field_years": [
+        2014,
+        2014
+      ],
+      "plots": [],
+      "table": null,
+      "tried": [
+        {
+          "url": "https://erepo.uef.fi/handle/123456789/6864",
+          "accessed": "2026-12-07",
+          "result": "full text read: 24 plots of 32 m by 32 m; tree map from the multi-scan TLS checked in the field; diameter by callipers and height by Vertex 3.0, May to August 2014; six plots open for non-profit research"
+        },
+        {
+          "url": "http://laserscanning.fi/tls-benchmarking-results/",
+          "accessed": "2026-12-07",
+          "result": "HTTP 404, site in maintenance mode"
+        },
+        {
+          "url": "http://web.archive.org/web/20180928105448/http://laserscanning.fi:80/tls-benchmarking-results/",
+          "accessed": "2026-12-07",
+          "result": "archived page: 'can be downloaded from here (link coming soon)'"
+        },
+        {
+          "url": "http://web.archive.org/web/20190721110927/https://laserscanning.fi/results-available-for-international-benchmarking-of-terrestrial-laser-scanning-methods/",
+          "accessed": "2026-12-07",
+          "result": "archived page links a University of Helsinki SharePoint folder named EuroSDR_DataRelease"
+        },
+        {
+          "url": "https://api.openalex.org/works/doi:10.1016/j.isprsjprs.2018.06.021",
+          "accessed": "2026-12-07",
+          "result": "open copies listed (repositories of HAL, Delft, Turku, Padova, Helsinki and Eastern Finland)"
+        },
+        {
+          "url": "https://hal.science/hal-01972735/document",
+          "accessed": "2026-12-07",
+          "result": "HTTP 404 with an HTML error page; no paper"
+        },
+        {
+          "url": "https://erepo.uef.fi/bitstreams/247cace1-ce26-477b-8a89-159af803f5d7/download",
+          "accessed": "2026-12-07",
+          "result": "the published version as PDF (17,151,939 bytes), read"
+        },
+        {
+          "url": "https://archive.org/wayback/available?url=laserscanning.fi/tls-benchmarking-results/",
+          "accessed": "2026-12-07",
+          "result": "archive index: closest capture 28 September 2018"
+        },
+        {
+          "url": "https://web.archive.org/cdx/search/cdx?url=laserscanning.fi/tls-benchmarking-results*&output=json&limit=50",
+          "accessed": "2026-12-07",
+          "result": "archive index: six captures, two of them (July and September 2018) with status 200"
+        },
+        {
+          "url": "https://web.archive.org/cdx/search/cdx?url=laserscanning.fi*&output=txt&filter=statuscode:200&collapse=urlkey&limit=5000",
+          "accessed": "2026-12-07",
+          "result": "archive index of the site: 1,043 addresses; the benchmark pages of 2015, 2018 and 2019 among them, no data file"
+        },
+        {
+          "url": "http://web.archive.org/web/20150615025746/http://laserscanning.fi:80/benchmarking-of-terrestrial-laser-scanning-methods-test-datasets-available/",
+          "accessed": "2026-12-07",
+          "result": "archived page of April 2015: test data from the institute's FTP site after an e-mail request to the project's coordinators, for benchmark participants"
+        },
+        {
+          "url": "https://helsinkifi-my.sharepoint.com/personal/jpyorala_ad_helsinki_fi/Documents/Forms/All.aspx",
+          "accessed": "2026-12-07",
+          "result": "HTTP 403 without a login"
+        },
+        {
+          "url": "https://web.archive.org/cdx/search/cdx?url=helsinkifi-my.sharepoint.com/personal/jpyorala_ad_helsinki_fi*&output=txt&limit=20",
+          "accessed": "2026-12-07",
+          "result": "archive index of the folder's path: login redirects of 2021 and 2022 and captures of its listing page of 7 March and 4 November 2022"
+        },
+        {
+          "url": "http://web.archive.org/web/20221104173441/https://helsinkifi-my.sharepoint.com/personal/jpyorala_ad_helsinki_fi/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fjpyorala_ad_helsinki_fi%2FDocuments%2FEuroSDR_DataRelease&ga=1",
+          "accessed": "2026-12-07",
+          "result": "not fetched: the request was stopped by this session's permission check before it ran; nothing obtained"
+        },
+        {
+          "url": "web search: TLS benchmarking Evo six sample plots open data download reference tree map Liang 2018",
+          "accessed": "2026-12-07",
+          "result": "results about Transport Layer Security only; nothing relevant"
+        },
+        {
+          "url": "web search: \"terrestrial laser scanning\" benchmarking Evo Finland open data six plots reference download EuroSDR FGI",
+          "accessed": "2026-12-07",
+          "result": "the benchmark's news page on laserscanning.fi, repository records of the paper and other Evo releases; no download link"
+        }
+      ]
+    },
+    {
+      "id": "tls_2024_tree_attributes",
+      "title": "Terrestrial laser scanning point clouds and tree attributes from 55 sample plots at the Evo test site (spring 2024)",
+      "link": "https://doi.org/10.23729/c79e6546-756a-46a8-81a7-9520b8852056",
+      "open_access": true,
+      "access_route": "Fairdata, open, CC BY 4.0, no login.",
+      "positions_published": true,
+      "crs_documented": true,
+      "survey_method_stated": true,
+      "position_source": "terrestrial scans",
+      "height_source": "absent",
+      "dbh_field_years": null,
+      "plots": [
+        "1001",
+        "1002",
+        "1003",
+        "1004",
+        "1005",
+        "1007",
+        "1013",
+        "1014",
+        "1015",
+        "1016",
+        "1019",
+        "1021",
+        "1023",
+        "1029",
+        "1031",
+        "1036",
+        "1037",
+        "1041",
+        "1042",
+        "1045",
+        "1048",
+        "1049",
+        "1050",
+        "1051",
+        "1055",
+        "1057",
+        "1058",
+        "1059",
+        "1061",
+        "1062",
+        "1065",
+        "1072",
+        "1086",
+        "1087",
+        "1089",
+        "1091",
+        "1108",
+        "1109",
+        "1110",
+        "1111",
+        "1112",
+        "1113",
+        "1120",
+        "1123",
+        "1125",
+        "1132",
+        "1134",
+        "1135",
+        "2005",
+        "2028",
+        "2033",
+        "2071",
+        "2100",
+        "2108",
+        "2113"
+      ],
+      "table": null,
+      "tried": [
+        {
+          "url": "https://metax.fairdata.fi/v3/datasets/9e6fdb19-e580-424f-b097-99151794e9a3",
+          "accessed": "2026-12-07",
+          "result": "description: stem positions in ETRS-TM35FIN and stem diameters measured on the 2024 scans with LIS TreeAnalyzer; no field diameter; no tree height; the table was not fetched because its description already fails the field-diameter rule"
+        },
+        {
+          "url": "https://metax.fairdata.fi/v3/datasets/9e6fdb19-e580-424f-b097-99151794e9a3/files?pagination=false",
+          "accessed": "2026-12-07",
+          "result": "file list: 55 point clouds; their names give the plot numbers"
+        },
+        {
+          "url": "https://doi.org/10.23729/c79e6546-756a-46a8-81a7-9520b8852056",
+          "accessed": "2026-12-07",
+          "result": "two point clouds (plots 1036 and 1021) fetched for the vertical datum check beyond the protocol; no tree table fetched"
+        }
+      ]
+    },
+    {
+      "id": "bitemporal_302_conifers",
+      "title": "Bi-temporal terrestrial laser scanning point clouds from 302 coniferous trees from Evo test site",
+      "link": "https://doi.org/10.23729/fd-46a3dc10-c2b3-3720-98a9-f41fd5e0ce29",
+      "open_access": true,
+      "access_route": "Fairdata, open, CC BY 4.0, no login.",
+      "positions_published": false,
+      "crs_documented": false,
+      "survey_method_stated": false,
+      "position_source": "none",
+      "height_source": "absent",
+      "dbh_field_years": null,
+      "plots": [
+        "1001",
+        "1002",
+        "1003",
+        "1004",
+        "1005",
+        "1009",
+        "1012",
+        "1015",
+        "1016",
+        "1019",
+        "1023",
+        "1026",
+        "1028",
+        "1034",
+        "1037",
+        "1042",
+        "1045",
+        "1047",
+        "1048",
+        "1049",
+        "1050",
+        "1051",
+        "1055",
+        "1057",
+        "1058",
+        "1059",
+        "1060",
+        "1061",
+        "1062",
+        "1065",
+        "1072",
+        "1081",
+        "1085",
+        "1089",
+        "1090",
+        "1108",
+        "1109",
+        "1110",
+        "1111",
+        "1113",
+        "1117",
+        "1118",
+        "1120",
+        "1125",
+        "1128",
+        "1131",
+        "1135",
+        "2028",
+        "2033",
+        "2054",
+        "2058",
+        "2071",
+        "2092",
+        "2100",
+        "2108",
+        "2113"
+      ],
+      "table": "external/evo/reference_candidates/WDRW_trees.csv",
+      "table_bytes": 14982,
+      "table_sha256": "2ccd657092cbb0c3eb2be837b48172c103a092ce7a7da1ee1abc2d533b87d36b",
+      "tried": [
+        {
+          "url": "https://metax.fairdata.fi/v3/datasets/c341032d-5176-46c5-b6ca-91c5be28531a/files?pagination=false",
+          "accessed": "2026-12-07",
+          "result": "file list: 604 tree point clouds and WDRW_trees.csv with its SHA-256"
+        },
+        {
+          "url": "https://doi.org/10.23729/fd-46a3dc10-c2b3-3720-98a9-f41fd5e0ce29",
+          "accessed": "2026-12-07",
+          "result": "WDRW_trees.csv fetched (14,982 bytes, SHA-256 2ccd657092cbb0c3eb2be837b48172c103a092ce7a7da1ee1abc2d533b87d36b, as listed): 302 rows with columns Plot_ID, Tree_ID, AgeD13, Specie, WD, RW; no position, diameter, height or status; its plot column read and its 56 plot numbers listed, no tree counted against a gate"
+        }
+      ]
+    }
+  ]
+}
