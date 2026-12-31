@@ -9,3 +9,7 @@ line-length = 80
 # Tables and fenced code blocks cannot wrap without breaking, so exempt them.
 tables = false
 code-blocks = false
+
+[per-file-ignores]
+# Tables as the scripts wrote them, without a title.
+"supplementary_checks/*/tables.md" = ["MD041"]

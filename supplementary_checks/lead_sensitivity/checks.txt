@@ -1,0 +1,25 @@
+Lead sensitivity on $W/paper_runs: 1000 resamples, seed 20261002, 200 shifts, match radius 4 m
+Sets: nominal 106, nominal_2m 106, censused 57, censused_2m 57, censused_strict 54, censused_inside_box 48 plots; 9 plots hold a censused reference outside the nominal core
+Nominal 4 m leads, every density (null_leads.csv, both job directories): 540 of 540 published rows matched, largest difference 5e-16: PASS
+Nominal 2 m leads, native (null_tol2_leads.csv): 120 of 120 published rows matched, largest difference 5e-16: PASS
+Nominal 4 m corrected F1, every density (null_delta.csv): 153 of 153 published rows matched, largest difference 5e-16: PASS
+Leads over the smoothed baseline (baseline_smoothing_corrected_leads.csv): 288 of 288 published rows matched, largest difference 5e-16: PASS
+Leads over the unsmoothed baseline (baseline_smoothing_corrected_leads.csv): 288 of 288 published rows matched, largest difference 5e-16: PASS
+censused leads (census_null_leads.csv, all): 144 of 144 published rows matched, largest difference 5e-16: PASS
+censused corrected F1 (census_null_pooled.csv, all): 54 of 54 published rows matched, largest difference 5e-16: PASS
+censused_2m leads (census_null_tol2_leads.csv, all): 144 of 144 published rows matched, largest difference 5e-16: PASS
+censused_2m corrected F1 (census_null_tol2_pooled.csv, all): 54 of 54 published rows matched, largest difference 5e-16: PASS
+censused_strict leads (census_null_nearest_strict_leads.csv, all): 144 of 144 published rows matched, largest difference 5e-16: PASS
+censused_strict corrected F1 (census_null_nearest_strict_pooled.csv, all): 54 of 54 published rows matched, largest difference 5e-16: PASS
+censused_inside_box leads (census_null_leads.csv, inside_box): 144 of 144 published rows matched, largest difference 5e-16: PASS
+censused_inside_box corrected F1 (census_null_pooled.csv, inside_box): 54 of 54 published rows matched, largest difference 5e-16: PASS
+Simulated observed, corrected and oracle leads (chance_simulation_structure_leads.csv): 300 of 300 rows matched, largest difference 2.4e-15: PASS
+Adopted stems: 2525; the nearest record of every one gives its reference height and diameter: PASS
+Tied records: 108 stems, 100 spanning census events, 84 differing in height, 98 in diameter, 7 with an alternative that changes eligibility
+Loaded 106 plots (57 with an admitted census) in 49 s
+Scored in 132 s
+Re-scored counts against score_plot / score_neon_support (observed and three shifts, every scored area, plot and detector): largest difference 0: PASS
+Re-scored nominal cells, native (null_cells.csv): 2332 of 2332 cells matched, largest count difference 0: PASS
+Re-scored nominal cells, 57 plots (census_null_cells.csv): 1026 of 1026 cells matched, largest count difference 0: PASS
+Re-scored census cells, 57 plots (census_null_cells.csv): 1026 of 1026 cells matched, largest count difference 0: PASS
+Wrote $W/paper_runs_checks/lead_sensitivity

@@ -1,0 +1,8 @@
+Master tables (Table 4): F1 of the eight detectors at six levels in three scopes: 432 of 432 values, largest difference 5.0e-16 (tolerance 1e-09): ok
+Table 4 as printed: F1 at six levels and the QL2 level's interval: 64 of 64 values, largest difference 5.0e-04 (tolerance 0.0005): ok
+Chance-agreement re-scores at 4 m: F1 and null F1 of nine detectors at six levels: 972 of 972 values, largest difference 5.0e-16 (tolerance 1e-09): ok
+Chance-agreement re-scores at 2 m: F1 and null F1 of nine detectors at six levels: 324 of 324 values, largest difference 5.0e-16 (tolerance 1e-09): ok
+Density routing: Washington below 2, multichm minus SegmentAnyTree: 6 of 6 values, largest difference 2.5e-16 (tolerance 1e-09): ok
+The same gain as printed: 6 of 6 values, largest difference 4.2e-04 (tolerance 0.0005): ok
+Density routing bands A and C (windows 8-Inf and 0-2): cells, plots, stems: 18 of 18 values, largest difference 0.0e+00 (tolerance 0): ok
+Learned repeats: second run's F1 at two levels and its native difference to SegmentAnyTree: 5 of 5 values, largest difference 2.2e-16 (tolerance 1e-09): ok
