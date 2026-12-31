@@ -1,0 +1,26 @@
+PASS  SJER: the QL2 root declares the same 6 plots; both instance directories carry their root's stamp
+PASS  SOAP: the QL2 root declares the same 18 plots; both instance directories carry their root's stamp
+PASS  TEAK: the QL2 root declares the same 19 plots; both instance directories carry their root's stamp
+PASS  WREF: the QL2 root declares the same 38 plots; both instance directories carry their root's stamp
+PASS  ABBY: the QL2 root declares the same 25 plots; both instance directories carry their root's stamp
+PASS  NEON: 106 plots x 6 levels
+PASS  NEON: core, tree, grouped and grouped-tree counts equal the instance audit's in 530 of 530 cells
+PASS  NEON: every core point has a terrain-model height
+PASS  NEON: every core point finds its clip row and one NEON class (0 without)
+PASS  NEON rung native: tree share 0.721 and grouped share of tree points 0.857 as published
+PASS  NEON rung 8: tree share 0.704 and grouped share of tree points 0.759 as published
+PASS  NEON rung 4: tree share 0.738 and grouped share of tree points 0.544 as published
+PASS  NEON rung 2: tree share 0.798 and grouped share of tree points 0.230 as published
+PASS  NEON rung 1: tree share 0.893 and grouped share of tree points 0.052 as published
+PASS  FGI-EMIT, 60 cells: reference, predictions and semantic output have equal row counts
+PASS  FGI-EMIT, 60 cells: reference and predictions coordinates identical; sat_row is 0..n-1
+PASS  FGI-EMIT, 60 cells: semantic output rows are the cloud's rows (float32 of coordinates minus minimum)
+PASS  FGI-EMIT, 60 cells: semantic labels 0 or 1; reference classes 0 to 4; class 1 iff tree_index > 0
+PASS  FGI-EMIT, 60 cells: every grouped point is labelled tree
+PASS  FGI-EMIT, 60 cells: native cells are the predictions the thinning study linked
+PASS  FGI-EMIT native: 841 trees with points and median 1309 pulses/m2 as published; row counts equal the selection's
+PASS  FGI-EMIT pulses_9.8: 822 trees with points and median 11.3 pulses/m2 as published; row counts equal the selection's
+PASS  FGI-EMIT pulses_4.7: 809 trees with points and median 5.4 pulses/m2 as published; row counts equal the selection's
+PASS  FGI-EMIT pulses_2.5: 782 trees with points and median 2.9 pulses/m2 as published; row counts equal the selection's
+PASS  FGI-EMIT pulses_1.3: 722 trees with points and median 1.5 pulses/m2 as published; row counts equal the selection's
+PASS  FGI-EMIT pulses_0.6: 654 trees with points and median 0.7 pulses/m2 as published; row counts equal the selection's

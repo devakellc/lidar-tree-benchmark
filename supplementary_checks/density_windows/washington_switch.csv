@@ -1,0 +1,10 @@
+"scope","slice","detector","versus","metric","estimate","lower","upper","defined_draws"
+"Washington","0-1","multichm","segmentanytree","F1",0.281005549653598,0.254470992369648,0.307856894817876,1000
+"Washington","0-1","multichm","segmentanytree","F1_excess",0.038170191028439,0.0208492890042058,0.0561234925854731,1000
+"Washington","0-1","multichm","segmentanytree","F1_corrected",0.0764485369922256,0.0540105346514969,0.10069603979016,1000
+"Washington","1-2","multichm","segmentanytree","F1",0.00958367164490947,-0.0143351311927188,0.0350906830321701,1000
+"Washington","1-2","multichm","segmentanytree","F1_excess",-0.015954213040597,-0.0296554009915025,-0.000802034120295958,1000
+"Washington","1-2","multichm","segmentanytree","F1_corrected",-0.0191083822437555,-0.0401601156863034,0.00381480788338632,1000
+"Washington","0-2","multichm","segmentanytree","F1",0.079642969921364,0.0577865398922921,0.103324762106045,1000
+"Washington","0-2","multichm","segmentanytree","F1_excess",-0.00207864624755638,-0.0141294936478138,0.0107976965936762,1000
+"Washington","0-2","multichm","segmentanytree","F1_corrected",0.0119098255256162,-0.00605318252172194,0.0305828718146892,1000

@@ -1040,6 +1040,13 @@ fire-perimeter responses.
 one tarball, a source snapshot of its `CODE_COMMIT`, its README and the report
 of its rebuild, with checksums.
 
+Three checks of stored outputs are newer than that snapshot: the
+[lead sensitivity](results/lead-sensitivity-results.md), the
+[density windows](results/density-window-results.md) and
+[SegmentAnyTree's semantic labels](results/segmentanytree-semantics-results.md).
+Their outputs, and the baseline's scores on eleven thinning seeds, are in
+[supplementary_checks](supplementary_checks/README.md).
+
 ### USGS 3DEP AOI
 
 With PDAL 2.9 or later, extract the fixed example area of interest (AOI) from a
